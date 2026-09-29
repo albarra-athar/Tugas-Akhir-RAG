@@ -1,93 +1,167 @@
 """
 Simple Streamlit UI for the RAG chatbot.
 """
-#this is the changes i made for login pages 23/09
+import os
+import json
 import streamlit as st
 from dotenv import load_dotenv
 load_dotenv()
 
-from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL
+from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL, ROLES
 from src.vector_store import load_vector_db
 from src.embedder import get_embedder
 from src.groq_llm import get_groq_client
 from src.rag_chain import rag_query
-from streamlit_login_auth_ui.widgets import __login__
+import streamlit_authenticator as stauth
+from streamlit_authenticator.utilities.exceptions import LoginError
 
-#Page Login 23/09
-__login__obj = __login__(auth_token = "courier_auth_token", 
-                    company_name = "Shims",
-                    width = 200, 
-                    height = 250, 
-                    logout_button_name = 'Logout', hide_menu_bool = False, 
-                    hide_footer_bool = False, 
-                    lottie_url = 'https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json')
-
-LOGGED_IN = __login__obj.build_login_ui()
-
-if LOGGED_IN:
-    username = login_obj.get_username()
-    st.write(f"Welcome, {username}")
-
-
-
-    st.markown("Your Streamlit Application Begins here!")
-
-
-# Page config
 st.set_page_config(page_title="IBA Chatbot", layout="centered")
 
-st.title("University AI Chatbot")
-st.caption("Ask questions about IBA, extracted largely from the Admissions Policy and Schedule.")
+ROLE_LABELS = {
+    "civitas_akademika": "Civitas Akademika",
+    "mahasiswa": "Mahasiswa",
+    "guest": "Guest",
+}
 
-# Load resources once (cached)
-@st.cache_resource
-def load_rag_components():
-    index, bm25, chunks = load_vector_db(FAISS_INDEX_PATH, CHUNKS_PATH)
-    embedder = get_embedder(EMBED_MODEL_NAME)
-    groq_client = get_groq_client()
-    return index, bm25, chunks, embedder, groq_client
+# --- Load & validate registered users (mahasiswa / civitas akademika) ---
+# APP_USERS in .env is a JSON array, e.g.:
+# [{"username":"dosen1","password":"...","name":"Dosen Satu","role":"civitas_akademika"}]
+app_users_raw = os.getenv("APP_USERS")
+cookie_key = os.getenv("COOKIE_KEY")
 
-# Load components
-with st.spinner("Loading AI system..."):
-    index, bm25, chunks, embedder, groq_client = load_rag_components()
+missing = [name for name, val in [("APP_USERS", app_users_raw), ("COOKIE_KEY", cookie_key)] if not val]
+if missing:
+    st.error(f"Missing required .env variable(s): {', '.join(missing)}. See README for setup.")
+    st.stop()
+if len(cookie_key) < 32:
+    st.error("COOKIE_KEY in .env must be at least 32 characters long.")
+    st.stop()
 
-# Chat interface
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+try:
+    app_users = json.loads(app_users_raw)
+except json.JSONDecodeError as e:
+    st.error(f"APP_USERS in .env is not valid JSON: {e}")
+    st.stop()
 
-# Display chat history
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.write(message["content"])
+invalid_roles = sorted({u.get("role") for u in app_users if u.get("role") not in ("mahasiswa", "civitas_akademika")})
+if invalid_roles:
+    st.error(f"APP_USERS has invalid role(s): {invalid_roles}. Allowed: mahasiswa, civitas_akademika.")
+    st.stop()
 
-# User input
-if prompt := st.chat_input("Ask about admissions, deadlines, or fees..."):
-    # Add user message
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.write(prompt)
-    
-    # Generate response
-    with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            answer, sources = rag_query(
-                question=prompt,
-                embedder=embedder,
-                index=index,
-                chunks=chunks,
-                top_k=TOP_K,
-                groq_client=groq_client,
-                groq_model=GROQ_MODEL,
-                bm25=bm25
-            )
-            st.write(answer)
-            
-            with st.expander("View Sources"):
-                for chunk in sources:
-                    source = chunk.get("source", chunk["doc_name"])
-                    st.markdown(f"- **{source}**")
-                    st.caption(chunk["text"][:200] + "...")
-                    st.divider()
-    
-    # Add assistant message to history
-    st.session_state.messages.append({"role": "assistant", "content": answer})
+credentials = {
+    "usernames": {
+        u["username"]: {"name": u["name"], "password": u["password"]}
+        for u in app_users
+    }
+}
+username_to_role = {u["username"]: u["role"] for u in app_users}
+
+authenticator = stauth.Authenticate(
+    credentials,
+    cookie_name="iba_chatbot_cookie",
+    cookie_key=cookie_key,
+    cookie_expiry_days=7,
+)
+
+# --- Determine identity: logged-in user, guest, or not yet decided ---
+if "guest_mode" not in st.session_state:
+    st.session_state.guest_mode = False
+
+user_role = None
+user_name = None
+
+if st.session_state.guest_mode:
+    user_role = "guest"
+    user_name = "Guest"
+else:
+    try:
+        authenticator.login()
+    except LoginError:
+        # Stale login cookie from a previous run (e.g. an account or
+        # COOKIE_KEY that no longer exists). Drop it and ask for a fresh login.
+        authenticator.cookie_controller.delete_cookie()
+        st.warning("Your session expired or is no longer valid. Please log in again.")
+        st.rerun()
+    auth_status = st.session_state.get("authentication_status")
+
+    if auth_status is False:
+        st.error("Username/password is incorrect")
+    elif auth_status is None:
+        st.warning("Please enter your username and password")
+        st.divider()
+        st.caption("Not a student or staff member?")
+        if st.button("Continue as Guest"):
+            st.session_state.guest_mode = True
+            st.rerun()
+    elif auth_status:
+        user_name = st.session_state.get("name")
+        user_role = username_to_role.get(st.session_state.get("username"))
+
+# --- Chat interface (only once we know who's asking) ---
+if user_role is not None:
+    with st.sidebar:
+        if st.session_state.guest_mode:
+            if st.button("Exit Guest Mode"):
+                st.session_state.guest_mode = False
+                st.rerun()
+        else:
+            authenticator.logout("Logout", "sidebar")
+
+    st.write(f"Welcome, {user_name} ({ROLE_LABELS[user_role]})")
+
+    st.title("University AI Chatbot")
+    st.caption("Ask questions about IBA, extracted largely from the Admissions Policy and Schedule.")
+
+    # Load resources once (cached)
+    @st.cache_resource
+    def load_rag_components():
+        index, bm25, chunks = load_vector_db(FAISS_INDEX_PATH, CHUNKS_PATH)
+        embedder = get_embedder(EMBED_MODEL_NAME)
+        groq_client = get_groq_client()
+        return index, bm25, chunks, embedder, groq_client
+
+    # Load components
+    with st.spinner("Loading AI system..."):
+        index, bm25, chunks, embedder, groq_client = load_rag_components()
+
+    # Chat interface
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
+
+    # Display chat history
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.write(message["content"])
+
+    # User input
+    if prompt := st.chat_input("Ask about admissions, deadlines, or fees..."):
+        # Add user message
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        with st.chat_message("user"):
+            st.write(prompt)
+
+        # Generate response
+        with st.chat_message("assistant"):
+            with st.spinner("Thinking..."):
+                answer, sources = rag_query(
+                    question=prompt,
+                    embedder=embedder,
+                    index=index,
+                    chunks=chunks,
+                    top_k=TOP_K,
+                    groq_client=groq_client,
+                    groq_model=GROQ_MODEL,
+                    bm25=bm25,
+                    role=user_role,
+                )
+                st.write(answer)
+
+                with st.expander("View Sources"):
+                    for chunk in sources:
+                        source = chunk.get("source", chunk["doc_name"])
+                        st.markdown(f"- **{source}**")
+                        st.caption(chunk["text"][:200] + "...")
+                        st.divider()
+
+        # Add assistant message to history
+        st.session_state.messages.append({"role": "assistant", "content": answer})

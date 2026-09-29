@@ -54,11 +54,17 @@ RAG/
    pip install -r requirements.txt
    ```
 
-2. **Configure API Key**
-   Create a `.env` file:
+2. **Configure API Key & Login**
+   Copy `.env.example` to `.env` and fill in your values:
    ```
    GROQ_API_KEY=your_groq_api_key_here
+
+   APP_USERS=[{"username":"dosen1","password":"change_this_password","name":"Dosen Satu","role":"civitas_akademika"},{"username":"mhs1","password":"change_this_password","name":"Mahasiswa Satu","role":"mahasiswa"}]
+   COOKIE_KEY=change_this_to_a_random_32plus_character_string
    ```
+   `APP_USERS` is a JSON array of accounts for the Streamlit web app (`app.py`). Each account has a `role` of either `mahasiswa` or `civitas_akademika`. Visitors without an account can use the "Continue as Guest" button instead of logging in. `COOKIE_KEY` must be at least 32 random characters and is used to encrypt the login session cookie.
+
+   Which documents each role can see is controlled by `DOCUMENT_ACCESS` in `src/config.py` (documents not listed there are open to everyone, including guests). Re-run `build_index.py` after changing it.
 
 3. **Add Data**
    - Place PDFs in `data/`

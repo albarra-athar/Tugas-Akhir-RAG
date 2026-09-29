@@ -6,16 +6,11 @@ Run it again whenever you add new PDFs to the data folder.
 from dotenv import load_dotenv
 load_dotenv()
 
-from src.config import (
-    DATA_DIR, VECTOR_DB_DIR, FAISS_INDEX_PATH, CHUNKS_PATH,
-    CHUNK_SIZE, CHUNK_OVERLAP, EMBED_MODEL_NAME
-)
-
 import os
 import uuid
 from src.config import (
     DATA_DIR, VECTOR_DB_DIR, FAISS_INDEX_PATH, CHUNKS_PATH,
-    CHUNK_SIZE, CHUNK_OVERLAP, EMBED_MODEL_NAME
+    CHUNK_SIZE, CHUNK_OVERLAP, EMBED_MODEL_NAME, get_allowed_roles
 )
 
 from src.pdf_loader import load_all_pdfs_from_folder
@@ -58,13 +53,15 @@ def main():
         text = doc["text"]
         chunks = chunk_text(text, CHUNK_SIZE, CHUNK_OVERLAP)
         doc_source = doc.get("source", doc_name) # Fallback to doc_name if source missing
+        allowed_roles = get_allowed_roles(doc_name)
         for i, ch in enumerate(chunks):
             all_chunks.append({
                 "id": str(uuid.uuid4()),
                 "doc_name": doc_name,
                 "source": doc_source,
                 "chunk_id": i,
-                "text": ch
+                "text": ch,
+                "allowed_roles": allowed_roles
             })
 
     # Create Embeddings

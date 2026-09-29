@@ -1,17 +1,30 @@
 import numpy as np
 
-def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None):
+
+def _is_allowed(chunk: dict, role: str | None) -> bool:
+    if role is None:
+        return True
+    return role in chunk.get("allowed_roles", [role])
+
+
+def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, role: str | None = None):
     """
     Finds the most similar chunks using Hybrid Search (FAISS + BM25).
     Combines scores using Reciprocal Rank Fusion (RRF).
+
+    If `role` is given, only chunks whose "allowed_roles" includes that role
+    are considered (chunks without the field are treated as open to everyone).
     """
+    # Fetch extra candidates so filtering by role still leaves enough results.
+    fetch_n = top_k * 4
+
     # 1. FAISS Search (Semantic)
     q_emb = embedder.encode([query], convert_to_numpy=True).astype("float32")
-    _, faiss_indices = index.search(q_emb, top_k * 2) # Fetch more for fusion
-    
+    _, faiss_indices = index.search(q_emb, fetch_n)
+
     faiss_results = []
     for rank, idx in enumerate(faiss_indices[0]):
-        if idx != -1 and idx < len(chunks):
+        if idx != -1 and idx < len(chunks) and _is_allowed(chunks[idx], role):
             faiss_results.append((chunks[idx], rank))
 
     if not bm25:
@@ -20,7 +33,7 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None):
 
     # 2. BM25 Search (Keyword)
     tokenized_query = query.lower().split()
-    bm25_results = bm25.get_top_n(tokenized_query, chunks, n=top_k * 2)
+    bm25_results = [c for c in bm25.get_top_n(tokenized_query, chunks, n=fetch_n) if _is_allowed(c, role)]
     
     # Map chunks to their BM25 rank
     # Note: BM25 returns chunk objects directly. We need to find their index in the 'chunks' list or just use object identity.

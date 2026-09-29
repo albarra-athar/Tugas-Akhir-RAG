@@ -1,17 +1,17 @@
 from src.retriever import retrieve_top_k
 from src.groq_llm import groq_answer
 
-def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, groq_model, bm25=None):
+def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, groq_model, bm25=None, role=None):
     """
     End-to-end RAG pipeline:
-    1. Retrieve relevant chunks using Hybrid Search.
+    1. Retrieve relevant chunks using Hybrid Search (filtered by role, if given).
     2. Generate answer using Groq.
-    
+
     Returns: (answer_text, list_of_retrieved_chunks)
     """
-    
+
     # Retrieve relevant chunks
-    relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25)
+    relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25, role=role)
     
     if not relevant_chunks:
         return "I couldn't find any information about that in the university documents.", []
