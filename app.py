@@ -7,7 +7,7 @@ import streamlit as st
 from dotenv import load_dotenv
 load_dotenv()
 
-from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL, ROLES
+from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL, ROLES, BASE_DIR
 from src.vector_store import load_vector_db
 from src.embedder import get_embedder
 from src.groq_llm import get_groq_client
@@ -24,28 +24,32 @@ ROLE_LABELS = {
 }
 
 # --- Load & validate registered users (mahasiswa / civitas akademika) ---
-# APP_USERS in .env is a JSON array, e.g.:
-# [{"username":"dosen1","password":"...","name":"Dosen Satu","role":"civitas_akademika"}]
-app_users_raw = os.getenv("APP_USERS")
+# Accounts live in users.json (a JSON array), not .env, so they're easy to
+# manage without touching secrets. See users.example.json for the format.
+USERS_PATH = os.path.join(BASE_DIR, "users.json")
 cookie_key = os.getenv("COOKIE_KEY")
 
-missing = [name for name, val in [("APP_USERS", app_users_raw), ("COOKIE_KEY", cookie_key)] if not val]
-if missing:
-    st.error(f"Missing required .env variable(s): {', '.join(missing)}. See README for setup.")
+if not cookie_key:
+    st.error("Missing required .env variable: COOKIE_KEY. See README for setup.")
     st.stop()
 if len(cookie_key) < 32:
     st.error("COOKIE_KEY in .env must be at least 32 characters long.")
     st.stop()
 
+if not os.path.exists(USERS_PATH):
+    st.error(f"{USERS_PATH} not found. Copy users.example.json to users.json and fill in accounts.")
+    st.stop()
+
 try:
-    app_users = json.loads(app_users_raw)
+    with open(USERS_PATH, "r", encoding="utf-8") as f:
+        app_users = json.load(f)
 except json.JSONDecodeError as e:
-    st.error(f"APP_USERS in .env is not valid JSON: {e}")
+    st.error(f"users.json is not valid JSON: {e}")
     st.stop()
 
 invalid_roles = sorted({u.get("role") for u in app_users if u.get("role") not in ("mahasiswa", "civitas_akademika")})
 if invalid_roles:
-    st.error(f"APP_USERS has invalid role(s): {invalid_roles}. Allowed: mahasiswa, civitas_akademika.")
+    st.error(f"users.json has invalid role(s): {invalid_roles}. Allowed: mahasiswa, civitas_akademika.")
     st.stop()
 
 credentials = {
