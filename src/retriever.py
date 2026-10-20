@@ -1,19 +1,19 @@
 import numpy as np
 
 
-def _is_allowed(chunk: dict, role: str | None, nim: str | None) -> bool:
+def _is_allowed(chunk: dict, role: str | None, allowed_nims: set[str]) -> bool:
     if role is None:
         return True
     if role not in chunk.get("allowed_roles", [role]):
         return False
     owner_nim = chunk.get("owner_nim")
-    if owner_nim is not None and role != "civitas_akademika" and owner_nim != nim:
-        # Personal data (e.g. a transcript) owned by someone else.
+    if owner_nim is not None and owner_nim not in allowed_nims:
+        # Personal data (e.g. a transcript) of a student the asker may not see.
         return False
     return True
 
 
-def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, role: str | None = None, nim: str | None = None):
+def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, role: str | None = None, allowed_nims=None):
     """
     Finds the most similar chunks using Hybrid Search (FAISS + BM25).
     Combines scores using Reciprocal Rank Fusion (RRF).
@@ -21,8 +21,11 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
     If `role` is given, only chunks whose "allowed_roles" includes that role
     are considered (chunks without the field are treated as open to everyone).
     Chunks tagged with "owner_nim" (e.g. a student transcript) are further
-    restricted to the matching `nim`, unless role is "civitas_akademika".
+    restricted to `allowed_nims`: the student's own NIM for a mahasiswa, or
+    their advisees' NIMs for a dosen (civitas_akademika).
     """
+    allowed_nims = set(allowed_nims or [])
+
     # Fetch extra candidates so filtering by role (and re-ranking personal
     # chunks like a transcript, which are vastly outnumbered by general
     # documents) still leaves enough results to work with.
@@ -34,7 +37,7 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
 
     faiss_results = []
     for rank, idx in enumerate(faiss_indices[0]):
-        if idx != -1 and idx < len(chunks) and _is_allowed(chunks[idx], role, nim):
+        if idx != -1 and idx < len(chunks) and _is_allowed(chunks[idx], role, allowed_nims):
             faiss_results.append((chunks[idx], rank))
 
     if not bm25:
@@ -43,7 +46,7 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
 
     # 2. BM25 Search (Keyword)
     tokenized_query = query.lower().split()
-    bm25_results = [c for c in bm25.get_top_n(tokenized_query, chunks, n=fetch_n) if _is_allowed(c, role, nim)]
+    bm25_results = [c for c in bm25.get_top_n(tokenized_query, chunks, n=fetch_n) if _is_allowed(c, role, allowed_nims)]
     
     # Map chunks to their BM25 rank
     # Note: BM25 returns chunk objects directly. We need to find their index in the 'chunks' list or just use object identity.
@@ -71,13 +74,12 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
     # Create a lookup for all chunks by ID to fetching
     all_chunks_map = {c["id"]: c for c in chunks}
 
-    # Boost the asker's own personal chunks (e.g. their transcript) so they
-    # aren't drowned out by the much larger pool of general documents, once
-    # they've already made it into the candidate pool above.
-    if nim is not None:
-        for chunk_id in scores:
-            if all_chunks_map[chunk_id].get("owner_nim") == nim:
-                scores[chunk_id] += 0.05
+    # Boost personal chunks the asker may see (their own transcript, or their
+    # advisees') so they aren't drowned out by the much larger pool of general
+    # documents, once they've already made it into the candidate pool above.
+    for chunk_id in scores:
+        if all_chunks_map[chunk_id].get("owner_nim") in allowed_nims:
+            scores[chunk_id] += 0.05
 
     # Sort by combined score
     sorted_chunk_ids = sorted(scores.keys(), key=lambda x: scores[x], reverse=True)

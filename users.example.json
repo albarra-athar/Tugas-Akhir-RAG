@@ -3,7 +3,11 @@
     "username": "dosen1",
     "password": "change_this_password",
     "name": "Dosen Satu",
-    "role": "civitas_akademika"
+    "role": "civitas_akademika",
+    "bimbingan": [
+      "33210001",
+      "33211002"
+    ]
   },
   {
     "username": "mhs1",

@@ -62,6 +62,8 @@ credentials = {
 }
 username_to_role = {u["username"]: u["role"] for u in app_users}
 username_to_nim = {u["username"]: u["nim"] for u in app_users if u.get("nim")}
+# Dosen (civitas_akademika) only: list of advisee NIMs they're allowed to see.
+username_to_bimbingan = {u["username"]: [str(n) for n in u.get("bimbingan", [])] for u in app_users}
 
 authenticator = stauth.Authenticate(
     credentials,
@@ -77,6 +79,7 @@ if "guest_mode" not in st.session_state:
 user_role = None
 user_name = None
 user_nim = None
+user_bimbingan = []
 
 if st.session_state.guest_mode:
     user_role = "guest"
@@ -105,6 +108,8 @@ else:
         user_name = st.session_state.get("name")
         user_role = username_to_role.get(st.session_state.get("username"))
         user_nim = username_to_nim.get(st.session_state.get("username"))
+        if user_role == "civitas_akademika":
+            user_bimbingan = username_to_bimbingan.get(st.session_state.get("username"), [])
 
 # Chat history lives in session_state, which persists across logout/login
 # in the same browser session. Without this check, logging out and a
@@ -132,11 +137,18 @@ if user_role is not None:
         else:
             authenticator.logout("Logout", "sidebar")
 
-if user_role == "mahasiswa":
-    with st.expander("📊 Profil Akademik Saya"):
-        render_student_profile(get_profile(user_nim))
-
     st.write(f"Welcome, {user_name} ({ROLE_LABELS[user_role]})")
+
+    if user_role == "mahasiswa":
+        with st.expander("📊 Profil Akademik Saya"):
+            render_student_profile(get_profile(user_nim))
+    elif user_role == "civitas_akademika" and user_bimbingan:
+        with st.expander(f"👥 Mahasiswa Bimbingan ({len(user_bimbingan)})"):
+            def _label(nim):
+                p = get_profile(nim)
+                return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
+            selected_nim = st.selectbox("Pilih mahasiswa", user_bimbingan, format_func=_label)
+            render_student_profile(get_profile(selected_nim))
 
     st.title("University AI Chatbot")
     st.caption("Ask questions about IBA, extracted largely from the Admissions Policy and Schedule.")
@@ -182,6 +194,7 @@ if user_role == "mahasiswa":
                     bm25=bm25,
                     role=user_role,
                     nim=user_nim,
+                    advisee_nims=user_bimbingan,
                 )
                 st.write(answer)
 
