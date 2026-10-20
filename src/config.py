@@ -42,3 +42,7 @@ DEFAULT_DOCUMENT_ROLES = ROLES
 def get_allowed_roles(doc_name: str) -> list[str]:
     """Returns the roles allowed to access chunks from the given document."""
     return DOCUMENT_ACCESS.get(doc_name, DEFAULT_DOCUMENT_ROLES)
+
+#BUILD PROFILE FOR MAHASISWA
+STUDENT_DATA_DIR = os.path.join(DATA_DIR, "mahasiswa")          # input: transkrip CSV
+STUDENT_PROFILE_DIR = os.path.join(VECTOR_DB_DIR, "mahasiswa")  # output: profil JSON
