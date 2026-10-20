@@ -15,6 +15,7 @@ from src.config import (
 
 from src.pdf_loader import load_all_pdfs_from_folder
 from src.html_loader import load_all_html_from_folder
+from src.xlsx_loader import load_all_transcripts_from_folder, chunk_transcript
 from src.chunker import chunk_text
 from src.embedder import get_embedder, embed_texts
 from src.vector_store import build_faiss_index, build_bm25_index, save_vector_db
@@ -39,30 +40,43 @@ def main():
     html_docs = load_all_html_from_folder(html_dir)
     print(f"Found {len(html_docs)} HTML files.")
 
+    # 3. Load student transcripts from the root 'data' folder (.xlsx)
+    print(f"Scanning for transcripts (.xlsx) in {DATA_DIR}...")
+    transcript_docs = load_all_transcripts_from_folder(DATA_DIR)
+    print(f"Found {len(transcript_docs)} transcripts.")
+
     # Combine docs
-    docs = pdf_docs + html_docs
-    
+    docs = pdf_docs + html_docs + transcript_docs
+
     if not docs:
         print("No documents found! Check your data directory.")
         return
-    
+
     # Chunk all documents
     all_chunks = []
     for doc in docs:
         doc_name = doc["doc_name"]
-        text = doc["text"]
-        chunks = chunk_text(text, CHUNK_SIZE, CHUNK_OVERLAP)
         doc_source = doc.get("source", doc_name) # Fallback to doc_name if source missing
         allowed_roles = get_allowed_roles(doc_name)
+        owner_nim = doc.get("nim")  # Only set for transcripts; restricts the chunk to its owner.
+
+        if owner_nim is not None:
+            chunks = chunk_transcript(doc)
+        else:
+            chunks = chunk_text(doc["text"], CHUNK_SIZE, CHUNK_OVERLAP)
+
         for i, ch in enumerate(chunks):
-            all_chunks.append({
+            chunk = {
                 "id": str(uuid.uuid4()),
                 "doc_name": doc_name,
                 "source": doc_source,
                 "chunk_id": i,
                 "text": ch,
                 "allowed_roles": allowed_roles
-            })
+            }
+            if owner_nim is not None:
+                chunk["owner_nim"] = owner_nim
+            all_chunks.append(chunk)
 
     # Create Embeddings
     print("Creating embeddings (this may take a while)...")

@@ -1,0 +1,21 @@
+[
+  {
+    "username": "dosen1",
+    "password": "change_this_password",
+    "name": "Dosen Satu",
+    "role": "civitas_akademika"
+  },
+  {
+    "username": "mhs1",
+    "password": "change_this_password",
+    "name": "Mahasiswa Satu",
+    "role": "mahasiswa"
+  },
+  {
+    "username": "33210001",
+    "password": "change_this_password",
+    "name": "Mahasiswa Dua",
+    "role": "mahasiswa",
+    "nim": "33210001"
+  }
+]

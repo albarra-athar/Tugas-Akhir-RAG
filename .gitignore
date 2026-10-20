@@ -3,6 +3,9 @@
 .env.local
 .env.*.local
 
+# User accounts (contains passwords)
+users.json
+
 # Python
 __pycache__/
 *.py[cod]

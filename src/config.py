@@ -32,16 +32,23 @@ ROLES = ["guest", "mahasiswa", "civitas_akademika"]
 
 # Per-document access control: maps a document filename (doc_name, as stored
 # during indexing) to the list of roles allowed to see chunks from it.
-# A document not listed here defaults to DEFAULT_DOCUMENT_ROLES (open to all).
+# A document not listed here defaults to DEFAULT_DOCUMENT_ROLES (open to all),
+# except .xlsx transcripts which default to DEFAULT_TRANSCRIPT_ROLES (logged-in
+# users only - guests never see personal student data).
 DOCUMENT_ACCESS = {
     # "some-internal-only-file.pdf": ["civitas_akademika"],
 }
 DEFAULT_DOCUMENT_ROLES = ROLES
+DEFAULT_TRANSCRIPT_ROLES = ["mahasiswa", "civitas_akademika"]
 
 
 def get_allowed_roles(doc_name: str) -> list[str]:
     """Returns the roles allowed to access chunks from the given document."""
-    return DOCUMENT_ACCESS.get(doc_name, DEFAULT_DOCUMENT_ROLES)
+    if doc_name in DOCUMENT_ACCESS:
+        return DOCUMENT_ACCESS[doc_name]
+    if doc_name.lower().endswith(".xlsx"):
+        return DEFAULT_TRANSCRIPT_ROLES
+    return DEFAULT_DOCUMENT_ROLES
 
 #BUILD PROFILE FOR MAHASISWA
 STUDENT_DATA_DIR = os.path.join(DATA_DIR, "mahasiswa")          # input: transkrip CSV

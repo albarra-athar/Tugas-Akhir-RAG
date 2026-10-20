@@ -7,11 +7,13 @@ import streamlit as st
 from dotenv import load_dotenv
 load_dotenv()
 
-from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL, ROLES
+from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL, ROLES, BASE_DIR
 from src.vector_store import load_vector_db
 from src.embedder import get_embedder
 from src.groq_llm import get_groq_client
 from src.rag_chain import rag_query
+from src.mhs_store import get_profile
+from src.mhs_tampilan import render_student_profile
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.exceptions import LoginError
 
@@ -24,28 +26,32 @@ ROLE_LABELS = {
 }
 
 # --- Load & validate registered users (mahasiswa / civitas akademika) ---
-# APP_USERS in .env is a JSON array, e.g.:
-# [{"username":"dosen1","password":"...","name":"Dosen Satu","role":"civitas_akademika"}]
-app_users_raw = os.getenv("APP_USERS")
+# Accounts live in users.json (a JSON array), not .env, so they're easy to
+# manage without touching secrets. See users.example.json for the format.
+USERS_PATH = os.path.join(BASE_DIR, "users.json")
 cookie_key = os.getenv("COOKIE_KEY")
 
-missing = [name for name, val in [("APP_USERS", app_users_raw), ("COOKIE_KEY", cookie_key)] if not val]
-if missing:
-    st.error(f"Missing required .env variable(s): {', '.join(missing)}. See README for setup.")
+if not cookie_key:
+    st.error("Missing required .env variable: COOKIE_KEY. See README for setup.")
     st.stop()
 if len(cookie_key) < 32:
     st.error("COOKIE_KEY in .env must be at least 32 characters long.")
     st.stop()
 
+if not os.path.exists(USERS_PATH):
+    st.error(f"{USERS_PATH} not found. Copy users.example.json to users.json and fill in accounts.")
+    st.stop()
+
 try:
-    app_users = json.loads(app_users_raw)
+    with open(USERS_PATH, "r", encoding="utf-8") as f:
+        app_users = json.load(f)
 except json.JSONDecodeError as e:
-    st.error(f"APP_USERS in .env is not valid JSON: {e}")
+    st.error(f"users.json is not valid JSON: {e}")
     st.stop()
 
 invalid_roles = sorted({u.get("role") for u in app_users if u.get("role") not in ("mahasiswa", "civitas_akademika")})
 if invalid_roles:
-    st.error(f"APP_USERS has invalid role(s): {invalid_roles}. Allowed: mahasiswa, civitas_akademika.")
+    st.error(f"users.json has invalid role(s): {invalid_roles}. Allowed: mahasiswa, civitas_akademika.")
     st.stop()
 
 credentials = {
@@ -55,6 +61,7 @@ credentials = {
     }
 }
 username_to_role = {u["username"]: u["role"] for u in app_users}
+username_to_nim = {u["username"]: u["nim"] for u in app_users if u.get("nim")}
 
 authenticator = stauth.Authenticate(
     credentials,
@@ -69,6 +76,7 @@ if "guest_mode" not in st.session_state:
 
 user_role = None
 user_name = None
+user_nim = None
 
 if st.session_state.guest_mode:
     user_role = "guest"
@@ -96,6 +104,23 @@ else:
     elif auth_status:
         user_name = st.session_state.get("name")
         user_role = username_to_role.get(st.session_state.get("username"))
+        user_nim = username_to_nim.get(st.session_state.get("username"))
+
+# Chat history lives in session_state, which persists across logout/login
+# in the same browser session. Without this check, logging out and a
+# different person logging back in (e.g. on a shared computer) would still
+# show the previous person's chat - including anything sensitive like
+# transcript answers. Reset it whenever the logged-in identity changes.
+if user_role == "guest":
+    identity_key = "guest"
+elif user_role is not None:
+    identity_key = f"user:{st.session_state.get('username')}"
+else:
+    identity_key = None
+
+if identity_key is not None and st.session_state.get("_chat_identity") != identity_key:
+    st.session_state.messages = []
+    st.session_state["_chat_identity"] = identity_key
 
 # --- Chat interface (only once we know who's asking) ---
 if user_role is not None:
@@ -106,6 +131,10 @@ if user_role is not None:
                 st.rerun()
         else:
             authenticator.logout("Logout", "sidebar")
+
+if user_role == "mahasiswa":
+    with st.expander("📊 Profil Akademik Saya"):
+        render_student_profile(get_profile(user_nim))
 
     st.write(f"Welcome, {user_name} ({ROLE_LABELS[user_role]})")
 
@@ -125,8 +154,7 @@ if user_role is not None:
         index, bm25, chunks, embedder, groq_client = load_rag_components()
 
     # Chat interface
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
+    st.session_state.setdefault("messages", [])
 
     # Display chat history
     for message in st.session_state.messages:
@@ -153,6 +181,7 @@ if user_role is not None:
                     groq_model=GROQ_MODEL,
                     bm25=bm25,
                     role=user_role,
+                    nim=user_nim,
                 )
                 st.write(answer)
 

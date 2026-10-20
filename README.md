@@ -58,11 +58,18 @@ RAG/
    Copy `.env.example` to `.env` and fill in your values:
    ```
    GROQ_API_KEY=your_groq_api_key_here
-
-   APP_USERS=[{"username":"dosen1","password":"change_this_password","name":"Dosen Satu","role":"civitas_akademika"},{"username":"mhs1","password":"change_this_password","name":"Mahasiswa Satu","role":"mahasiswa"}]
    COOKIE_KEY=change_this_to_a_random_32plus_character_string
    ```
-   `APP_USERS` is a JSON array of accounts for the Streamlit web app (`app.py`). Each account has a `role` of either `mahasiswa` or `civitas_akademika`. Visitors without an account can use the "Continue as Guest" button instead of logging in. `COOKIE_KEY` must be at least 32 random characters and is used to encrypt the login session cookie.
+   `COOKIE_KEY` must be at least 32 random characters and is used to encrypt the login session cookie.
+
+   Copy `users.example.json` to `users.json` and fill in accounts for the Streamlit web app (`app.py`):
+   ```json
+   [
+     {"username": "dosen1", "password": "change_this_password", "name": "Dosen Satu", "role": "civitas_akademika"},
+     {"username": "mhs1", "password": "change_this_password", "name": "Mahasiswa Satu", "role": "mahasiswa"}
+   ]
+   ```
+   Each account's `role` is either `mahasiswa` or `civitas_akademika`. Visitors without an account can use the "Continue as Guest" button instead of logging in. Both `.env` and `users.json` are gitignored — never commit them.
 
    Which documents each role can see is controlled by `DOCUMENT_ACCESS` in `src/config.py` (documents not listed there are open to everyone, including guests). Re-run `build_index.py` after changing it.
 

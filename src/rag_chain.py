@@ -2,23 +2,24 @@ from src.retriever import retrieve_top_k
 from src.groq_llm import groq_answer
 from src.mhs_tools import blok_prompt
 
-def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, groq_model, bm25=None, role=None):
+
+def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, groq_model, bm25=None, role=None, nim=None):
     """
     End-to-end RAG pipeline:
-    1. Retrieve relevant chunks using Hybrid Search (filtered by role, if given).
-    2. Generate answer using Groq.
+    1. Retrieve relevant chunks using Hybrid Search (filtered by role/nim, if given).
+    2. Add the logged-in student's own academic profile (mahasiswa only).
+    3. Generate answer using Groq.
 
     Returns: (answer_text, list_of_retrieved_chunks)
     """
-
-    # Retrieve relevant chunks
-    relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25, role=role)
-
+    relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25, role=role, nim=nim)
     context_texts = [f"[REGULASI]\n{c['text']}" for c in relevant_chunks]
 
-    profil = blok_prompt()
-    if profil:
-        context_texts.append(f"[DATA AKADEMIK MAHASISWA]\n{profil}")
+    # Only a student sees their own profile; guests and staff never get one.
+    if role == "mahasiswa":
+        profil = blok_prompt(nim)
+        if profil:
+            context_texts.append(f"[DATA AKADEMIK MAHASISWA]\n{profil}")
 
     if not context_texts:
         return "Saya tidak menemukan informasi tersebut dalam dokumen yang tersedia.", []
@@ -27,6 +28,8 @@ def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, g
     return answer, relevant_chunks
 
 '''
+relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25, role=role, nim=nim)
+
     if not relevant_chunks:
         return "Tidak ada informasi terkait yang ditemukan dalam buku aturan.", []
     

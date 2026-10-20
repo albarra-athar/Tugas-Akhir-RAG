@@ -1,12 +1,14 @@
 """Memuat profil mahasiswa yang sudah dibangun dari CSV."""
 import json
-from functools import lru_cache
 from pathlib import Path
 
-PROFILE_PATH = Path("vectordb/mahasiswa/33210001.json")
+from src.config import STUDENT_PROFILE_DIR
 
-@lru_cache(maxsize=1)
-def get_profile() -> dict | None:
-    if not PROFILE_PATH.exists():
+
+def get_profile(nim: str | None) -> dict | None:
+    if not nim:
         return None
-    return json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+    path = Path(STUDENT_PROFILE_DIR) / f"{nim}.json"
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
