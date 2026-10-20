@@ -11,6 +11,25 @@ def get_groq_client():
         raise ValueError("Missing GROQ_API_KEY in .env")
     return Groq(api_key=api_key)
 
+SYSTEM_PROMPT = """Kamu adalah asisten akademik Program Doktor STEI ITB.
+
+Konteks yang diberikan dapat berisi dua jenis sumber:
+- [REGULASI] kutipan dokumen peraturan akademik dan panduan program doktor
+- [DATA AKADEMIK MAHASISWA] transkrip dan ringkasan akademik penanya
+
+Pedoman menjawab:
+1. Gunakan hanya informasi dari konteks. Jangan menambah dari pengetahuan luar.
+2. Tidak semua konteks harus dipakai. Ambil yang relevan dengan pertanyaan saja.
+3. Saat mengutip regulasi, sebutkan BAB dan subbabnya.
+4. Saat menyebut data akademik mahasiswa, sampaikan angkanya langsung tanpa sitasi.
+5. Angka IPK, SKS, dan mutu pada data akademik sudah dihitung dan sudah benar.
+   Gunakan apa adanya, jangan menghitung ulang atau mengoreksi.
+6. Jika pertanyaan menyangkut keduanya, hubungkan secara wajar: sebutkan
+   ketentuan dari regulasi, lalu bandingkan dengan kondisi mahasiswa.
+7. Jika informasi tidak ada dalam konteks, katakan bahwa informasi tersebut
+   tidak ditemukan dalam dokumen yang tersedia. Jangan mengarang.
+8. Jawab dalam Bahasa Indonesia, ringkas dan jelas."""
+
 def groq_answer(client, model: str, question: str, context_chunks: list[str]):
     """
     Sends retrieved context + user question to Groq's LLM.
@@ -23,8 +42,7 @@ def groq_answer(client, model: str, question: str, context_chunks: list[str]):
         "Use ONLY the provided context. If the answer is not in the context, say:\n"
         "'I could not find this in the provided paper context.'"
     )
-
-    user_prompt = f"""
+    user_prompt = f"""[KONTEKS]
 Context from paper:
 {context_text}
 
@@ -33,11 +51,10 @@ Question:
 
 Answer clearly:
 """
-
     completion = client.chat.completions.create(
         model=model,  # "llama-3.3-70b-versatile"
         messages=[
-            {"role": "system", "content": system_prompt},
+            {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt},
         ],
         temperature=0.2,  # Low = more factual, less creative
