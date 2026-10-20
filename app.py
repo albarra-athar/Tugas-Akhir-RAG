@@ -104,6 +104,22 @@ else:
         user_role = username_to_role.get(st.session_state.get("username"))
         user_nim = username_to_nim.get(st.session_state.get("username"))
 
+# Chat history lives in session_state, which persists across logout/login
+# in the same browser session. Without this check, logging out and a
+# different person logging back in (e.g. on a shared computer) would still
+# show the previous person's chat - including anything sensitive like
+# transcript answers. Reset it whenever the logged-in identity changes.
+if user_role == "guest":
+    identity_key = "guest"
+elif user_role is not None:
+    identity_key = f"user:{st.session_state.get('username')}"
+else:
+    identity_key = None
+
+if identity_key is not None and st.session_state.get("_chat_identity") != identity_key:
+    st.session_state.messages = []
+    st.session_state["_chat_identity"] = identity_key
+
 # --- Chat interface (only once we know who's asking) ---
 if user_role is not None:
     with st.sidebar:
@@ -132,8 +148,7 @@ if user_role is not None:
         index, bm25, chunks, embedder, groq_client = load_rag_components()
 
     # Chat interface
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
+    st.session_state.setdefault("messages", [])
 
     # Display chat history
     for message in st.session_state.messages:
