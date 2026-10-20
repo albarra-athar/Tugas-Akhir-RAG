@@ -59,6 +59,7 @@ credentials = {
     }
 }
 username_to_role = {u["username"]: u["role"] for u in app_users}
+username_to_nim = {u["username"]: u["nim"] for u in app_users if u.get("nim")}
 
 authenticator = stauth.Authenticate(
     credentials,
@@ -73,6 +74,7 @@ if "guest_mode" not in st.session_state:
 
 user_role = None
 user_name = None
+user_nim = None
 
 if st.session_state.guest_mode:
     user_role = "guest"
@@ -100,6 +102,7 @@ else:
     elif auth_status:
         user_name = st.session_state.get("name")
         user_role = username_to_role.get(st.session_state.get("username"))
+        user_nim = username_to_nim.get(st.session_state.get("username"))
 
 # --- Chat interface (only once we know who's asking) ---
 if user_role is not None:
@@ -157,6 +160,7 @@ if user_role is not None:
                     groq_model=GROQ_MODEL,
                     bm25=bm25,
                     role=user_role,
+                    nim=user_nim,
                 )
                 st.write(answer)
 

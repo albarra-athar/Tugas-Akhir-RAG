@@ -9,3 +9,5 @@ beautifulsoup4
 rank_bm25
 langchain-text-splitters
 streamlit-authenticator
+pandas
+openpyxl
