@@ -150,8 +150,8 @@ if user_role is not None:
             selected_nim = st.selectbox("Pilih mahasiswa", user_bimbingan, format_func=_label)
             render_student_profile(get_profile(selected_nim))
 
-    st.title("ITB Doctoral Curriculum Assistant")
-    st.caption("Ask any questions about ITB Regulations Related to Doctoral Program")
+    st.title("Chatbot Informasi Akademik Program Doktor ITB")
+    st.caption("Silakan ajukan pertanyaan mengenai peraturan akademik dan persyaratan Program Doktor (S3) di ITB!")
 
     # Load resources once (cached)
     @st.cache_resource
