@@ -140,7 +140,7 @@ if user_role is not None:
     st.write(f"Welcome, {user_name} ({ROLE_LABELS[user_role]})")
 
     if user_role == "mahasiswa":
-        with st.expander("📊 Profil Akademik Saya"):
+        with st.expander("📊 Profil Akademik"):
             render_student_profile(get_profile(user_nim))
     elif user_role == "civitas_akademika" and user_bimbingan:
         with st.expander(f"👥 Mahasiswa Bimbingan ({len(user_bimbingan)})"):
@@ -150,8 +150,8 @@ if user_role is not None:
             selected_nim = st.selectbox("Pilih mahasiswa", user_bimbingan, format_func=_label)
             render_student_profile(get_profile(selected_nim))
 
-    st.title("University AI Chatbot")
-    st.caption("Ask questions about IBA, extracted largely from the Admissions Policy and Schedule.")
+    st.title("ITB Doctoral Curriculum Assistant")
+    st.caption("Ask any questions about ITB Regulations Related to Doctoral Program")
 
     # Load resources once (cached)
     @st.cache_resource
