@@ -19,10 +19,10 @@ CHUNK_OVERLAP = 150 #characters overlap between chunks, calculated to 10-20% of 
 
 
 # Retrieval
-TOP_K = 4
+TOP_K = 7
 
 # Embeddings
-EMBED_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+EMBED_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 # Groq model
 GROQ_MODEL = "openai/gpt-oss-120b"

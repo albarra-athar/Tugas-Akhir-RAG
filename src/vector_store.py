@@ -4,6 +4,7 @@ import pickle
 import numpy as np
 import faiss
 from rank_bm25 import BM25Okapi
+from src.tokenizer import tokenize
 
 def ensure_dir(path: str):
     """Creates a directory if it doesn't exist."""

@@ -17,7 +17,7 @@ from src.mhs_tampilan import render_student_profile
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.exceptions import LoginError
 
-st.set_page_config(page_title="IBA Chatbot", layout="centered")
+st.set_page_config(page_title="S3 ITB Curriculum Assistant", layout="centered")
 
 ROLE_LABELS = {
     "civitas_akademika": "Civitas Akademika",

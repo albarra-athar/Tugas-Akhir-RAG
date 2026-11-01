@@ -1,5 +1,16 @@
 import os
+import re
 from pypdf import PdfReader
+
+# Baris daftar isi
+DOT_LINE = re.compile(r"^.*\.{5,}.*$\n?", re.M)
+
+# Salah baca OCR yang sering muncul pada PDF hasil scan
+OCR_FIXES = {
+    "jumal": "jurnal", "intemasional": "internasional", "keluamya": "keluarnya",
+    "Kornisi": "Komisi", "1TB": "ITB", "W akil": "Wakil", "bi dang": "bidang",
+    "Ketola": "Kelola", "Sasarnn": "Sasaran", "lll.": "III.",
+}
 
 def load_pdf_text(pdf_path: str) -> str:
     """
@@ -11,7 +22,9 @@ def load_pdf_text(pdf_path: str) -> str:
     pages = []
     for page in reader.pages:
         text = page.extract_text() or "" # Get text from each page
-        text = text.replace("\n", " ").strip() # Remove newlines and extra spaces
+        text = DOT_LINE.sub("", text).strip() # Remove table of contents lines
+        for wrong, right in OCR_FIXES.items(): # Fix common OCR errors
+            text = text.replace(wrong, right)
         if text:
             pages.append(text)
 

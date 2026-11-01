@@ -16,7 +16,7 @@ from src.config import (
 from src.pdf_loader import load_all_pdfs_from_folder
 from src.html_loader import load_all_html_from_folder
 from src.xlsx_loader import load_all_transcripts_from_folder, chunk_transcript
-from src.chunker import chunk_text
+from src.chunker import chunk_sections
 from src.embedder import get_embedder, embed_texts
 from src.vector_store import build_faiss_index, build_bm25_index, save_vector_db
 
@@ -59,11 +59,12 @@ def main():
         doc_source = doc.get("source", doc_name) # Fallback to doc_name if source missing
         allowed_roles = get_allowed_roles(doc_name)
         owner_nim = doc.get("nim")  # Only set for transcripts; restricts the chunk to its owner.
-
+        print(doc_name, "| panjang teks:", len(doc.get("text", "")))
+        
         if owner_nim is not None:
             chunks = chunk_transcript(doc)
         else:
-            chunks = chunk_text(doc["text"], CHUNK_SIZE, CHUNK_OVERLAP)
+            chunks = chunk_sections(doc["text"], CHUNK_SIZE, CHUNK_OVERLAP)
 
         for i, ch in enumerate(chunks):
             chunk = {

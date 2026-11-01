@@ -30,11 +30,16 @@ def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, g
     """
     advisee_nims = advisee_nims or []
     if role == "mahasiswa":
-        allowed_nims = [nim] if nim else []
+        visible_nims = [nim] if nim else []
     elif role == "civitas_akademika":
-        allowed_nims = advisee_nims
+        visible_nims = advisee_nims
     else:
-        allowed_nims = []
+        visible_nims = []
+
+    # A student's profile (added below) already covers their transcript, and
+    # the boosted transcript chunks would push regulations out of the top_k.
+    # Only retrieve transcript chunks for students with no profile.
+    allowed_nims = [n for n in visible_nims if get_profile(n) is None]
 
     relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25, role=role, allowed_nims=allowed_nims)
     context_texts = [f"[REGULASI]\n{c['text']}" for c in relevant_chunks]

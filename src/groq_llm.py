@@ -1,6 +1,7 @@
 import os
 from groq import Groq
 
+
 def get_groq_client():
     """
     Creates a Groq API client using the API key from .env file.
@@ -11,6 +12,7 @@ def get_groq_client():
         raise ValueError("Missing GROQ_API_KEY in .env")
     return Groq(api_key=api_key)
 
+
 SYSTEM_PROMPT = """Kamu adalah asisten akademik Program Doktor STEI ITB.
 
 Konteks yang diberikan dapat berisi beberapa jenis sumber:
@@ -20,6 +22,7 @@ Konteks yang diberikan dapat berisi beberapa jenis sumber:
 - [DATA MAHASISWA BIMBINGAN] transkrip dan ringkasan akademik salah satu
   mahasiswa bimbingan penanya. Jika penanya menanyakan mahasiswa tertentu,
   cocokkan berdasarkan nama atau NIM.
+Bagian yang bertuliskan (tidak ada) berarti datanya tidak tersedia.
 
 Pedoman menjawab:
 1. Gunakan hanya informasi dari konteks. Jangan menambah dari pengetahuan luar.
@@ -32,36 +35,79 @@ Pedoman menjawab:
    ketentuan dari regulasi, lalu bandingkan dengan kondisi mahasiswa.
 7. Jika informasi tidak ada dalam konteks, katakan bahwa informasi tersebut
    tidak ditemukan dalam dokumen yang tersedia. Jangan mengarang.
-8. Jawab dalam Bahasa Indonesia, ringkas dan jelas."""
+8. Jawab dalam Bahasa Indonesia, ringkas dan jelas.
+9. Setiap syarat atau aturan harus berasal dari [REGULASI] dan menyebut dokumen
+   serta subbabnya. Jangan menyimpulkan syarat dari nama mata kuliah atau status transkrip.
+10. Untuk setiap syarat, tulis salah satu status: TERPENUHI, BELUM TERPENUHI, atau
+    TIDAK ADA DATA. Gunakan TIDAK ADA DATA jika konteks tidak memuat buktinya,
+    misalnya publikasi atau persetujuan disertasi.
+11. Jangan menyebut tanggal atau semester perkiraan kecuali tertulis di konteks.
+    Jika tidak ada, jelaskan apa yang masih harus dipenuhi.
+12. Jika regulasi yang relevan tidak ada di konteks, katakan demikian.
+    Jangan melengkapinya dari pengetahuan umum."""
 
-def groq_answer(client, model: str, question: str, context_chunks: list[str]):
+
+def _format_chunks(chunks: list) -> str:
+    """Formats chunks as '[doc_name]\\ntext' blocks. Accepts dicts or plain strings."""
+    if not chunks:
+        return "(tidak ada)"
+    parts = []
+    for c in chunks:
+        if isinstance(c, dict):
+            parts.append(f"[{c.get('doc_name', 'tanpa nama')}]\n{c.get('text', '')}")
+        else:
+            parts.append(str(c))
+    return "\n\n".join(parts)
+
+
+def groq_answer(
+    client,
+    model: str,
+    question: str,
+    context_chunks: list,
+    data_akademik: str = "",
+    daftar_bimbingan: str = "",
+    data_bimbingan: str = "",
+):
     """
     Sends retrieved context + user question to Groq's LLM.
-    Returns the generated answer as a string.
+    Regulation chunks and transcript chunks (those with owner_nim) are
+    separated automatically. Returns the generated answer as a string.
     """
-    context_text = "\n\n---\n\n".join(context_chunks)
+    context_chunks = context_chunks or []
+    regulasi_chunks = [
+        c for c in context_chunks
+        if not (isinstance(c, dict) and c.get("owner_nim"))
+    ]
+    transkrip_chunks = [
+        c for c in context_chunks
+        if isinstance(c, dict) and c.get("owner_nim")
+    ]
 
-    system_prompt = (
-        "You are a helpful assistant answering questions from a research paper.\n"
-        "Use ONLY the provided context. If the answer is not in the context, say:\n"
-        "'I could not find this in the provided paper context.'"
-    )
-    user_prompt = f"""[KONTEKS]
-Context from paper:
-{context_text}
+    if not data_akademik and transkrip_chunks:
+        data_akademik = _format_chunks(transkrip_chunks)
 
-Question:
-{question}
+    user_prompt = f"""[REGULASI]
+{_format_chunks(regulasi_chunks)}
 
-Answer clearly:
-"""
+[DATA AKADEMIK MAHASISWA]
+{data_akademik or "(tidak ada)"}
+
+[DAFTAR MAHASISWA BIMBINGAN]
+{daftar_bimbingan or "(tidak ada)"}
+
+[DATA MAHASISWA BIMBINGAN]
+{data_bimbingan or "(tidak ada)"}
+
+[PERTANYAAN]
+{question}"""
+
     completion = client.chat.completions.create(
         model=model,  # "llama-3.3-70b-versatile"
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user_prompt},
         ],
-        temperature=0.2,  # Low = more factual, less creative
+        temperature=0,
     )
-
     return completion.choices[0].message.content
