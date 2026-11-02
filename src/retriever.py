@@ -45,7 +45,7 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
         return [res[0] for res in faiss_results[:top_k]]
 
     # 2. BM25 Search (Keyword)
-    tokenized_query = query.lower().split()
+    tokenized_query = tokenize(query)
     bm25_results = [c for c in bm25.get_top_n(tokenized_query, chunks, n=fetch_n) if _is_allowed(c, role, allowed_nims)]
     
     # Map chunks to their BM25 rank

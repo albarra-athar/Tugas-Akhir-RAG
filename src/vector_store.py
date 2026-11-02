@@ -24,7 +24,7 @@ def build_bm25_index(chunks: list):
     """
     Creates a BM25 index from text chunks.
     """
-    tokenized_corpus = [chunk["text"].lower().split() for chunk in chunks]
+    tokenized_corpus = [tokenize(c["text"]) for c in chunks]
     bm25 = BM25Okapi(tokenized_corpus)
     return bm25
 
