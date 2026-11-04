@@ -1,5 +1,6 @@
 import os
 from groq import Groq
+import json
 
 
 def get_groq_client():
@@ -44,8 +45,62 @@ Pedoman menjawab:
 11. Jangan menyebut tanggal atau semester perkiraan kecuali tertulis di konteks.
     Jika tidak ada, jelaskan apa yang masih harus dipenuhi.
 12. Jika regulasi yang relevan tidak ada di konteks, katakan demikian.
-    Jangan melengkapinya dari pengetahuan umum."""
+    Jangan melengkapinya dari pengetahuan umum.
+13. Jika pengguna meminta seluruh isi pasal atau subbab, tuliskan semua ayat dan
+    butirnya secara lengkap sesuai urutan di konteks. Jangan meringkas.
+    Potongan teks dalam satu pasal bisa tumpang tindih di bagian sambungannya;
+    jangan tulis bagian yang sama dua kali.
+    """
 
+# In order to be more autonomous, the LLM can be asked to rewrite the query to be more specifiC
+''' GRADE_PROMPT = """Kamu menilai apakah potongan regulasi cukup untuk menjawab pertanyaan.
+Balas HANYA dalam JSON: {"cukup": true atau false, "kueri_baru": "..."}
+Jika tidak cukup, isi kueri_baru dengan kueri pencarian baru yang memakai istilah resmi
+regulasi program doktor ITB dan berbeda dari kueri sebelumnya.
+Jika cukup, isi kueri_baru dengan string kosong."""
+
+
+def grade_context(client, question, chunks, model="llama-3.1-8b-instant"):
+    """Asks a small LLM whether the retrieved regulation chunks can answer the question."""
+    preview = "\n\n".join(
+        c["text"][:400] for c in chunks if not c.get("owner_nim")
+    )[:6000]
+    try:
+        r = client.chat.completions.create(
+            model=model,
+            temperature=0,
+            max_tokens=120,
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": GRADE_PROMPT},
+                {"role": "user", "content": f"PERTANYAAN:\n{question}\n\nPOTONGAN:\n{preview}"},
+            ],
+        )
+        data = json.loads(r.choices[0].message.content)
+        return bool(data.get("cukup")), str(data.get("kueri_baru", "")).strip()
+    except Exception:
+        return True, ""
+'''
+
+def agentic_retrieve(client, question, retrieve_fn, max_rounds=2, max_chunks=30):
+    """
+    Corrective RAG loop: rewrite -> retrieve -> grade -> (re-query) -> merge.
+    retrieve_fn takes a query string and returns a list of chunk dicts.
+    """
+    query = rewrite_query(client, question)
+    chunks = retrieve_fn(query)
+    print(f"[agent] putaran 1 | kueri: {query}")
+
+    for i in range(max_rounds):
+        cukup, new_q = grade_context(client, question, chunks)
+        if cukup or not new_q:
+            print(f"[agent] konteks cukup setelah {i + 1} putaran")
+            break
+        print(f"[agent] putaran {i + 2} | kueri baru: {new_q}")
+        seen = {c.get("id") for c in chunks}
+        chunks += [c for c in retrieve_fn(new_q) if c.get("id") not in seen]
+
+    return chunks[:max_chunks]
 
 def _format_chunks(chunks: list) -> str:
     """Formats chunks as '[doc_name]\\ntext' blocks. Accepts dicts or plain strings."""
@@ -109,5 +164,6 @@ def groq_answer(
             {"role": "user", "content": user_prompt},
         ],
         temperature=0,
+        max_tokens=4096,
     )
     return completion.choices[0].message.content

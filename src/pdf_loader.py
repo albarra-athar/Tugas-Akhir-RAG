@@ -9,7 +9,8 @@ DOT_LINE = re.compile(r"^.*\.{5,}.*$\n?", re.M)
 OCR_FIXES = {
     "jumal": "jurnal", "intemasional": "internasional", "keluamya": "keluarnya",
     "Kornisi": "Komisi", "1TB": "ITB", "W akil": "Wakil", "bi dang": "bidang",
-    "Ketola": "Kelola", "Sasarnn": "Sasaran", "lll.": "III.",
+    "Ketola": "Kelola", "Sasarnn": "Sasaran", "lll.": "III.", "DekanFIS": "Dekan F/S", "KomisiFIS": "Komisi F/S",
+    "FIS": "F/S", "danIatau": "dan/atau",
 }
 
 def load_pdf_text(pdf_path: str) -> str:
