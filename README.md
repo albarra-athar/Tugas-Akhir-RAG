@@ -15,6 +15,8 @@ Question --> Embed --> Search --> Retrieved Chunks --> LLM --> Answer
 
 ## Key Features
 - **Hybrid Search**: Combines BM25 (Keyword) and FAISS (Semantic) for high-accuracy retrieval.
+- **Query Understanding**: One LLM call classifies intent (regulation / greeting / off-topic) and rewrites informal questions into the regulations' formal terms.
+- **Reranking**: A cross-encoder re-orders the top candidates before they reach the LLM.
 - **Multi-Format Support**: Indexes both PDF documents and HTML files.
 - **Smart Chunking**: Uses recursive splitting to respect paragraph boundaries.
 - **Source Attribution**: Clearly cites which document or webpage the answer came from.
@@ -30,6 +32,7 @@ RAG/
 ├── app.py                  # Streamlit Web Interface
 ├── data/                   # Put your PDFs and HTML files here
 ├── vectordb/               # Generated vector database (FAISS + BM25)
+├── eval/                   # Golden datasets, retrieval eval, stress test
 └── src/
     ├── config.py           # Configuration settings
     ├── pdf_loader.py       # PDF text extraction
@@ -38,6 +41,8 @@ RAG/
     ├── embedder.py         # Sentence embeddings
     ├── vector_store.py     # FAISS & BM25 index management
     ├── retriever.py        # Hybrid search logic (RRF)
+    ├── query_rewrite.py    # Intent classification + query rewriting + candidate pooling
+    ├── reranker.py         # Cross-encoder reranking
     ├── groq_llm.py         # Groq API integration
     └── rag_chain.py        # RAG query pipeline
 ```
@@ -100,16 +105,27 @@ python chat.py
 ## Configuration
 Edit `src/config.py` to customize settings like `CHUNK_SIZE` or `TOP_K`.
 
+## Evaluation
+Scripts in `eval/` (they call the real pipeline, so `GROQ_API_KEY` is needed for the LLM steps):
+```bash
+python eval/validate_golden.py             # check golden-dataset evidence exists in the index
+python eval/eval_retrieval.py --mode full  # retrieval hit-rate: plain | rewrite | full (+reranker)
+python eval/run_stress.py                  # end-to-end stress questions -> eval/stress_report.md
+python eval/eval_ragas.py --limit 3        # RAGAS (Faithfulness + Context Precision), quick check
+python eval/eval_ragas.py --cache          # full RAGAS run, saves pipeline samples to eval/ragas_samples.json
+python eval/eval_ragas.py --reuse          # re-score cached samples without re-running the pipeline
+```
+`eval_ragas.py` runs the real pipeline (guest role) on every answerable golden question, then scores it with
+RAGAS using a Groq judge model that differs from `GROQ_MODEL` (`--judge-model`, default `qwen/qwen3.8-27b`).
+Question sources: `--sumber golden,parafrase,stress` (default `golden`; all three = 130 questions).
+Other options: `--ids P01,P02`, `--out`, `--workers` (RAGAS concurrency, default 2). Output:
+`eval/ragas_results.csv` (per question) and `eval/ragas_report.md` (summary tables).
+
 ## Tech Stack
+- **pypdf**: PDF text extraction
 - **LangChain**: Text splitting
-- **FAISS**: Vector search
+- **sentence-transformers**: Embeddings (`BAAI/bge-m3`) and reranking (`BAAI/bge-reranker-v2-m3`)
+- **FAISS**: Vector similarity search
 - **Rank_BM25**: Keyword search
 - **Streamlit**: Web UI
-- **Groq**: Fast LLM inference
-
-## Tech Stack
-
-- **pypdf**: PDF text extraction
-- **sentence-transformers**: Text embeddings
-- **FAISS**: Vector similarity search
 - **Groq**: LLM inference API

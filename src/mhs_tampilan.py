@@ -1,6 +1,5 @@
 import pandas as pd
 import streamlit as st
-import altair as alt
 
 STATUS_LABEL = {
     "lulus": "Lulus",

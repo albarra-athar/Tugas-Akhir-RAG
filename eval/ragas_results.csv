@@ -1,0 +1,23 @@
+﻿id,type,question,faithfulness,context_precision,latency_s,response,reference,status
+B01,numeric,"Berapa beban belajar minimal untuk program sarjana, magister, dan doktor di ITB?",1.0,0.9999999999,12.96,"**Beban belajar minimal (SKS) untuk masing‑masing program di ITB**
+
+| Program | Beban belajar minimal |
+|---------|----------------------|
+| Sarjana | **144 SKS** |
+| Magister | **54 SKS** |
+| Doktor | **68 SKS** |
+
+**Dasar:** BAB II | Pasal 3 ayat (2) Peraturan Akademik ITB 2024 menyebutkan bahwa kurikulum Program Sarjana memerlukan beban belajar sekurang‑kurangnya **144 SKS**, Program Magister sekurang‑kurangnya **54 SKS**, dan Program Doktor sekurang‑kurangnya **68 SKS**.",Sarjana 8 semester dengan beban minimal 144 SKS; Magister 4 semester minimal 54 SKS; Doktor 6 semester minimal 68 SKS.,ok
+B02,numeric,1 SKS itu setara berapa jam aktivitas mahasiswa?,0.6666666666666666,0.9999999999,10.13,"**Jawaban:**  
+1 SKS setara dengan **45 (empat puluh lima) jam aktivitas mahasiswa per semester**.
+
+**Dasar regulasi:**  
+- **BAB III | Pasal 12 ayat (3)** menyatakan: “Beban belajar 1 (satu) SKS setara dengan 45 (empat puluh lima) jam aktivitas mahasiswa per semester.”  
+
+Jadi, setiap kredit semester (SKS) yang diambil mahasiswa mengacu pada 45 jam kegiatan belajar‑mengajar yang diakui secara akademik.",1 SKS setara dengan 45 jam aktivitas mahasiswa per semester.,ok
+B03,numeric,Berapa SKS normal per semester reguler dan berapa batas maksimum yang boleh diambil?,1.0,0.9999999999666667,10.09,"**SKS normal per semester reguler**  
+- 20 SKS  → BAB IV | Pasal 17 ayat (1) serta BAB XI | Pasal 61 ayat (3) menyatakan bahwa beban SKS normal setiap semester reguler adalah 20 SKS.
+
+**Batas maksimum SKS yang dapat diambil per semester**  
+- 24 SKS  → BAB IV | Pasal 17 ayat (6) menetapkan bahwa beban SKS maksimum yang diizinkan bagi mahasiswa pada semester reguler adalah sebanyak‑banyaknya 24 SKS.  
+- Untuk Program Profesi, batas maksimum yang sama tercantum pada BAB XI | Pasal 61 ayat (5): 24 SKS per semester reguler.",Beban SKS normal per semester reguler adalah 20 SKS; maksimum yang dapat diambil 24 SKS (dengan persetujuan Wali Akademik).,ok

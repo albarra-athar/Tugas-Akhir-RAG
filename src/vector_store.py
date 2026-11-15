@@ -33,10 +33,10 @@ def save_vector_db(index, bm25, chunks, vector_db_dir: str, faiss_path: str, chu
     Saves FAISS index, BM25 index, and chunks to disk.
     """
     ensure_dir(vector_db_dir)
-    
+
     # Save FAISS
     faiss.write_index(index, faiss_path)
-    
+
     # Save BM25
     bm25_path = os.path.join(vector_db_dir, "bm25.pkl")
     with open(bm25_path, "wb") as f:
@@ -57,16 +57,16 @@ def load_vector_db(faiss_path: str, chunks_path: str):
         raise FileNotFoundError(f"FAISS index not found at: {faiss_path}")
     if not os.path.exists(chunks_path):
         raise FileNotFoundError(f"Chunks file not found at: {chunks_path}")
-    
+
     # Load FAISS
     index = faiss.read_index(faiss_path)
-    
+
     # Load BM25 (optional, for backward compatibility)
     bm25 = None
     if os.path.exists(bm25_path):
         with open(bm25_path, "rb") as f:
             bm25 = pickle.load(f)
-    
+
     # Load Chunks
     with open(chunks_path, "r", encoding="utf-8") as f:
         chunks = json.load(f)

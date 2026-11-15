@@ -97,7 +97,7 @@ def build_all(input_dir, output_dir) -> list[dict]:
     output_dir.mkdir(parents=True, exist_ok=True)
     profiles = []
     for f in sorted(input_dir.glob("*.csv")):
-        if f.name.startswith("~$"):   
+        if f.name.startswith("~$"):
             continue
         try:
             prof = build_profile(*load_transcript(f))

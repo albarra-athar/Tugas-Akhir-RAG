@@ -16,7 +16,7 @@ from src.config import (
 from src.pdf_loader import load_all_pdfs_from_folder
 from src.html_loader import load_all_html_from_folder
 from src.xlsx_loader import load_all_transcripts_from_folder, chunk_transcript
-from src.chunker import chunk_sections
+from src.chunker import chunk_sections, is_toc_chunk, strip_dot_leaders
 from src.embedder import get_embedder, embed_texts
 from src.vector_store import build_faiss_index, build_bm25_index, save_vector_db
 
@@ -60,13 +60,17 @@ def main():
         allowed_roles = get_allowed_roles(doc_name)
         owner_nim = doc.get("nim")  # Only set for transcripts; restricts the chunk to its owner.
         print(doc_name, "| panjang teks:", len(doc.get("text", "")))
-        
+
         if owner_nim is not None:
             chunks = chunk_transcript(doc)
         else:
             chunks = chunk_sections(doc["text"], CHUNK_SIZE, CHUNK_OVERLAP)
 
         for i, ch in enumerate(chunks):
+            if owner_nim is None:
+                if is_toc_chunk(ch):
+                    continue  # skip table-of-contents chunks, they drown out real articles
+                ch = strip_dot_leaders(ch)
             chunk = {
                 "id": str(uuid.uuid4()),
                 "doc_name": doc_name,
@@ -96,7 +100,7 @@ def main():
     # Save Vector DB
     print(f"Saving combined index to {VECTOR_DB_DIR}...")
     save_vector_db(faiss_index, bm25_index, all_chunks, VECTOR_DB_DIR, FAISS_INDEX_PATH, CHUNKS_PATH)
-    
+
     print("\nDone! Hybrid Index created successfully.")
     print(f"Files indexed: {len(docs)}")
     print(f"Total chunks: {len(all_chunks)}")

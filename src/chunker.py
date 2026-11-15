@@ -1,3 +1,5 @@
+import re
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 import re
 
@@ -41,6 +43,21 @@ def chunk_sections(text: str, chunk_size: int, overlap: int):
             chunks.append(f"{prefix}\n{c}")
     return chunks
 
+# Table-of-contents lines look like "PASAL 8 SKEMA ........ 18": a long run of
+# dots followed by a page number. Form fields ("Nama: ........") have no page
+# number, so they are not matched.
+_TOC_LINE = re.compile(r"\.{8,}\s*\d{1,3}\b")
+_DOT_LEADER = re.compile(r"\.{5,}")
+
+def is_toc_chunk(text: str) -> bool:
+    """True if the chunk is (part of) a table of contents, which only repeats
+    article titles and would outrank the real article text in search."""
+    return bool(_TOC_LINE.search(text))
+
+def strip_dot_leaders(text: str) -> str:
+    """Replaces long runs of dots (leader lines / blank form fields) with a space."""
+    return _DOT_LEADER.sub(" ", text)
+
 def chunk_text(text: str, chunk_size: int, overlap: int):
     """
     Splits a long text into smaller overlapping pieces using RecursiveCharacterTextSplitter.
@@ -52,5 +69,5 @@ def chunk_text(text: str, chunk_size: int, overlap: int):
         separators=["\n\n", "\n", ".", " ", ""],
         length_function=len,
     )
-    
+
     return splitter.split_text(text)

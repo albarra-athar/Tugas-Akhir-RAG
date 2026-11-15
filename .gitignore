@@ -53,3 +53,11 @@ Thumbs.db
 
 # Jupyter Notebooks
 .ipynb_checkpoints/
+
+# Local backups and generated eval reports
+_backup_data/
+_backup_vectordb_minilm/
+eval/stress_report.md
+eval/ragas_results.csv
+eval/ragas_samples.json
+eval/ragas_report.md

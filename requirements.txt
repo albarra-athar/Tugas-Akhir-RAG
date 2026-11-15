@@ -12,3 +12,9 @@ streamlit-authenticator
 pandas
 openpyxl
 tabulate
+# Evaluasi (eval/eval_ragas.py)
+ragas
+langchain-groq
+datasets<5
+huggingface-hub<1.0
+# ^ datasets>=5 menarik huggingface-hub>=1.0 yang merusak transformers; jaga dua baris ini.

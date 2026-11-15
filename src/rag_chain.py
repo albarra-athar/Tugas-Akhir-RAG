@@ -1,4 +1,5 @@
-from src.retriever import retrieve_top_k
+from src.config import RERANK_CANDIDATES
+from src.query_rewrite import analyze_question, retrieve_with_rewrite
 from src.groq_llm import groq_answer
 from src.mhs_store import get_profile
 from src.mhs_tools import blok_prompt
@@ -17,14 +18,17 @@ def _daftar_bimbingan(advisee_nims: list[str]) -> str:
     return f"Jumlah mahasiswa bimbingan: {len(advisee_nims)}\n" + "\n".join(baris)
 
 
-def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, groq_model, bm25=None, role=None, nim=None, advisee_nims=None):
+def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, groq_model, bm25=None, role=None, nim=None, advisee_nims=None, reranker=None):
     """
     End-to-end RAG pipeline:
-    1. Retrieve relevant chunks using Hybrid Search (filtered by role and by
-       which students' personal data the asker may see).
-    2. Add academic profiles: the student's own (mahasiswa), or every
+    1. Analyse the question (one LLM call): greetings / off-topic questions are
+       answered directly; regulation questions get rewritten search queries.
+    2. Retrieve relevant chunks using Hybrid Search over the original and rewritten
+       queries, then rerank (filtered by role and by which students' personal
+       data the asker may see).
+    3. Add academic profiles: the student's own (mahasiswa), or every
        advisee's (dosen / civitas_akademika).
-    3. Generate answer using Groq.
+    4. Generate answer using Groq.
 
     Returns: (answer_text, list_of_retrieved_chunks)
     """
@@ -41,7 +45,15 @@ def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, g
     # Only retrieve transcript chunks for students with no profile.
     allowed_nims = [n for n in visible_nims if get_profile(n) is None]
 
-    relevant_chunks = retrieve_top_k(question, embedder, index, chunks, top_k, bm25=bm25, role=role, allowed_nims=allowed_nims)
+    # Pra-proses: klasifikasi intent + tulis-ulang/pecah pertanyaan (1 panggilan LLM).
+    analysis = analyze_question(groq_client, groq_model, question)
+    if analysis["intent"] != "regulasi":
+        return analysis["jawaban"], []
+
+    relevant_chunks, analysis = retrieve_with_rewrite(
+        question, embedder, index, chunks, top_k, groq_client, groq_model,
+        bm25=bm25, role=role, allowed_nims=allowed_nims,
+        reranker=reranker, rerank_candidates=RERANK_CANDIDATES, analysis=analysis)
     context_texts = [f"[REGULASI]\n{c['text']}" for c in relevant_chunks]
 
     if role == "mahasiswa":
@@ -58,5 +70,9 @@ def rag_query(question: str, embedder, index, chunks, top_k: int, groq_client, g
     if not context_texts:
         return "Saya tidak menemukan informasi tersebut dalam dokumen yang tersedia.", []
 
-    answer = groq_answer(groq_client, groq_model, question, context_texts)
+    # Beri tahu LLM padanan istilah baku agar pertanyaan tidak baku tetap terpahami.
+    question_for_llm = question
+    if analysis["queries"]:
+        question_for_llm += "\n\n(Padanan istilah baku peraturan: " + "; ".join(analysis["queries"]) + ")"
+    answer = groq_answer(groq_client, groq_model, question_for_llm, context_texts)
     return answer, relevant_chunks

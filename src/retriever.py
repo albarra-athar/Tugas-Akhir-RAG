@@ -1,6 +1,39 @@
-import numpy as np
-from src.tokenizer import tokenize
 import re
+
+from src.tokenizer import tokenize
+
+_PASAL_IN_QUERY = re.compile(r"\bpasal\s+(\d{1,3})\b", re.IGNORECASE)
+
+
+def _pasal_chunks(query: str, chunks, role, allowed_nims) -> list[dict]:
+    """
+    Direct lookup for questions that name an article ("apa isi pasal 9?").
+    Keyword and embedding search can't resolve a bare article number, so find
+    the chunk(s) whose text contains that article's heading, e.g.
+    "Pasal 9  Bahasa Pengantar". The heading is "Pasal <n>" followed by a
+    capitalised title or by the first clause "(1)"; references such as
+    "Pasal 9 ayat (2)" don't match.
+    An article often runs past the end of its first chunk, so up to two
+    following chunks of the same document are added as continuations, stopping
+    at the heading of the next article. Heading chunks come first so that
+    several named articles all make it into the top_k.
+    """
+    heading_tail = r"(?:[A-Z][a-z]|\(\s*1\s*\))"
+    any_heading = re.compile(rf"Pasal\s*\d{{1,3}}\s+{heading_tail}")
+    heads, conts = [], []
+    for n in dict.fromkeys(_PASAL_IN_QUERY.findall(query)):
+        heading = re.compile(rf"(?<![A-Za-z])Pasal\s*{n}\s+(?={heading_tail})")
+        for i, chunk in enumerate(chunks):
+            if not _is_allowed(chunk, role, allowed_nims) or not heading.search(chunk["text"]):
+                continue
+            heads.append(chunk)
+            for nxt in chunks[i + 1:i + 3]:
+                if (nxt["source"] != chunk["source"] or not _is_allowed(nxt, role, allowed_nims)
+                        or any_heading.search(nxt["text"][:120])):
+                    break
+                conts.append(nxt)
+    return heads + conts
+
 
 def _is_allowed(chunk: dict, role: str | None, allowed_nims: set[str]) -> bool:
     if role is None:
@@ -48,10 +81,8 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
     # 2. BM25 Search (Keyword)
     tokenized_query = tokenize(query)
     bm25_results = [c for c in bm25.get_top_n(tokenized_query, chunks, n=fetch_n) if _is_allowed(c, role, allowed_nims)]
-    
-    # Map chunks to their BM25 rank
-    # Note: BM25 returns chunk objects directly. We need to find their index in the 'chunks' list or just use object identity.
-    # Since 'chunks' is a list of dicts, let's create a map for quick lookup.
+
+    # Map each chunk id to its BM25 rank (bm25.get_top_n returns the chunk dicts themselves).
     chunk_id_to_rank = {chunk["id"]: i for i, chunk in enumerate(bm25_results)}
 
     # 3. Reciprocal Rank Fusion
@@ -85,8 +116,14 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
     # Sort by combined score
     sorted_chunk_ids = sorted(scores.keys(), key=lambda x: scores[x], reverse=True)
 
+    # Chunks for an explicitly named article go first; the fused ranking fills the rest.
     final_results = []
-    for cid in sorted_chunk_ids[:top_k]:
-        final_results.append(all_chunks_map[cid])
-        
+    seen = set()
+    for chunk in _pasal_chunks(query, chunks, role, allowed_nims) + [all_chunks_map[c] for c in sorted_chunk_ids]:
+        if chunk["id"] not in seen:
+            seen.add(chunk["id"])
+            final_results.append(chunk)
+        if len(final_results) == top_k:
+            break
+
     return final_results

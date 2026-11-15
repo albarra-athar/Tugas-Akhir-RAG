@@ -1,0 +1,383 @@
+[
+ {
+  "id": "P01",
+  "type": "list",
+  "question": "Mata kuliah apa saja di kurikulum program doktor ITB 2024 dan berapa SKS-nya?",
+  "reference_answer": "Filsafat Ilmu Pengetahuan 2 SKS, Metodologi Penelitian 3 SKS, Literasi Digital AI & Etika Akademik 2 SKS, Ujian Persiapan 3 SKS, Penyusunan Proposal 5 SKS, Penelitian I-IV masing-masing 8 SKS, Seminar Kemajuan I-III masing-masing 2 SKS, Penulisan Disertasi 3 SKS, Sidang Doktor 3 SKS, dan mata kuliah pilihan minimal 9 SKS.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.1 butir 1",
+  "answerable": true,
+  "evidence": [
+   [
+    "filsafat ilmu pengetahuan"
+   ],
+   [
+    "mata kuliah penyusunan proposal: 5 sks"
+   ]
+  ]
+ },
+ {
+  "id": "P02",
+  "type": "list",
+  "question": "Program doktor ITB terdiri dari tahap apa saja?",
+  "reference_answer": "Tahap I Persiapan (Kualifikasi), Tahap II Penyusunan Proposal, Tahap III Penelitian, dan Tahap IV Ujian Doktor.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.1 butir 2",
+  "answerable": true,
+  "evidence": [
+   [
+    "tahap i : tahap persiapan (kualifikasi)"
+   ]
+  ]
+ },
+ {
+  "id": "P03",
+  "type": "factual",
+  "question": "Kalau dua kali gagal ujian kualifikasi, apa konsekuensinya?",
+  "reference_answer": "Mahasiswa dapat diberhentikan oleh ITB (drop out). Ujian dilaksanakan pada akhir Semester I atau paling lambat akhir Semester II, dan hanya boleh diulang satu kali.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab II.1",
+  "answerable": true,
+  "evidence": [
+   [
+    "dapat diberhentikan oleh itb atau drop out"
+   ]
+  ]
+ },
+ {
+  "id": "P04",
+  "type": "factual",
+  "question": "Ujian kualifikasi doktor bentuknya seperti apa saja?",
+  "reference_answer": "Ada empat pola: (1) tulisan berformat buku/makalah dan presentasi, (2) ujian tertulis komprehensif, (3) ujian lisan materi mata kuliah atau wawancara, (4) kelulusan ditentukan melalui beberapa mata kuliah. Pola diserahkan ke masing-masing prodi.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab II.3",
+  "answerable": true,
+  "evidence": [
+   [
+    "ujian tertulis (komprehensif)"
+   ]
+  ]
+ },
+ {
+  "id": "P05",
+  "type": "numeric",
+  "question": "Maksimal berapa orang tim penguji ujian kualifikasi pola 1?",
+  "reference_answer": "Tim penguji berjumlah maksimum 3 orang.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab II.4 A",
+  "answerable": true,
+  "evidence": [
+   [
+    "tim penguji berjumlah maksimum 3 orang"
+   ]
+  ]
+ },
+ {
+  "id": "P06",
+  "type": "numeric",
+  "question": "Berapa jumlah maksimal pembimbing di Tahap I?",
+  "reference_answer": "Tim Pembimbing Tahap I paling banyak 2 orang.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.4 butir 3",
+  "answerable": true,
+  "evidence": [
+   [
+    "tim pembimbing tahap i paling banyak 2 (dua) orang"
+   ]
+  ]
+ },
+ {
+  "id": "P07",
+  "type": "numeric",
+  "question": "Berapa jumlah minimal dan maksimal tim pembimbing di Tahap II, III, dan IV?",
+  "reference_answer": "Sekurang-kurangnya 2 orang dari ITB (ketua dan ko-pembimbing) dan paling banyak 3 orang; dapat ditambah 1 orang dari institusi luar negeri jika ada kerja sama penelitian.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.4 butir 4-5",
+  "answerable": true,
+  "evidence": [
+   [
+    "sekurang-kurangnya 2 (dua) orang dari itb"
+   ]
+  ]
+ },
+ {
+  "id": "P08",
+  "type": "list",
+  "question": "Siapa yang boleh menjadi ketua tim pembimbing doktor?",
+  "reference_answer": "Dosen ITB berjabatan Guru Besar atau Lektor Kepala, bergelar doktor, tidak memasuki usia pensiun dalam dua tahun sejak mulai membimbing, dan menunjukkan keahlian tertulis dalam lima tahun terakhir (mis. penulis pertama di jurnal internasional bereputasi). Lektor Kepala harus memenuhi syarat tambahan.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.5.1",
+  "answerable": true,
+  "evidence": [
+   [
+    "menduduki jabatan akademik guru besar atau lektor kepala di itb"
+   ]
+  ]
+ },
+ {
+  "id": "P09",
+  "type": "factual",
+  "question": "Jabatan fungsional minimal untuk pembimbing penelitian doktor apa?",
+  "reference_answer": "Sekurangnya Lektor di ITB, bergelar doktor, dengan prestasi penelitian internasional terdokumentasi dan rekomendasi KPPs.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.5.2",
+  "answerable": true,
+  "evidence": [
+   [
+    "memiliki jabatan fungsional sekurangnya lektor di itb"
+   ]
+  ]
+ },
+ {
+  "id": "P10",
+  "type": "numeric",
+  "question": "Berapa lama waktu untuk Tahap Penyusunan Proposal?",
+  "reference_answer": "1 semester dan paling lama 2 semester; dilaksanakan di Semester II tahun pertama, paling lama sampai akhir Semester IV jika Tahap I memerlukan 2 semester.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab III.1",
+  "answerable": true,
+  "evidence": [
+   [
+    "dan paling lama 2 semester"
+   ]
+  ]
+ },
+ {
+  "id": "P11",
+  "type": "factual",
+  "question": "Kapan mahasiswa doktor disebut Kandidat Doktor?",
+  "reference_answer": "Setelah menyelesaikan Tahap I (Ujian Persiapan/Kualifikasi) dan Tahap II (Penyusunan Proposal).",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab III.1",
+  "answerable": true,
+  "evidence": [
+   [
+    "dapat disebut sebagai kandidat doktor"
+   ]
+  ]
+ },
+ {
+  "id": "P12",
+  "type": "numeric",
+  "question": "Berapa orang anggota tim penelaah proposal penelitian?",
+  "reference_answer": "2 orang bergelar doktor di bidang sejenis yang tidak berkolaborasi dengan mahasiswa dalam penelitian dan penulisan makalah terkait disertasi.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.6 a",
+  "answerable": true,
+  "evidence": [
+   [
+    "berjumlah 2 orang"
+   ]
+  ]
+ },
+ {
+  "id": "P13",
+  "type": "numeric",
+  "question": "Siapa saja yang menelaah draft disertasi dan berapa jumlahnya?",
+  "reference_answer": "3 orang bergelar doktor di bidang sejenis: 2 dari ITB dan 1 dari luar ITB, bukan kolaborator penelitian mahasiswa.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.6 b; Bab IV.2",
+  "answerable": true,
+  "evidence": [
+   [
+    "jumlah tim penelaah adalah 3 orang dengan 1 orang harus berasal dari luar itb"
+   ]
+  ]
+ },
+ {
+  "id": "P14",
+  "type": "numeric",
+  "question": "Berapa lama penelaah draft disertasi diberi waktu bekerja?",
+  "reference_answer": "Paling lama 3 minggu sejak tanggal surat penugasan dari Dekan.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab IV.3 (catatan 3)",
+  "answerable": true,
+  "evidence": [
+   [
+    "draft disertasi paling lama 3"
+   ]
+  ]
+ },
+ {
+  "id": "P15",
+  "type": "numeric",
+  "question": "Seminar kemajuan penelitian minimal dilakukan berapa kali?",
+  "reference_answer": "Minimal satu kali setiap semester di prodi.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab IV.2",
+  "answerable": true,
+  "evidence": [
+   [
+    "minimal satu kali setiap semester"
+   ]
+  ]
+ },
+ {
+  "id": "P16",
+  "type": "factual",
+  "question": "Kalau ada dua seminar kemajuan dalam satu semester, jaraknya sebaiknya berapa lama?",
+  "reference_answer": "Disarankan jaraknya tidak terlalu pendek, minimal 1 bulan.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab IV.2",
+  "answerable": true,
+  "evidence": [
+   [
+    "minimal 1 bulan"
+   ]
+  ]
+ },
+ {
+  "id": "P17",
+  "type": "factual",
+  "question": "Apakah mahasiswa yang sudah masuk Tahap III bisa di-DO?",
+  "reference_answer": "Tidak digugurkan (drop out), kecuali sampai batas akhir masa studi enam tahun, tidak daftar ulang 2 semester berturut-turut, atau melanggar akademik dengan sanksi drop out.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab IV.2",
+  "answerable": true,
+  "evidence": [
+   [
+    "tidak akan digugurkan (drop out)"
+   ]
+  ]
+ },
+ {
+  "id": "P18",
+  "type": "numeric",
+  "question": "Tim penilai sidang doktor maksimal berapa orang?",
+  "reference_answer": "Paling banyak 6 orang yang terdiri dari pembimbing dan penguji; 7 orang bila ada kerja sama penelitian dengan institusi luar negeri.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.6 c",
+  "answerable": true,
+  "evidence": [
+   [
+    "paling banyak 6 (enam) orang"
+   ]
+  ]
+ },
+ {
+  "id": "P19",
+  "type": "list",
+  "question": "Siapa saja anggota KPPs di tingkat fakultas/sekolah?",
+  "reference_answer": "Dekan F/S (ex-officio), Wakil Dekan bidang Akademik (ex-officio, sekretaris), Ketua Program Studi Doktor (ex-officio), dan Guru Besar yang ditunjuk mewakili prodi atau kelompok keahlian. Ketua KPPs adalah Guru Besar non ex-officio.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.3",
+  "answerable": true,
+  "evidence": [
+   [
+    "dekan f/s (ex-officio)"
+   ]
+  ]
+ },
+ {
+  "id": "P20",
+  "type": "list",
+  "question": "Siapa saja anggota Komisi Sekolah Pascasarjana (KSPs)?",
+  "reference_answer": "Wakil Rektor bidang Akademik, Wakil Rektor bidang Penelitian/Riset, Dekan SPs, Wakil Dekan SPs, dan wakil Fakultas/Sekolah berjabatan Guru Besar yang merupakan anggota KPPs.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.2 a",
+  "answerable": true,
+  "evidence": [
+   [
+    "wakil rektor bidang akademik"
+   ]
+  ]
+ },
+ {
+  "id": "P21",
+  "type": "list",
+  "question": "Apa syarat kelulusan program doktor menurut panduan P3D?",
+  "reference_answer": "Lulus semua mata kuliah dengan nilai minimal B, menyerahkan buku disertasi yang disetujui pembimbing dan KPPs, lulus Sidang Doktor, memenuhi persyaratan publikasi sesuai SNPT dan SK Rektor, dan kelulusan dilaporkan resmi oleh F/S kepada Dekan SPs.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.1 butir 3",
+  "answerable": true,
+  "evidence": [
+   [
+    "telah lulus sidang doktor yang diatur oleh f/s dan sekolah pascasarjana"
+   ]
+  ]
+ },
+ {
+  "id": "P22",
+  "type": "factual",
+  "question": "Kalau saya pindahan dari universitas lain, apakah masih harus ikut ujian kualifikasi?",
+  "reference_answer": "Ya. SKS dapat diakui sebagian atau seluruhnya atas pertimbangan KPPs, tetapi mahasiswa tetap harus mengikuti Ujian Persiapan (Kualifikasi) dan Ujian Penyusunan Proposal.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.1 butir 5",
+  "answerable": true,
+  "evidence": [
+   [
+    "tetap harus mengikuti ujian persiapan (kualifikasi) dan ujian penyusunan proposal"
+   ]
+  ]
+ },
+ {
+  "id": "P23",
+  "type": "factual",
+  "question": "Apakah pelamar program doktor harus sudah punya calon pembimbing?",
+  "reference_answer": "Ya, mahasiswa harus sudah memiliki calon pembimbing pada saat melamar Program Doktor ITB.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab I.1 catatan b",
+  "answerable": true,
+  "evidence": [
+   [
+    "harus sudah memiliki calon pembimbing pada saat melamar"
+   ]
+  ]
+ },
+ {
+  "id": "P24",
+  "type": "factual",
+  "question": "Apa luaran yang diharapkan pada Penelitian Doktoral III?",
+  "reference_answer": "Paper jurnal internasional bereputasi dengan status sekurangnya submitted, beserta persentase kemajuan penelitian terhadap rencana dalam proposal.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Form #303.3",
+  "answerable": true,
+  "evidence": [
+   [
+    "status sekurangnya submitted"
+   ]
+  ]
+ },
+ {
+  "id": "P25",
+  "type": "factual",
+  "question": "Bolehkah mahasiswa doktor mengambil mata kuliah magister untuk memenuhi SKS doktor?",
+  "reference_answer": "Boleh untuk pengayaan pengetahuan sesuai topik disertasi, tetapi mata kuliah tersebut tidak dapat digunakan untuk memenuhi kelulusan MK Ujian Kualifikasi maupun pemenuhan SKS program doktor.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab II.3",
+  "answerable": true,
+  "evidence": [
+   [
+    "tidak dapat digunakan untuk memenuhi persyaratan kelulusan mk ujian kualifikasi"
+   ]
+  ]
+ },
+ {
+  "id": "P26",
+  "type": "numeric",
+  "question": "Pada tahap penelitian, maksimal berapa SKS yang boleh diambil dalam satu semester?",
+  "reference_answer": "Paling banyak 24 SKS per semester.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab IV.1",
+  "answerable": true,
+  "evidence": [
+   [
+    "paling banyak adalah 24 sks"
+   ]
+  ]
+ },
+ {
+  "id": "P27",
+  "type": "factual",
+  "question": "Dalam kondisi apa pembimbing doktor dapat diganti?",
+  "reference_answer": "Jika pembimbing memasuki usia pensiun, atau tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan dan disetujui KSPs. Penggantian dibahas di KPPs lalu KSPs.",
+  "source_doc": "PANDUAN-PENYELENGGARAAN-PROGRAM-DOKTOR-P3D_VERSI-7.2_2025.pdf",
+  "reference": "Bab IV.2",
+  "answerable": true,
+  "evidence": [
+   [
+    "memasuki usia pensiun"
+   ]
+  ]
+ }
+]

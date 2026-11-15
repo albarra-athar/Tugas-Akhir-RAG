@@ -13,7 +13,7 @@ FAISS_INDEX_PATH = os.path.join(VECTOR_DB_DIR, "index.faiss")
 CHUNKS_PATH = os.path.join(VECTOR_DB_DIR, "chunks.json")
 
 # Chunking
-CHUNK_SIZE = 900 #characters per chunk about 150 to 200 words, 
+CHUNK_SIZE = 900 #characters per chunk about 150 to 200 words,
                 # because the used embed model max seq length is 256 tokens
 CHUNK_OVERLAP = 150 #characters overlap between chunks, calculated to 10-20% of chunk size
 
@@ -21,8 +21,17 @@ CHUNK_OVERLAP = 150 #characters overlap between chunks, calculated to 10-20% of 
 # Retrieval
 TOP_K = 7
 
-# Embeddings
-EMBED_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# Embeddings. Multilingual: documents and questions are in Indonesian, which the
+# English-only all-MiniLM-L6-v2 matches poorly. Changing this requires
+# re-running build_index.py (vectors from different models can't be mixed).
+EMBED_MODEL_NAME = "BAAI/bge-m3"
+# Sebelumnya: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" (batas 128 token,
+# lemah untuk parafrase). bge-m3: multibahasa, konteks panjang. Index lama ada di
+# _backup_vectordb_minilm/.
+
+# Reranker (cross-encoder): kandidat hasil hybrid diurutkan ulang terhadap pertanyaan.
+RERANKER_MODEL_NAME = "BAAI/bge-reranker-v2-m3"
+RERANK_CANDIDATES = 20   # jumlah kandidat yang direranking, lalu diambil TOP_K teratas
 
 # Groq model
 GROQ_MODEL = "openai/gpt-oss-120b"

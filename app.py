@@ -7,9 +7,10 @@ import streamlit as st
 from dotenv import load_dotenv
 load_dotenv()
 
-from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, GROQ_MODEL, ROLES, BASE_DIR
+from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, RERANKER_MODEL_NAME, GROQ_MODEL, BASE_DIR
 from src.vector_store import load_vector_db
 from src.embedder import get_embedder
+from src.reranker import get_reranker
 from src.groq_llm import get_groq_client
 from src.rag_chain import rag_query
 from src.mhs_store import get_profile
@@ -159,11 +160,12 @@ if user_role is not None:
         index, bm25, chunks = load_vector_db(FAISS_INDEX_PATH, CHUNKS_PATH)
         embedder = get_embedder(EMBED_MODEL_NAME)
         groq_client = get_groq_client()
-        return index, bm25, chunks, embedder, groq_client
+        reranker = get_reranker(RERANKER_MODEL_NAME)
+        return index, bm25, chunks, embedder, groq_client, reranker
 
     # Load components
     with st.spinner("Loading AI system..."):
-        index, bm25, chunks, embedder, groq_client = load_rag_components()
+        index, bm25, chunks, embedder, groq_client, reranker = load_rag_components()
 
     # Chat interface
     st.session_state.setdefault("messages", [])
@@ -195,6 +197,7 @@ if user_role is not None:
                     role=user_role,
                     nim=user_nim,
                     advisee_nims=user_bimbingan,
+                    reranker=reranker,
                 )
                 st.write(answer)
 

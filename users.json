@@ -1,0 +1,32 @@
+[
+  {
+    "username": "dosen1",
+    "password": "Password123!",
+    "name": "Dosen Satu",
+    "role": "civitas_akademika",
+    "bimbingan": [
+      "33210001",
+      "33211002"
+    ]
+  },
+  {
+    "username": "mhs1",
+    "password": "Password123!",
+    "name": "Mahasiswa Satu",
+    "role": "mahasiswa"
+  },
+  {
+    "username": "33210001",
+    "password": "Mahasiswa123!",
+    "name": "Naruto Uzumaki",
+    "role": "mahasiswa",
+    "nim": "33210001"
+  },
+  {
+    "username": "33211002",
+    "password": "Mahasiswa123!",
+    "name": "Kapten Yamato",
+    "role": "mahasiswa",
+    "nim": "33211002"
+  }
+]

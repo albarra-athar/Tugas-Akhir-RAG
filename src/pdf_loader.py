@@ -46,7 +46,7 @@ def load_all_pdfs_from_folder(folder_path: str):
             text = load_pdf_text(full_path)
             if text.strip():
                 pdfs.append({
-                    "doc_name": filename, 
+                    "doc_name": filename,
                     "text": text,
                     "source": filename # Store source
                 })
