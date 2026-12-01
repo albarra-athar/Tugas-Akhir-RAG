@@ -1,3 +1,4 @@
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -8,6 +9,76 @@ STATUS_LABEL = {
     "berjalan": "Sedang berjalan",
     "tidak_dikenal": "-",
 }
+
+WARNA_TEKS = "#0F2A4A"
+WARNA_GARIS = "rgba(15, 42, 74, 0.15)"
+WARNA_GRAFIK = "#1E5AA0"
+
+TABLE_CSS = """
+<style>
+.tabel-transparan {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    color: #0F2A4A;
+    font-size: 0.95rem;
+}
+.tabel-transparan th {
+    text-align: left !important;
+    font-weight: 600;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 2px solid rgba(15, 42, 74, 0.35);
+}
+.tabel-transparan td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid rgba(15, 42, 74, 0.15);
+}
+.tabel-transparan tr:hover td { background: rgba(255, 255, 255, 0.25); }
+
+/* Tabel riwayat: latar putih tembus pandang, bisa digulir */
+.wadah-riwayat {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    max-height: 520px;
+    overflow: auto;
+}
+.wadah-riwayat .tabel-transparan th {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 1;
+}
+.wadah-riwayat .tabel-transparan td.selesai { text-align: center; }
+</style>
+"""
+
+
+def _inject_css():
+    st.markdown(TABLE_CSS, unsafe_allow_html=True)
+
+
+def _ke_html(df: pd.DataFrame) -> str:
+    """Ubah DataFrame menjadi tabel HTML satu baris (tanpa baris baru, supaya tidak dibaca sebagai markdown)."""
+    df = df.astype(object).where(df.notna(), "-")
+    html = df.to_html(index=False, escape=True, border=0, classes="tabel-transparan")
+    return html.replace("\n", "")
+
+
+def _gaya_grafik(chart):
+    return (
+        chart.properties(height=300, background="transparent")
+        .configure_view(strokeWidth=0)
+        .configure_axis(
+            labelColor=WARNA_TEKS,
+            titleColor=WARNA_TEKS,
+            gridColor=WARNA_GARIS,
+            domainColor=WARNA_GARIS,
+            tickColor=WARNA_GARIS,
+        )
+    )
 
 
 def _info_mahasiswa(p: dict):
@@ -38,7 +109,20 @@ def _grafik(p: dict):
         if ips.empty:
             st.caption("Belum ada IPS berbobot.")
         else:
-            st.line_chart(ips.set_index("periode")["ips"], y_label="IPS")
+            chart = alt.Chart(ips).mark_line(point=True, color=WARNA_GRAFIK, strokeWidth=2.5).encode(
+                x=alt.X("periode:N", title="Periode", sort=None, axis=alt.Axis(labelAngle=0)),
+                y=alt.Y(
+                    "ips:Q",
+                    title="IPS",
+                    scale=alt.Scale(domain=[0, 4], nice=False, clamp=True, zero=True),
+                    axis=alt.Axis(values=[0, 1, 2, 3, 4], format=".0f"),
+                ),
+                tooltip=[
+                    alt.Tooltip("periode:N", title="Periode"),
+                    alt.Tooltip("ips:Q", title="IPS", format=".2f"),
+                ],
+            )
+            st.altair_chart(_gaya_grafik(chart), use_container_width=True)
 
     with col2:
         st.markdown("**Distribusi Nilai**")
@@ -46,7 +130,31 @@ def _grafik(p: dict):
         if dist.empty:
             st.caption("Belum ada nilai.")
         else:
-            st.bar_chart(dist, y_label="Jumlah MK")
+            df_dist = dist.rename_axis("nilai").reset_index()
+            batas_atas = int(df_dist["jumlah"].max()) + 1
+
+            # Kalau jumlahnya sedikit, tampilkan semua bilangan bulat. Kalau banyak, biarkan Altair memilih jaraknya.
+            if batas_atas <= 10:
+                sumbu_y = alt.Axis(values=list(range(0, batas_atas + 1)), format="d")
+            else:
+                sumbu_y = alt.Axis(tickMinStep=1, format="d")
+
+            chart = alt.Chart(df_dist).mark_bar(
+                color=WARNA_GRAFIK, cornerRadiusTopLeft=4, cornerRadiusTopRight=4
+            ).encode(
+                x=alt.X("nilai:N", title="Nilai", sort=None, axis=alt.Axis(labelAngle=0)),
+                y=alt.Y(
+                    "jumlah:Q",
+                    title="Jumlah Mata Kuliah",
+                    scale=alt.Scale(domain=[0, batas_atas], nice=False, zero=True),
+                    axis=sumbu_y,
+                ),
+                tooltip=[
+                    alt.Tooltip("nilai:N", title="Nilai"),
+                    alt.Tooltip("jumlah:Q", title="Jumlah"),
+                ],
+            )
+            st.altair_chart(_gaya_grafik(chart), use_container_width=True)
 
 
 def _tabel(rows: list, columns: dict, empty_msg: str):
@@ -54,7 +162,7 @@ def _tabel(rows: list, columns: dict, empty_msg: str):
         st.caption(empty_msg)
         return
     df = pd.DataFrame(rows)[list(columns)].rename(columns=columns)
-    st.dataframe(df, hide_index=True, width="stretch")
+    st.markdown(_ke_html(df), unsafe_allow_html=True)
 
 
 def _tabel_status(p: dict):
@@ -76,6 +184,10 @@ def _tabel_status(p: dict):
 
 def _riwayat(p: dict):
     st.subheader("Riwayat Mata Kuliah")
+    if not p.get("riwayat"):
+        st.caption("Belum ada riwayat mata kuliah.")
+        return
+
     df = pd.DataFrame(p["riwayat"])
     df["status"] = df["status"].map(STATUS_LABEL)
 
@@ -88,26 +200,26 @@ def _riwayat(p: dict):
     if hanya_transkrip:
         df = df[df["masuk_transkrip"]]
 
-    st.dataframe(
-        df[["periode", "kode", "mata_kuliah", "sks", "nilai", "status", "masuk_transkrip"]],
-        hide_index=True,
-        width="stretch",
-        column_config={
-            "periode": "Periode",
-            "kode": "Kode",
-            "mata_kuliah": st.column_config.TextColumn("Mata Kuliah", width="large"),
-            "sks": "SKS",
-            "nilai": "Nilai",
-            "status": "Status",
-            "masuk_transkrip": st.column_config.CheckboxColumn("Transkrip"),
-        },
-    )
+    df = df[["periode", "kode", "mata_kuliah", "sks", "nilai", "status", "masuk_transkrip"]].copy()
+    df["masuk_transkrip"] = df["masuk_transkrip"].map(lambda x: "✓" if x else "")
+    df = df.rename(columns={
+        "periode": "Periode",
+        "kode": "Kode",
+        "mata_kuliah": "Mata Kuliah",
+        "sks": "SKS",
+        "nilai": "Nilai",
+        "status": "Status",
+        "masuk_transkrip": "Transkrip",
+    })
+
+    st.markdown(f'<div class="wadah-riwayat">{_ke_html(df)}</div>', unsafe_allow_html=True)
 
 
 def render_student_profile(profile: dict | None):
     if profile is None:
         st.warning("Data transkrip untuk akun ini belum tersedia.")
         return
+    _inject_css()
     _info_mahasiswa(profile)
     st.divider()
     _ringkasan(profile)

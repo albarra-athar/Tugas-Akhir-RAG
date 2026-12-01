@@ -1,8 +1,10 @@
 """
-Simple Streamlit UI for the RAG chatbot.
+Streamlit UI for the RAG chatbot.
 """
 import os
 import json
+import base64
+from networkx import radius
 import streamlit as st
 from dotenv import load_dotenv
 load_dotenv()
@@ -18,7 +20,7 @@ from src.mhs_tampilan import render_student_profile
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.exceptions import LoginError
 
-st.set_page_config(page_title="S3 ITB Curriculum Assistant", layout="centered")
+st.set_page_config(page_title="S3 ITB Curriculum Assistant", layout="wide")
 
 ROLE_LABELS = {
     "civitas_akademika": "Civitas Akademika",
@@ -26,9 +28,135 @@ ROLE_LABELS = {
     "guest": "Guest",
 }
 
+# --- Gambar latar ---
+# Simpan gambar di folder assets/ (sejajar dengan app.py).
+ASSETS_DIR = os.path.join(BASE_DIR, "assets")
+LOGIN_BG_PATH = os.path.join(ASSETS_DIR, "bg_login.jpg")  # foto gedung ITB
+APP_BG_PATH = os.path.join(ASSETS_DIR, "bg_app.jpg")      # latar pilihan sendiri setelah masuk
+
+# --- Nama halaman di menu sidebar ---
+PAGE_CHAT = "💬 Chat"
+PAGE_PROFIL_SAYA = "📊 Profil Saya"
+PAGE_PROFIL_BIMBINGAN = "👥 Profil Mahasiswa Bimbingan"
+
+
+@st.cache_data
+def _load_image_b64(path, mtime):
+    # mtime ikut jadi kunci cache, jadi kalau gambar diganti, cache ikut diperbarui.
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+
+# Warna kartu: (tema, gaya) -> (latar kartu, garis tepi, latar kotak metrik)
+CARD_STYLES = {
+    ("dark", "netral"): ("rgba(14, 17, 23, 0.85)", "rgba(255, 255, 255, 0.10)", "rgba(255, 255, 255, 0.05)"),
+    ("dark", "biru"): ("rgba(16, 37, 66, 0.88)", "rgba(173, 216, 255, 0.25)", "rgba(173, 216, 255, 0.10)"),
+    ("light", "netral"): ("rgba(255, 255, 255, 0.90)", "rgba(0, 0, 0, 0.08)", "rgba(0, 0, 0, 0.03)"),
+    ("light", "biru"): ("rgba(240, 248, 255, 0.93)", "rgba(30, 90, 160, 0.20)", "rgba(30, 90, 160, 0.07)"),
+}
+
+
+def set_background(path, overlay_opacity=0.0, pakai_kartu=False):
+    """
+    Pasang gambar latar untuk seluruh halaman.
+    pakai_kartu=True  -> konten dibungkus kartu putih di tengah (untuk halaman masuk).
+    pakai_kartu=False -> tanpa kartu, konten menyatu dengan latar dan selebar layar.
+    """
+    if not os.path.exists(path):
+        return
+    ext = os.path.splitext(path)[1].lower().lstrip(".")
+    mime = {"jpg": "jpeg", "jpeg": "jpeg", "png": "png", "webp": "webp"}.get(ext, "jpeg")
+    b64 = _load_image_b64(path, os.path.getmtime(path))
+
+    if pakai_kartu:
+        container_css = """
+            background: rgba(255, 255, 255, 0.90);
+            border: 1px solid rgba(30, 90, 160, 0.15);
+            border-radius: 16px;
+            max-width: 720px;
+            padding: 2.5rem 2.5rem 3rem 2.5rem;
+            margin: 3rem auto 6rem auto;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        """
+    else:
+        container_css = """
+            background: transparent;
+            max-width: 100%;
+            padding: 3rem 4rem 6rem 4rem;
+        """
+
+def set_background(path, overlay_opacity=0.0, pakai_kartu=False):
+    """
+    Pasang gambar latar untuk seluruh halaman.
+    pakai_kartu=True  -> konten dibungkus kartu putih di tengah (untuk halaman masuk).
+    pakai_kartu=False -> tanpa kartu, konten menyatu dengan latar dan selebar layar.
+    """
+    if not os.path.exists(path):
+        return
+    ext = os.path.splitext(path)[1].lower().lstrip(".")
+    mime = {"jpg": "jpeg", "jpeg": "jpeg", "png": "png", "webp": "webp"}.get(ext, "jpeg")
+    b64 = _load_image_b64(path, os.path.getmtime(path))
+
+    if pakai_kartu:
+        container_css = """
+            background: rgba(255, 255, 255, 0.90);
+            border: 1px solid rgba(30, 90, 160, 0.15);
+            border-radius: 16px;
+            max-width: 720px;
+            padding: 2.5rem 2.5rem 3rem 2.5rem;
+            margin: 3rem auto 6rem auto;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        """
+    else:
+        container_css = """
+            background: transparent;
+            max-width: 100%;
+            padding: 3rem 4rem 6rem 4rem;
+        """
+
+    st.markdown(
+        f"""
+        <style>
+        [data-testid="stAppViewContainer"] {{
+            background-image:
+                linear-gradient(rgba(0,0,0,{overlay_opacity}), rgba(0,0,0,{overlay_opacity})),
+                url("data:image/{mime};base64,{b64}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }}
+        [data-testid="stHeader"] {{ background: transparent; }}
+        [data-testid="stBottom"] > div {{ background: transparent; }}
+
+        .block-container, [data-testid="stMainBlockContainer"] {{
+            {container_css}
+        }}
+
+        h1, h2, h3 {{ color: #0F2A4A; }}
+
+        [data-testid="stMetric"] {{
+            background: rgba(255, 255, 255, 0.60);
+            border: 1px solid rgba(30, 90, 160, 0.20);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+@st.cache_resource
+def load_rag_components():
+    index, bm25, chunks = load_vector_db(FAISS_INDEX_PATH, CHUNKS_PATH)
+    embedder = get_embedder(EMBED_MODEL_NAME)
+    groq_client = get_groq_client()
+    reranker = get_reranker(RERANKER_MODEL_NAME)
+    return index, bm25, chunks, embedder, groq_client, reranker
+
+
 # --- Load & validate registered users (mahasiswa / civitas akademika) ---
-# Accounts live in users.json (a JSON array), not .env, so they're easy to
-# manage without touching secrets. See users.example.json for the format.
 USERS_PATH = os.path.join(BASE_DIR, "users.json")
 cookie_key = os.getenv("COOKIE_KEY")
 
@@ -63,7 +191,6 @@ credentials = {
 }
 username_to_role = {u["username"]: u["role"] for u in app_users}
 username_to_nim = {u["username"]: u["nim"] for u in app_users if u.get("nim")}
-# Dosen (civitas_akademika) only: list of advisee NIMs they're allowed to see.
 username_to_bimbingan = {u["username"]: [str(n) for n in u.get("bimbingan", [])] for u in app_users}
 
 authenticator = stauth.Authenticate(
@@ -86,11 +213,15 @@ if st.session_state.guest_mode:
     user_role = "guest"
     user_name = "Guest"
 else:
+    # Judul di atas form masuk. Dihapus lagi setelah berhasil masuk.
+    login_header = st.empty()
+    with login_header.container():
+        st.title("Chatbot Informasi Akademik Program Doktor ITB")
+        st.caption("Silakan masuk untuk melanjutkan.")
+
     try:
         authenticator.login()
     except LoginError:
-        # Stale login cookie from a previous run (e.g. an account or
-        # COOKIE_KEY that no longer exists). Drop it and ask for a fresh login.
         authenticator.cookie_controller.delete_cookie()
         st.warning("Your session expired or is no longer valid. Please log in again.")
         st.rerun()
@@ -106,17 +237,21 @@ else:
             st.session_state.guest_mode = True
             st.rerun()
     elif auth_status:
+        login_header.empty()
         user_name = st.session_state.get("name")
         user_role = username_to_role.get(st.session_state.get("username"))
         user_nim = username_to_nim.get(st.session_state.get("username"))
         if user_role == "civitas_akademika":
             user_bimbingan = username_to_bimbingan.get(st.session_state.get("username"), [])
 
-# Chat history lives in session_state, which persists across logout/login
-# in the same browser session. Without this check, logging out and a
-# different person logging back in (e.g. on a shared computer) would still
-# show the previous person's chat - including anything sensitive like
-# transcript answers. Reset it whenever the logged-in identity changes.
+# --- Pasang latar sesuai kondisi: belum masuk atau sudah masuk ---
+if user_role is None:
+    set_background(LOGIN_BG_PATH, overlay_opacity=0.35, pakai_kartu=True)
+else:
+    set_background(APP_BG_PATH, overlay_opacity=0.0, pakai_kartu=False)
+
+# Reset riwayat chat dan pilihan menu setiap kali identitas pengguna berganti,
+# supaya orang berikutnya di komputer yang sama tidak melihat data orang sebelumnya.
 if user_role == "guest":
     identity_key = "guest"
 elif user_role is not None:
@@ -126,63 +261,50 @@ else:
 
 if identity_key is not None and st.session_state.get("_chat_identity") != identity_key:
     st.session_state.messages = []
+    st.session_state.pop("nav_page", None)
     st.session_state["_chat_identity"] = identity_key
 
-# --- Chat interface (only once we know who's asking) ---
-if user_role is not None:
-    with st.sidebar:
-        if st.session_state.guest_mode:
-            if st.button("Exit Guest Mode"):
-                st.session_state.guest_mode = False
-                st.rerun()
-        else:
-            authenticator.logout("Logout", "sidebar")
 
-    st.write(f"Welcome, {user_name} ({ROLE_LABELS[user_role]})")
+# --- Halaman-halaman ---
+def render_profil_saya(nim):
+    st.title("📊 Profil Akademik Saya")
+    render_student_profile(get_profile(nim))
 
-    if user_role == "mahasiswa":
-        with st.expander("📊 Profil Akademik"):
-            render_student_profile(get_profile(user_nim))
-    elif user_role == "civitas_akademika" and user_bimbingan:
-        with st.expander(f"👥 Mahasiswa Bimbingan ({len(user_bimbingan)})"):
-            def _label(nim):
-                p = get_profile(nim)
-                return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
-            selected_nim = st.selectbox("Pilih mahasiswa", user_bimbingan, format_func=_label)
-            render_student_profile(get_profile(selected_nim))
 
+def render_profil_bimbingan(bimbingan):
+    st.title("👥 Profil Mahasiswa Bimbingan")
+    if not bimbingan:
+        st.info("Belum ada mahasiswa bimbingan yang terdaftar untuk akun ini.")
+        return
+
+    def _label(nim):
+        p = get_profile(nim)
+        return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
+
+    selected_nim = st.selectbox(
+        f"Pilih mahasiswa ({len(bimbingan)} orang)", bimbingan, format_func=_label
+    )
+    render_student_profile(get_profile(selected_nim))
+
+
+def render_chat(role, nim, bimbingan):
     st.title("Chatbot Informasi Akademik Program Doktor ITB")
     st.caption("Silakan ajukan pertanyaan mengenai peraturan akademik dan persyaratan Program Doktor (S3) di ITB!")
 
-    # Load resources once (cached)
-    @st.cache_resource
-    def load_rag_components():
-        index, bm25, chunks = load_vector_db(FAISS_INDEX_PATH, CHUNKS_PATH)
-        embedder = get_embedder(EMBED_MODEL_NAME)
-        groq_client = get_groq_client()
-        reranker = get_reranker(RERANKER_MODEL_NAME)
-        return index, bm25, chunks, embedder, groq_client, reranker
-
-    # Load components
     with st.spinner("Loading AI system..."):
         index, bm25, chunks, embedder, groq_client, reranker = load_rag_components()
 
-    # Chat interface
     st.session_state.setdefault("messages", [])
 
-    # Display chat history
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.write(message["content"])
 
-    # User input
     if prompt := st.chat_input("Ask about admissions, deadlines, or fees..."):
-        # Add user message
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.write(prompt)
 
-        # Generate response
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
                 answer, sources = rag_query(
@@ -194,9 +316,9 @@ if user_role is not None:
                     groq_client=groq_client,
                     groq_model=GROQ_MODEL,
                     bm25=bm25,
-                    role=user_role,
-                    nim=user_nim,
-                    advisee_nims=user_bimbingan,
+                    role=role,
+                    nim=nim,
+                    advisee_nims=bimbingan,
                     reranker=reranker,
                 )
                 st.write(answer)
@@ -208,5 +330,39 @@ if user_role is not None:
                         st.caption(chunk["text"][:200] + "...")
                         st.divider()
 
-        # Add assistant message to history
         st.session_state.messages.append({"role": "assistant", "content": answer})
+
+
+# --- Sidebar menu + routing halaman (hanya setelah identitas diketahui) ---
+if user_role is not None:
+    if user_role == "mahasiswa":
+        pages = [PAGE_PROFIL_SAYA, PAGE_CHAT]
+    elif user_role == "civitas_akademika":
+        pages = [PAGE_PROFIL_BIMBINGAN, PAGE_CHAT]
+    else:  # guest hanya bisa chat
+        pages = [PAGE_CHAT]
+
+    with st.sidebar:
+        st.markdown(f"### {user_name}")
+        st.caption(ROLE_LABELS[user_role])
+        st.divider()
+
+        if len(pages) > 1:
+            current_page = st.radio("Menu", pages, key="nav_page")
+        else:
+            current_page = pages[0]
+
+        st.divider()
+        if st.session_state.guest_mode:
+            if st.button("Exit Guest Mode"):
+                st.session_state.guest_mode = False
+                st.rerun()
+        else:
+            authenticator.logout("Logout", "sidebar")
+
+    if current_page == PAGE_PROFIL_SAYA:
+        render_profil_saya(user_nim)
+    elif current_page == PAGE_PROFIL_BIMBINGAN:
+        render_profil_bimbingan(user_bimbingan)
+    else:
+        render_chat(user_role, user_nim, user_bimbingan)

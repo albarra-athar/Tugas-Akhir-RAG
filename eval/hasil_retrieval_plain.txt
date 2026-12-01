@@ -1,0 +1,10 @@
+
+mode=plain embed=bge-m3 top_k=7
+  golden      semua-bukti-ditemukan 70/73 (96%) | rata-rata recall grup 97%
+  paraphrase  semua-bukti-ditemukan 23/26 (88%) | rata-rata recall grup 88%
+  [MISS] B06: Kalau saya lupa isi FRS sampai batas waktu habis, status saya jadi apa?
+  [MISS] B27: Kalau terlambat registrasi tapi disetujui Kaprodi, berapa SKS maksimal yang boleh diambil?
+  [MISS] B36: Bandingkan IPK minimal kelulusan sarjana dengan magister.
+  [MISS] Q14: Paling lama boleh kuliah S3 itu berapa tahun?
+  [MISS] Q23: Paper harus sudah terbit dulu sebelum saya boleh sidang terbuka?
+  [MISS] Q25: Mahasiswa S3 yang sudah mulai riset masih bisa dikeluarkan nggak?

@@ -49,7 +49,7 @@ MAKS_COBA_PIPELINE = 3
 
 
 # ---------------------------------------------------------------- pertanyaan
-def muat_pertanyaan(ids: list[str] | None, limit: int | None, sumber: list[str]) -> list[dict]:
+def muat_pertanyaan(ids: list[str] | None, limit: int | None, sumber: list[str], offset: int = 0) -> list[dict]:
     """Gabungan pertanyaan dari sumber yang dipilih. Tiap item: id, type, question, reference_answer.
       golden     : golden_dataset.json yang answerable
       parafrase  : golden_paraphrase.json (bahasa sehari-hari); kunci = kunci pertanyaan asalnya (base_id)
@@ -77,7 +77,7 @@ def muat_pertanyaan(ids: list[str] | None, limit: int | None, sumber: list[str])
             if i not in ada:
                 print(f"PERINGATAN: id {i} tidak ada di sumber yang dipilih (--sumber), dilewati.")
         items = [g for g in items if g["id"] in ids]
-    return items[:limit] if limit else items
+    return items[offset:offset + limit] if limit else items[offset:]
 
 
 # ------------------------------------------------------------------ pipeline
@@ -244,6 +244,7 @@ def buat_laporan(df: pd.DataFrame, args, jumlah: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evaluasi RAGAS (Faithfulness + Context Precision)")
     ap.add_argument("--limit", type=int, default=None, help="hanya N pertanyaan pertama")
+    ap.add_argument("--offset", type=int, default=0, help="lewati N pertanyaan pertama")
     ap.add_argument("--ids", default=None, help="id dipisah koma, mis. P01,P02")
     ap.add_argument("--sumber", default="golden",
                     help="sumber pertanyaan, dipisah koma: golden,parafrase,stress (default golden)")
@@ -264,7 +265,8 @@ def main() -> int:
     if salah:
         print(f"ERROR: --sumber tidak dikenal: {salah} (pilihan: golden, parafrase, stress)")
         return 1
-    items = muat_pertanyaan([i.strip() for i in args.ids.split(",")] if args.ids else None, args.limit, sumber)
+    ids = [i.strip() for i in args.ids.split(",")] if args.ids else None
+    items = muat_pertanyaan(ids, args.limit, sumber, args.offset)
     if not items:
         print("Tidak ada pertanyaan untuk dievaluasi.")
         return 1

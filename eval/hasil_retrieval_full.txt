@@ -1,0 +1,7 @@
+
+mode=full embed=bge-m3 top_k=7
+  golden      semua-bukti-ditemukan 73/73 (100%) | rata-rata recall grup 100%
+  paraphrase  semua-bukti-ditemukan 23/26 (88%) | rata-rata recall grup 88%
+  [MISS] Q21: Yang menilai draft disertasi sebelum sidang itu siapa dan berapa orang?
+  [MISS] Q23: Paper harus sudah terbit dulu sebelum saya boleh sidang terbuka?
+  [MISS] Q25: Mahasiswa S3 yang sudah mulai riset masih bisa dikeluarkan nggak?
