@@ -195,7 +195,7 @@ username_to_bimbingan = {u["username"]: [str(n) for n in u.get("bimbingan", [])]
 
 authenticator = stauth.Authenticate(
     credentials,
-    cookie_name="iba_chatbot_cookie",
+    cookie_name="itb_chatbot_cookie",
     cookie_key=cookie_key,
     cookie_expiry_days=7,
 )
@@ -216,24 +216,24 @@ else:
     # Judul di atas form masuk. Dihapus lagi setelah berhasil masuk.
     login_header = st.empty()
     with login_header.container():
-        st.title("Chatbot Informasi Akademik Program Doktor ITB")
+        st.title("Chatbot Informasi Akademik Program Doktor (S3) ITB")
         st.caption("Silakan masuk untuk melanjutkan.")
 
     try:
         authenticator.login()
     except LoginError:
         authenticator.cookie_controller.delete_cookie()
-        st.warning("Your session expired or is no longer valid. Please log in again.")
+        st.warning("Sesi ini sudah berakhir. Silakan masuk kembali.")
         st.rerun()
     auth_status = st.session_state.get("authentication_status")
 
     if auth_status is False:
-        st.error("Username/password is incorrect")
+        st.error("Username/Password anda salah. Silakan coba lagi.")
     elif auth_status is None:
         st.warning("Please enter your username and password")
         st.divider()
-        st.caption("Not a student or staff member?")
-        if st.button("Continue as Guest"):
+        st.caption("Bukan mahasiswa atau staf?")
+        if st.button("Lanjutkan sebagai Guest"):
             st.session_state.guest_mode = True
             st.rerun()
     elif auth_status:
@@ -288,10 +288,10 @@ def render_profil_bimbingan(bimbingan):
 
 
 def render_chat(role, nim, bimbingan):
-    st.title("Chatbot Informasi Akademik Program Doktor ITB")
+    st.title("Curriculum Assistant untuk Informasi Akademik Program Doktor ITB")
     st.caption("Silakan ajukan pertanyaan mengenai peraturan akademik dan persyaratan Program Doktor (S3) di ITB!")
 
-    with st.spinner("Loading AI system..."):
+    with st.spinner("Loading AI Chat Assistant..."):
         index, bm25, chunks, embedder, groq_client, reranker = load_rag_components()
 
     st.session_state.setdefault("messages", [])
@@ -300,7 +300,7 @@ def render_chat(role, nim, bimbingan):
         with st.chat_message(message["role"]):
             st.write(message["content"])
 
-    if prompt := st.chat_input("Ask about admissions, deadlines, or fees..."):
+    if prompt := st.chat_input("Silakan ajukan pertanyaan..."):
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.write(prompt)
@@ -354,11 +354,11 @@ if user_role is not None:
 
         st.divider()
         if st.session_state.guest_mode:
-            if st.button("Exit Guest Mode"):
+            if st.button("Keluar dari Mode Guest"):
                 st.session_state.guest_mode = False
                 st.rerun()
         else:
-            authenticator.logout("Logout", "sidebar")
+            authenticator.logout("Keluar", "sidebar")
 
     if current_page == PAGE_PROFIL_SAYA:
         render_profil_saya(user_nim)
