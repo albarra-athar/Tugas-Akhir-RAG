@@ -29,6 +29,14 @@ class PenyimpananGagal(RuntimeError):
     """Gagal membaca/menulis ke GitHub."""
 
 
+def _detail(r) -> str:
+    """Pesan dari GitHub (mis. 'Resource not accessible by personal access token'); tidak memuat token."""
+    try:
+        return f"{r.status_code} - {r.json().get('message', '')}".strip(" -")
+    except Exception:  # noqa: BLE001
+        return str(r.status_code)
+
+
 def _secret(nama: str) -> str | None:
     nilai = os.getenv(nama)
     if nilai:
@@ -68,14 +76,14 @@ def _pastikan_branch():
         return
     repo = _req("GET", "")
     if repo.status_code != 200:
-        raise PenyimpananGagal(f"Repo tidak bisa diakses (HTTP {repo.status_code}). Cek GITHUB_TOKEN/GITHUB_REPO.")
+        raise PenyimpananGagal(f"Repo tidak bisa diakses (HTTP {_detail(repo)}). Cek GITHUB_TOKEN dan GITHUB_REPO di Secrets.")
     dasar = repo.json()["default_branch"]
     ref = _req("GET", f"/git/ref/heads/{dasar}")
     if ref.status_code != 200:
-        raise PenyimpananGagal(f"Branch {dasar} tidak ditemukan (HTTP {ref.status_code}).")
+        raise PenyimpananGagal(f"Branch {dasar} tidak ditemukan (HTTP {_detail(ref)}).")
     buat = _req("POST", "/git/refs", json={"ref": f"refs/heads/{_branch()}", "sha": ref.json()["object"]["sha"]})
     if buat.status_code not in (201, 422):  # 422 = sudah ada (dibuat sesi lain bersamaan)
-        raise PenyimpananGagal(f"Gagal membuat branch data (HTTP {buat.status_code}). Token perlu izin Contents: write.")
+        raise PenyimpananGagal(f"Gagal membuat branch data (HTTP {_detail(buat)}). Token perlu izin Contents: Read and write pada repo ini.")
     _branch_siap = True
 
 
@@ -84,7 +92,7 @@ def _ambil_mentah(nim: str) -> tuple[dict | None, str | None]:
     if r.status_code == 404:
         return None, None
     if r.status_code != 200:
-        raise PenyimpananGagal(f"Gagal membaca data {nim} (HTTP {r.status_code}).")
+        raise PenyimpananGagal(f"Gagal membaca data {nim} (HTTP {_detail(r)}).")
     j = r.json()
     return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
 
@@ -121,4 +129,4 @@ def simpan(nim: str, data: dict):
             _cache[nim] = (time.monotonic(), data, r.json()["content"]["sha"])
             return
         if r.status_code not in (409, 422) or percobaan == 2:
-            raise PenyimpananGagal(f"Gagal menyimpan data {nim} ke GitHub (HTTP {r.status_code}).")
+            raise PenyimpananGagal(f"Gagal menyimpan data {nim} ke GitHub (HTTP {_detail(r)}).")

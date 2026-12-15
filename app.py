@@ -21,6 +21,7 @@ from src.rag_chain import rag_query_stream
 from src.mhs_store import get_profile
 from src.mhs_tampilan import render_student_profile
 from src.monitoring_tampilan import render_pemantauan
+from src.penyimpanan_github import PenyimpananGagal
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.exceptions import LoginError
 
@@ -295,7 +296,10 @@ def render_kemajuan(nim, pengguna, nim_diizinkan):
     if nim is None:
         st.info("Belum ada mahasiswa yang bisa ditampilkan untuk akun ini.")
         return
-    render_pemantauan(nim, get_profile(nim), pengguna, nim_diizinkan=nim_diizinkan)
+    try:
+        render_pemantauan(nim, get_profile(nim), pengguna, nim_diizinkan=nim_diizinkan)
+    except PenyimpananGagal as e:  # pesan ini disusun sendiri (tanpa token), aman ditampilkan
+        st.error(f"Data tidak dapat disimpan: {e}")
 
 def _label_mahasiswa(nim):
     p = get_profile(nim)
