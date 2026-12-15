@@ -9,6 +9,7 @@ import re
 from datetime import datetime
 import streamlit as st
 from dotenv import load_dotenv
+from groq import APIStatusError
 load_dotenv()
 
 from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, RERANKER_MODEL_NAME, GROQ_MODEL, BASE_DIR
@@ -19,6 +20,7 @@ from src.groq_llm import get_groq_client
 from src.rag_chain import rag_query_stream
 from src.mhs_store import get_profile
 from src.mhs_tampilan import render_student_profile
+from src.monitoring_tampilan import render_pemantauan
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.exceptions import LoginError
 
@@ -49,6 +51,7 @@ LOGIN_FIELDS = {"Form name": "Masuk", "Username": "Username", "Password": "Kata 
 PAGE_CHAT = "💬 Chat"
 PAGE_PROFIL_SAYA = "📊 Profil Saya"
 PAGE_PROFIL_BIMBINGAN = "👥 Profil Mahasiswa Bimbingan"
+PAGE_KEMAJUAN = "🧭 Kemajuan Penelitian"
 
 
 @st.cache_data
@@ -271,6 +274,7 @@ else:
 if identity_key is not None and st.session_state.get("_chat_identity") != identity_key:
     reset_chat()
     st.session_state.pop("nav_page", None)
+    st.session_state.pop("nim_bimbingan", None)
     st.session_state["_chat_identity"] = identity_key
 
 
@@ -279,22 +283,23 @@ def render_profil_saya(nim):
     st.title("📊 Profil Akademik Saya")
     render_student_profile(get_profile(nim))
 
-
-def render_profil_bimbingan(bimbingan):
+def render_profil_bimbingan(nim):
     st.title("👥 Profil Mahasiswa Bimbingan")
-    if not bimbingan:
+    if nim is None:
         st.info("Belum ada mahasiswa bimbingan yang terdaftar untuk akun ini.")
         return
+    render_student_profile(get_profile(nim))
 
-    def _label(nim):
-        p = get_profile(nim)
-        return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
+def render_kemajuan(nim, pengguna, nim_diizinkan):
+    st.title("🧭 Kemajuan Penelitian")
+    if nim is None:
+        st.info("Belum ada mahasiswa yang bisa ditampilkan untuk akun ini.")
+        return
+    render_pemantauan(nim, get_profile(nim), pengguna, nim_diizinkan=nim_diizinkan)
 
-    selected_nim = st.selectbox(
-        f"Pilih mahasiswa ({len(bimbingan)} orang)", bimbingan, format_func=_label
-    )
-    render_student_profile(get_profile(selected_nim))
-
+def _label_mahasiswa(nim):
+    p = get_profile(nim)
+    return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
 
 FEEDBACK_PATH = os.path.join(BASE_DIR, "logs", "feedback.jsonl")
 MAKS_RIWAYAT = 6  # jumlah pesan terakhir yang dikirim sebagai konteks pertanyaan lanjutan
@@ -399,7 +404,7 @@ def render_chat(role, nim, bimbingan):
     if not st.session_state.messages:
         st.markdown("**Coba tanyakan:**")
         for i, contoh in enumerate(CONTOH_PERTANYAAN[role]):
-            if st.button(contoh, key=f"contoh_{i}", use_container_width=True):
+            if st.button(contoh, key=f"contoh_{i}", width="stretch"):
                 prompt = contoh
 
     # Riwayat percakapan (sumber ikut disimpan sehingga tidak hilang saat dirender ulang)
@@ -442,9 +447,16 @@ def render_chat(role, nim, bimbingan):
                 )
             answer = st.write_stream(aliran)  # teks tampil saat dihasilkan model
             sumber = [{"source": c.get("source", c["doc_name"]), "text": c["text"]} for c in sources]
-        except Exception as e:  # noqa: BLE001 - biasanya batas laju / gangguan API
-            answer = ("Maaf, terjadi gangguan saat memproses pertanyaan Anda "
-                      "(kemungkinan layanan AI sedang sibuk). Silakan coba lagi sebentar lagi.")
+        except APIStatusError as e:
+            if e.status_code in (413, 429):
+                answer = ("Maaf, batas penggunaan layanan AI sedang tercapai. "
+                          "Tunggu sekitar satu menit, lalu kirim ulang pertanyaanmu.")
+            else:
+                answer = f"Maaf, terjadi kesalahan pada layanan AI (kode {e.status_code})."
+            st.markdown(answer)
+        except Exception as e:  # noqa: BLE001 - gangguan lain (jaringan, dll.)
+            answer = ("Maaf, terjadi gangguan saat memproses pertanyaan Anda. "
+                      "Silakan coba lagi sebentar lagi.")
             st.markdown(answer)
             st.toast(type(e).__name__, icon="⚠️")
         tampilkan_sumber(sumber)
@@ -455,13 +467,17 @@ def render_chat(role, nim, bimbingan):
 
 
 # --- Sidebar menu + routing halaman (hanya setelah identitas diketahui) ---
+# --- Sidebar menu + routing halaman (hanya setelah identitas diketahui) ---
 if user_role is not None:
     if user_role == "mahasiswa":
-        pages = [PAGE_PROFIL_SAYA, PAGE_CHAT]
+        pages = [PAGE_KEMAJUAN, PAGE_PROFIL_SAYA, PAGE_CHAT]
     elif user_role == "civitas_akademika":
-        pages = [PAGE_PROFIL_BIMBINGAN, PAGE_CHAT]
+        pages = [PAGE_KEMAJUAN, PAGE_PROFIL_BIMBINGAN, PAGE_CHAT]
     else:  # guest hanya bisa chat
         pages = [PAGE_CHAT]
+
+    pengguna = {"username": st.session_state.get("username"), "nama": user_name, "peran": user_role}
+    nim_terpilih = None
 
     with st.sidebar:
         st.markdown(f"### {user_name}")
@@ -473,24 +489,38 @@ if user_role is not None:
         else:
             current_page = pages[0]
 
+        # Dosen memilih mahasiswa sekali di sidebar; dipakai bersama oleh
+        # halaman Kemajuan Penelitian dan Profil Mahasiswa Bimbingan.
+        if user_role == "civitas_akademika" and user_bimbingan and current_page != PAGE_CHAT:
+            st.divider()
+            nim_terpilih = st.selectbox(
+                f"Mahasiswa bimbingan ({len(user_bimbingan)} orang)",
+                user_bimbingan, format_func=_label_mahasiswa, key="nim_bimbingan",
+            )
+
         st.divider()
-        if current_page == PAGE_CHAT and st.button("🗑️ Hapus percakapan", use_container_width=True,
+        if current_page == PAGE_CHAT and st.button("🗑️ Hapus percakapan", width="stretch",
                                                     disabled=not st.session_state.get("messages")):
             reset_chat()
             st.rerun()
         if st.session_state.guest_mode:
-            if st.button("Keluar dari Mode Guest", use_container_width=True):
+            if st.button("Keluar dari Mode Guest", width="stretch"):
                 st.session_state.guest_mode = False
                 st.rerun()
         else:
-            authenticator.logout("Keluar", "sidebar", use_container_width=True)
+            authenticator.logout("Keluar", "sidebar", width="stretch")
         st.divider()
         st.caption("Jawaban dibuat AI dari dokumen peraturan akademik. Selalu periksa sumber dan "
                    "konfirmasi hal penting ke pihak program studi.")
 
-    if current_page == PAGE_PROFIL_SAYA:
+    if current_page == PAGE_KEMAJUAN:
+        if user_role == "mahasiswa":
+            render_kemajuan(user_nim, pengguna, nim_diizinkan=[user_nim] if user_nim else [])
+        else:
+            render_kemajuan(nim_terpilih, pengguna, nim_diizinkan=user_bimbingan)
+    elif current_page == PAGE_PROFIL_SAYA:
         render_profil_saya(user_nim)
     elif current_page == PAGE_PROFIL_BIMBINGAN:
-        render_profil_bimbingan(user_bimbingan)
+        render_profil_bimbingan(nim_terpilih)
     else:
         render_chat(user_role, user_nim, user_bimbingan)

@@ -67,3 +67,4 @@ logs/
 
 # Secrets lokal / salinan untuk Streamlit Cloud
 .streamlit/secrets.toml
+data/pemantauan/

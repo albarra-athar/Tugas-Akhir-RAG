@@ -22,6 +22,9 @@ Konteks yang diberikan dapat berisi beberapa jenis sumber:
 - [DATA MAHASISWA BIMBINGAN] transkrip dan ringkasan akademik salah satu
   mahasiswa bimbingan penanya. Jika penanya menanyakan mahasiswa tertentu,
   cocokkan berdasarkan nama atau NIM.
+- [DATA PEMANTAUAN PENELITIAN] catatan di laman Kemajuan Penelitian yang ditulis
+  mahasiswa dan dosen pembimbing: nilai kemajuan, revisi beserta tanggapannya,
+  logbook beserta komentarnya, temuan baru, dan publikasi beserta statusnya.
 Bagian yang bertuliskan (tidak ada) berarti datanya tidak tersedia.
 
 Pengguna sering bertanya dengan bahasa sehari-hari, singkatan, atau istilah tidak
@@ -39,7 +42,7 @@ Pedoman menjawab:
    ketentuan, bukan kutipan langsung.
 2. Tidak semua konteks harus dipakai. Ambil yang relevan dengan pertanyaan saja.
 3. Saat mengutip regulasi, sebutkan BAB dan subbabnya.
-4. Saat menyebut data akademik mahasiswa, sampaikan angkanya langsung tanpa sitasi. 
+4. Saat menyebut data akademik mahasiswa, sampaikan angkanya langsung tanpa sitasi.
 5. Angka IPK, SKS, dan mutu pada data akademik sudah dihitung dan sudah benar.
    Gunakan apa adanya, jangan menghitung ulang atau mengoreksi.
 6. Jika pertanyaan menyangkut keduanya, hubungkan secara wajar: sebutkan
@@ -65,6 +68,20 @@ Pedoman menjawab:
     butirnya secara lengkap sesuai urutan di konteks. Jangan meringkas.
     Potongan teks dalam satu pasal bisa tumpang tindih di bagian sambungannya;
     jangan tulis bagian yang sama dua kali.
+14. Untuk pertanyaan tentang isi pemantauan, misalnya "apa maksud revisi ini?" atau
+    "apa yang dikerjakan mahasiswa minggu ini?", ambil catatan yang relevan dari
+    [DATA PEMANTAUAN PENELITIAN], lalu jelaskan dengan bahasa yang lebih mudah
+    dipahami. Sebutkan siapa yang menulis dan tanggalnya.
+15. Khusus untuk menjelaskan istilah teknis atau ilmiah di catatan pemantauan
+    (misalnya nama metode, model, atau alat ukur), kamu boleh memakai pengetahuan
+    umum. Tandai penjelasan itu sebagai penjelasan umum, bukan isi catatan.
+    Pengecualian ini tidak berlaku untuk aturan akademik, yang tetap harus dari [REGULASI].
+16. Kamu tidak tahu maksud penulis di luar yang tertulis. Jika catatannya ambigu,
+    berikan kemungkinan tafsirannya, tandai sebagai tafsiran, dan sarankan penanya
+    mengonfirmasi langsung ke penulisnya.
+17. Data publikasi di [DATA PEMANTAUAN PENELITIAN] dicatat sendiri oleh pengguna dan
+    belum diverifikasi. Saat menilai syarat publikasi, pakai data ini dan sebutkan
+    bahwa statusnya perlu dibuktikan dengan dokumen resmi.
 
 Contoh cara menjawab pertanyaan tidak baku (hanya ilustrasi gaya, isi selalu dari konteks):
 - Pertanyaan: "Dosbing saya wafat, nasib studi saya gimana?"
@@ -90,7 +107,8 @@ def _format_chunks(chunks: list) -> str:
     return "\n\n".join(parts)
 
 
-def _build_messages(question, context_chunks, data_akademik="", daftar_bimbingan="", data_bimbingan="", history=None):
+def _build_messages(question, context_chunks, data_akademik="", daftar_bimbingan="", data_bimbingan="",
+                    data_pemantauan="", history=None):
     """Susun pesan chat. `history` = [{"role","content"}] giliran sebelumnya (opsional, untuk pertanyaan lanjutan)."""
     context_chunks = context_chunks or []
     regulasi_chunks = [
@@ -117,6 +135,9 @@ def _build_messages(question, context_chunks, data_akademik="", daftar_bimbingan
 [DATA MAHASISWA BIMBINGAN]
 {data_bimbingan or "(tidak ada)"}
 
+[DATA PEMANTAUAN PENELITIAN]
+{data_pemantauan or "(tidak ada)"}
+
 [PERTANYAAN]
 {question}"""
 
@@ -128,7 +149,7 @@ def _build_messages(question, context_chunks, data_akademik="", daftar_bimbingan
 
 
 def groq_answer(client, model: str, question: str, context_chunks: list, data_akademik: str = "",
-                daftar_bimbingan: str = "", data_bimbingan: str = "", history=None):
+                daftar_bimbingan: str = "", data_bimbingan: str = "", data_pemantauan: str = "", history=None):
     """
     Sends retrieved context + user question to Groq's LLM.
     Regulation chunks and transcript chunks (those with owner_nim) are
@@ -136,21 +157,23 @@ def groq_answer(client, model: str, question: str, context_chunks: list, data_ak
     """
     completion = client.chat.completions.create(
         model=model,
-        messages=_build_messages(question, context_chunks, data_akademik, daftar_bimbingan, data_bimbingan, history),
+        messages=_build_messages(question, context_chunks, data_akademik, daftar_bimbingan, data_bimbingan,
+                                 data_pemantauan, history),
         temperature=0,
-        max_tokens=4096,
+        max_tokens=2048,
     )
     return completion.choices[0].message.content
 
 
 def groq_answer_stream(client, model: str, question: str, context_chunks: list, data_akademik: str = "",
-                       daftar_bimbingan: str = "", data_bimbingan: str = "", history=None):
+                       daftar_bimbingan: str = "", data_bimbingan: str = "", data_pemantauan: str = "", history=None):
     """Seperti groq_answer, tetapi generator yang mengeluarkan potongan teks saat dihasilkan."""
     stream = client.chat.completions.create(
         model=model,
-        messages=_build_messages(question, context_chunks, data_akademik, daftar_bimbingan, data_bimbingan, history),
+        messages=_build_messages(question, context_chunks, data_akademik, daftar_bimbingan, data_bimbingan,
+                                 data_pemantauan, history),
         temperature=0,
-        max_tokens=4096,
+        max_tokens=2048,
         stream=True,
     )
     for chunk in stream:

@@ -11,13 +11,15 @@ from src.retriever import retrieve_top_k, _pasal_chunks
 # Mahasiswa bertanya dengan istilah sehari-hari (promotor, dosbing, S3, DO, wafat),
 # sedangkan peraturan memakai istilah baku. Hasil pencarian query tulis-ulang hanya
 # MELENGKAPI hasil pencarian pertanyaan asli.
-ANALYZE_PROMPT = """Kamu adalah pra-pemroses pertanyaan untuk chatbot peraturan akademik Program Doktor ITB (PER 43/2026, Buku Peraturan Akademik 2024, Panduan P3D). Chatbot ini juga bisa menjawab pertanyaan pribadi mahasiswa tentang transkrip/IPK/SKS/status studinya dan data mahasiswa bimbingan dosen.
-
+ANALYZE_PROMPT = """Kamu adalah pra-pemroses pertanyaan untuk chatbot peraturan akademik Program Doktor ITB (PER 43/2026, Buku Peraturan Akademik 2024, Panduan P3D). 
+Chatbot ini juga bisa menjawab pertanyaan pribadi mahasiswa tentang transkrip/IPK/SKS/status studinya, 
+data mahasiswa bimbingan dosen, serta catatan pemantauan penelitian (logbook, revisi dari pembimbing, temuan baru, kemajuan penelitian, dan publikasi).
 Balas HANYA dengan satu objek JSON (tanpa teks lain) berbentuk:
+
 {"intent": "regulasi" | "sapaan" | "di_luar_topik", "queries": ["..."], "jawaban": "..."}
 
 Aturan:
-- intent "regulasi": apa pun yang berkaitan dengan peraturan/prosedur/persyaratan/studi di ITB, atau data akademik pribadi. Jika ragu, pilih "regulasi".
+- intent "regulasi": apa pun yang berkaitan dengan peraturan/prosedur/persyaratan/studi di ITB, data akademik pribadi, atau catatan pemantauan penelitian (logbook, revisi, temuan, kemajuan, publikasi), termasuk permintaan menjelaskan isi catatan tersebut. Jika ragu, pilih "regulasi".
 - intent "sapaan": salam, terima kasih, atau menanyakan kemampuan chatbot. Isi "jawaban" dengan balasan singkat ramah dalam Bahasa Indonesia, lalu jelaskan bahwa kamu bisa membantu soal peraturan akademik Program Doktor ITB. "queries" kosong.
 - intent "di_luar_topik": jelas tidak ada hubungannya dengan perkuliahan/ITB (resep, berita, coding, dll). Isi "jawaban" dengan penolakan sopan dan singkat serta tawarkan topik yang bisa dibantu. "queries" kosong.
 - Untuk intent "regulasi": "queries" berisi 1 sampai 4 kalimat pencarian pendek memakai ISTILAH BAKU peraturan. Jika pertanyaan terdiri dari beberapa bagian, buat minimal satu kalimat per bagian. Pertahankan makna asli, tanpa penjelasan, "jawaban" kosong.
