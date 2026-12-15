@@ -22,6 +22,9 @@ Konteks yang diberikan dapat berisi beberapa jenis sumber:
 - [DATA MAHASISWA BIMBINGAN] transkrip dan ringkasan akademik salah satu
   mahasiswa bimbingan penanya. Jika penanya menanyakan mahasiswa tertentu,
   cocokkan berdasarkan nama atau NIM.
+- [DATA PEMANTAUAN PENELITIAN] catatan di laman Kemajuan Penelitian yang ditulis
+  mahasiswa dan dosen pembimbing: nilai kemajuan, revisi beserta tanggapannya,
+  logbook beserta komentarnya, temuan baru, dan publikasi beserta statusnya.
 Bagian yang bertuliskan (tidak ada) berarti datanya tidak tersedia.
 
 Pengguna sering bertanya dengan bahasa sehari-hari, singkatan, atau istilah tidak
@@ -65,6 +68,20 @@ Pedoman menjawab:
     butirnya secara lengkap sesuai urutan di konteks. Jangan meringkas.
     Potongan teks dalam satu pasal bisa tumpang tindih di bagian sambungannya;
     jangan tulis bagian yang sama dua kali.
+14. Untuk pertanyaan tentang isi pemantauan, misalnya "apa maksud revisi ini?" atau
+    "apa yang dikerjakan mahasiswa minggu ini?", ambil catatan yang relevan dari
+    [DATA PEMANTAUAN PENELITIAN], lalu jelaskan dengan bahasa yang lebih mudah
+    dipahami. Sebutkan siapa yang menulis dan tanggalnya.
+15. Khusus untuk menjelaskan istilah teknis atau ilmiah di catatan pemantauan
+    (misalnya nama metode, model, atau alat ukur), kamu boleh memakai pengetahuan
+    umum. Tandai penjelasan itu sebagai penjelasan umum, bukan isi catatan.
+    Pengecualian ini tidak berlaku untuk aturan akademik, yang tetap harus dari [REGULASI].
+16. Kamu tidak tahu maksud penulis di luar yang tertulis. Jika catatannya ambigu,
+    berikan kemungkinan tafsirannya, tandai sebagai tafsiran, dan sarankan penanya
+    mengonfirmasi langsung ke penulisnya.
+17. Data publikasi di [DATA PEMANTAUAN PENELITIAN] dicatat sendiri oleh pengguna dan
+    belum diverifikasi. Saat menilai syarat publikasi, pakai data ini dan sebutkan
+    bahwa statusnya perlu dibuktikan dengan dokumen resmi.
 
 Contoh cara menjawab pertanyaan tidak baku (hanya ilustrasi gaya, isi selalu dari konteks):
 - Pertanyaan: "Dosbing saya wafat, nasib studi saya gimana?"
@@ -98,6 +115,7 @@ def groq_answer(
     data_akademik: str = "",
     daftar_bimbingan: str = "",
     data_bimbingan: str = "",
+    data_pemantauan: str = "",
 ):
     """
     Sends retrieved context + user question to Groq's LLM.
@@ -129,6 +147,12 @@ def groq_answer(
 [DATA MAHASISWA BIMBINGAN]
 {data_bimbingan or "(tidak ada)"}
 
+[DATA MAHASISWA BIMBINGAN]
+{data_bimbingan or "(tidak ada)"}
+
+[DATA PEMANTAUAN PENELITIAN]
+{data_pemantauan or "(tidak ada)"}
+
 [PERTANYAAN]
 {question}"""
 
@@ -139,6 +163,6 @@ def groq_answer(
             {"role": "user", "content": user_prompt},
         ],
         temperature=0,
-        max_tokens=4096,
+        max_tokens=2048,
     )
     return completion.choices[0].message.content

@@ -4,9 +4,9 @@ Streamlit UI for the RAG chatbot.
 import os
 import json
 import base64
-from networkx import radius
 import streamlit as st
 from dotenv import load_dotenv
+from groq import APIStatusError
 load_dotenv()
 
 from src.config import FAISS_INDEX_PATH, CHUNKS_PATH, TOP_K, EMBED_MODEL_NAME, RERANKER_MODEL_NAME, GROQ_MODEL, BASE_DIR
@@ -17,6 +17,7 @@ from src.groq_llm import get_groq_client
 from src.rag_chain import rag_query
 from src.mhs_store import get_profile
 from src.mhs_tampilan import render_student_profile
+from src.monitoring_tampilan import render_pemantauan
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.exceptions import LoginError
 
@@ -38,6 +39,7 @@ APP_BG_PATH = os.path.join(ASSETS_DIR, "bg_app.jpg")      # latar pilihan sendir
 PAGE_CHAT = "💬 Chat"
 PAGE_PROFIL_SAYA = "📊 Profil Saya"
 PAGE_PROFIL_BIMBINGAN = "👥 Profil Mahasiswa Bimbingan"
+PAGE_KEMAJUAN = "🧭 Kemajuan Penelitian"
 
 
 @st.cache_data
@@ -55,36 +57,6 @@ CARD_STYLES = {
     ("light", "biru"): ("rgba(240, 248, 255, 0.93)", "rgba(30, 90, 160, 0.20)", "rgba(30, 90, 160, 0.07)"),
 }
 
-
-def set_background(path, overlay_opacity=0.0, pakai_kartu=False):
-    """
-    Pasang gambar latar untuk seluruh halaman.
-    pakai_kartu=True  -> konten dibungkus kartu putih di tengah (untuk halaman masuk).
-    pakai_kartu=False -> tanpa kartu, konten menyatu dengan latar dan selebar layar.
-    """
-    if not os.path.exists(path):
-        return
-    ext = os.path.splitext(path)[1].lower().lstrip(".")
-    mime = {"jpg": "jpeg", "jpeg": "jpeg", "png": "png", "webp": "webp"}.get(ext, "jpeg")
-    b64 = _load_image_b64(path, os.path.getmtime(path))
-
-    if pakai_kartu:
-        container_css = """
-            background: rgba(255, 255, 255, 0.90);
-            border: 1px solid rgba(30, 90, 160, 0.15);
-            border-radius: 16px;
-            max-width: 720px;
-            padding: 2.5rem 2.5rem 3rem 2.5rem;
-            margin: 3rem auto 6rem auto;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-        """
-    else:
-        container_css = """
-            background: transparent;
-            max-width: 100%;
-            padding: 3rem 4rem 6rem 4rem;
-        """
 
 def set_background(path, overlay_opacity=0.0, pakai_kartu=False):
     """
@@ -262,6 +234,7 @@ else:
 if identity_key is not None and st.session_state.get("_chat_identity") != identity_key:
     st.session_state.messages = []
     st.session_state.pop("nav_page", None)
+    st.session_state.pop("nim_bimbingan", None)
     st.session_state["_chat_identity"] = identity_key
 
 
@@ -270,22 +243,23 @@ def render_profil_saya(nim):
     st.title("📊 Profil Akademik Saya")
     render_student_profile(get_profile(nim))
 
-
-def render_profil_bimbingan(bimbingan):
+def render_profil_bimbingan(nim):
     st.title("👥 Profil Mahasiswa Bimbingan")
-    if not bimbingan:
+    if nim is None:
         st.info("Belum ada mahasiswa bimbingan yang terdaftar untuk akun ini.")
         return
+    render_student_profile(get_profile(nim))
 
-    def _label(nim):
-        p = get_profile(nim)
-        return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
+def render_kemajuan(nim, pengguna, nim_diizinkan):
+    st.title("🧭 Kemajuan Penelitian")
+    if nim is None:
+        st.info("Belum ada mahasiswa yang bisa ditampilkan untuk akun ini.")
+        return
+    render_pemantauan(nim, get_profile(nim), pengguna, nim_diizinkan=nim_diizinkan)
 
-    selected_nim = st.selectbox(
-        f"Pilih mahasiswa ({len(bimbingan)} orang)", bimbingan, format_func=_label
-    )
-    render_student_profile(get_profile(selected_nim))
-
+def _label_mahasiswa(nim):
+    p = get_profile(nim)
+    return f"{p['mahasiswa'].get('nama')} ({nim})" if p else f"{nim} (data belum tersedia)"
 
 def render_chat(role, nim, bimbingan):
     st.title("Curriculum Assistant untuk Informasi Akademik Program Doktor ITB")
@@ -307,40 +281,53 @@ def render_chat(role, nim, bimbingan):
 
         with st.chat_message("assistant"):
             with st.spinner("Thinking..."):
-                answer, sources = rag_query(
-                    question=prompt,
-                    embedder=embedder,
-                    index=index,
-                    chunks=chunks,
-                    top_k=TOP_K,
-                    groq_client=groq_client,
-                    groq_model=GROQ_MODEL,
-                    bm25=bm25,
-                    role=role,
-                    nim=nim,
-                    advisee_nims=bimbingan,
-                    reranker=reranker,
-                )
+                try:
+                    answer, sources = rag_query(
+                        question=prompt,
+                        embedder=embedder,
+                        index=index,
+                        chunks=chunks,
+                        top_k=TOP_K,
+                        groq_client=groq_client,
+                        groq_model=GROQ_MODEL,
+                        bm25=bm25,
+                        role=role,
+                        nim=nim,
+                        advisee_nims=bimbingan,
+                        reranker=reranker,
+                    )
+                except APIStatusError as e:
+                    if e.status_code in (413, 429):
+                        answer = ("Maaf, batas penggunaan layanan AI sedang tercapai. "
+                                  "Tunggu sekitar satu menit, lalu kirim ulang pertanyaanmu.")
+                    else:
+                        answer = f"Maaf, terjadi kesalahan pada layanan AI (kode {e.status_code})."
+                    sources = []
                 st.write(answer)
 
-                with st.expander("View Sources"):
-                    for chunk in sources:
-                        source = chunk.get("source", chunk["doc_name"])
-                        st.markdown(f"- **{source}**")
-                        st.caption(chunk["text"][:200] + "...")
-                        st.divider()
+                if sources:
+                    with st.expander("View Sources"):
+                        for chunk in sources:
+                            source = chunk.get("source", chunk["doc_name"])
+                            st.markdown(f"- **{source}**")
+                            st.caption(chunk["text"][:200] + "...")
+                            st.divider()
 
         st.session_state.messages.append({"role": "assistant", "content": answer})
 
 
 # --- Sidebar menu + routing halaman (hanya setelah identitas diketahui) ---
+# --- Sidebar menu + routing halaman (hanya setelah identitas diketahui) ---
 if user_role is not None:
     if user_role == "mahasiswa":
-        pages = [PAGE_PROFIL_SAYA, PAGE_CHAT]
+        pages = [PAGE_KEMAJUAN, PAGE_PROFIL_SAYA, PAGE_CHAT]
     elif user_role == "civitas_akademika":
-        pages = [PAGE_PROFIL_BIMBINGAN, PAGE_CHAT]
+        pages = [PAGE_KEMAJUAN, PAGE_PROFIL_BIMBINGAN, PAGE_CHAT]
     else:  # guest hanya bisa chat
         pages = [PAGE_CHAT]
+
+    pengguna = {"username": st.session_state.get("username"), "nama": user_name, "peran": user_role}
+    nim_terpilih = None
 
     with st.sidebar:
         st.markdown(f"### {user_name}")
@@ -352,6 +339,15 @@ if user_role is not None:
         else:
             current_page = pages[0]
 
+        # Dosen memilih mahasiswa sekali di sidebar; dipakai bersama oleh
+        # halaman Kemajuan Penelitian dan Profil Mahasiswa Bimbingan.
+        if user_role == "civitas_akademika" and user_bimbingan and current_page != PAGE_CHAT:
+            st.divider()
+            nim_terpilih = st.selectbox(
+                f"Mahasiswa bimbingan ({len(user_bimbingan)} orang)",
+                user_bimbingan, format_func=_label_mahasiswa, key="nim_bimbingan",
+            )
+
         st.divider()
         if st.session_state.guest_mode:
             if st.button("Keluar dari Mode Guest"):
@@ -360,9 +356,14 @@ if user_role is not None:
         else:
             authenticator.logout("Keluar", "sidebar")
 
-    if current_page == PAGE_PROFIL_SAYA:
+    if current_page == PAGE_KEMAJUAN:
+        if user_role == "mahasiswa":
+            render_kemajuan(user_nim, pengguna, nim_diizinkan=[user_nim] if user_nim else [])
+        else:
+            render_kemajuan(nim_terpilih, pengguna, nim_diizinkan=user_bimbingan)
+    elif current_page == PAGE_PROFIL_SAYA:
         render_profil_saya(user_nim)
     elif current_page == PAGE_PROFIL_BIMBINGAN:
-        render_profil_bimbingan(user_bimbingan)
+        render_profil_bimbingan(nim_terpilih)
     else:
         render_chat(user_role, user_nim, user_bimbingan)

@@ -62,3 +62,6 @@ def get_allowed_roles(doc_name: str) -> list[str]:
 #BUILD PROFILE FOR MAHASISWA
 STUDENT_DATA_DIR = os.path.join(DATA_DIR, "mahasiswa")          # input: transkrip CSV
 STUDENT_PROFILE_DIR = os.path.join(VECTOR_DB_DIR, "mahasiswa")  # output: profil JSON
+
+# Pemantauan penelitian (logbook, revisi, temuan, publikasi) per mahasiswa
+MONITORING_DIR = os.path.join(DATA_DIR, "pemantauan")
