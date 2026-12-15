@@ -39,7 +39,7 @@ Pedoman menjawab:
    ketentuan, bukan kutipan langsung.
 2. Tidak semua konteks harus dipakai. Ambil yang relevan dengan pertanyaan saja.
 3. Saat mengutip regulasi, sebutkan BAB dan subbabnya.
-4. Saat menyebut data akademik mahasiswa, sampaikan angkanya langsung tanpa sitasi.
+4. Saat menyebut data akademik mahasiswa, sampaikan angkanya langsung tanpa sitasi. 
 5. Angka IPK, SKS, dan mutu pada data akademik sudah dihitung dan sudah benar.
    Gunakan apa adanya, jangan menghitung ulang atau mengoreksi.
 6. Jika pertanyaan menyangkut keduanya, hubungkan secara wajar: sebutkan
@@ -90,20 +90,8 @@ def _format_chunks(chunks: list) -> str:
     return "\n\n".join(parts)
 
 
-def groq_answer(
-    client,
-    model: str,
-    question: str,
-    context_chunks: list,
-    data_akademik: str = "",
-    daftar_bimbingan: str = "",
-    data_bimbingan: str = "",
-):
-    """
-    Sends retrieved context + user question to Groq's LLM.
-    Regulation chunks and transcript chunks (those with owner_nim) are
-    separated automatically. Returns the generated answer as a string.
-    """
+def _build_messages(question, context_chunks, data_akademik="", daftar_bimbingan="", data_bimbingan="", history=None):
+    """Susun pesan chat. `history` = [{"role","content"}] giliran sebelumnya (opsional, untuk pertanyaan lanjutan)."""
     context_chunks = context_chunks or []
     regulasi_chunks = [
         c for c in context_chunks
@@ -132,13 +120,39 @@ def groq_answer(
 [PERTANYAAN]
 {question}"""
 
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for h in history or []:
+        messages.append({"role": h["role"], "content": h["content"]})
+    messages.append({"role": "user", "content": user_prompt})
+    return messages
+
+
+def groq_answer(client, model: str, question: str, context_chunks: list, data_akademik: str = "",
+                daftar_bimbingan: str = "", data_bimbingan: str = "", history=None):
+    """
+    Sends retrieved context + user question to Groq's LLM.
+    Regulation chunks and transcript chunks (those with owner_nim) are
+    separated automatically. Returns the generated answer as a string.
+    """
     completion = client.chat.completions.create(
-        model=model,  # "llama-3.3-70b-versatile"
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
+        model=model,
+        messages=_build_messages(question, context_chunks, data_akademik, daftar_bimbingan, data_bimbingan, history),
         temperature=0,
         max_tokens=4096,
     )
     return completion.choices[0].message.content
+
+
+def groq_answer_stream(client, model: str, question: str, context_chunks: list, data_akademik: str = "",
+                       daftar_bimbingan: str = "", data_bimbingan: str = "", history=None):
+    """Seperti groq_answer, tetapi generator yang mengeluarkan potongan teks saat dihasilkan."""
+    stream = client.chat.completions.create(
+        model=model,
+        messages=_build_messages(question, context_chunks, data_akademik, daftar_bimbingan, data_bimbingan, history),
+        temperature=0,
+        max_tokens=4096,
+        stream=True,
+    )
+    for chunk in stream:
+        if chunk.choices and chunk.choices[0].delta.content:
+            yield chunk.choices[0].delta.content

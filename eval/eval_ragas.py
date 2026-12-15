@@ -179,26 +179,56 @@ def validasi_judge(judge_model: str) -> bool:
     return False
 
 
-def nilai_ragas(sampel_ok: list[dict], judge_model: str, workers: int) -> pd.DataFrame:
-    """Mengembalikan DataFrame skor (urutan sama dengan sampel_ok)."""
+def buat_judge(judge_model: str, max_tokens: int):
+    """LLM penilai. max_tokens dibuat longgar agar keluaran juri tidak terpotong
+    (penyebab LLMDidNotFinishException pada Faithfulness)."""
     from langchain_groq import ChatGroq
-    from ragas import EvaluationDataset, SingleTurnSample, evaluate
     from ragas.llms import LangchainLLMWrapper
-    from ragas.metrics import Faithfulness, LLMContextPrecisionWithReference
-    from ragas.run_config import RunConfig
 
     opsi = {"reasoning_format": "hidden"} if "qwen" in judge_model.lower() else {}  # sembunyikan <think> agar JSON bersih
-    judge = LangchainLLMWrapper(ChatGroq(model=judge_model, temperature=0, api_key=os.environ["GROQ_API_KEY"], **opsi))
+    return LangchainLLMWrapper(ChatGroq(model=judge_model, temperature=0, max_tokens=max_tokens,
+                                        api_key=os.environ["GROQ_API_KEY"], **opsi))
+
+
+def nilai_metrik(sampel: list[dict], metrik, kolom_ragas: str, judge, workers: int) -> list[float]:
+    """Menilai SATU metrik untuk sekumpulan sampel. Skor NaN bila penilaian gagal; urutan sama dengan `sampel`."""
+    from ragas import EvaluationDataset, SingleTurnSample, evaluate
+    from ragas.run_config import RunConfig
+
     dataset = EvaluationDataset(samples=[
         SingleTurnSample(user_input=s["question"], response=s["response"],
                          retrieved_contexts=s["retrieved_contexts"], reference=s["reference"])
-        for s in sampel_ok])
+        for s in sampel])
     hasil = evaluate(
-        dataset, metrics=[Faithfulness(), LLMContextPrecisionWithReference()], llm=judge,
+        dataset, metrics=[metrik], llm=judge,
         # Groq gratis cepat kena rate limit: concurrency rendah, retry banyak.
         run_config=RunConfig(max_workers=workers, timeout=300, max_retries=10, max_wait=60),
         raise_exceptions=False, show_progress=True)
-    return hasil.to_pandas()
+    skor = hasil.to_pandas()
+    if kolom_ragas not in skor.columns:
+        return [float("nan")] * len(sampel)
+    return pd.to_numeric(skor[kolom_ragas], errors="coerce").tolist()
+
+
+def muat_hasil_lama(path: str) -> pd.DataFrame:
+    """Hasil CSV dari run sebelumnya (untuk --resume); kosong bila belum ada."""
+    return pd.read_csv(path, encoding="utf-8-sig") if Path(path).exists() else pd.DataFrame()
+
+
+KOLOM_CSV = ["id", "type", "question", "faithfulness", "context_precision", "latency_s", "response", "reference", "status"]
+
+
+def tulis_hasil(df: pd.DataFrame, lama: pd.DataFrame, args) -> str:
+    """Tulis CSV + laporan. Baris dari run lama yang tidak ikut run ini dipertahankan."""
+    semua = df[KOLOM_CSV]
+    if not lama.empty:
+        semua = pd.concat([semua, lama[~lama["id"].isin(df["id"])][KOLOM_CSV]], ignore_index=True)
+    semua.to_csv(args.out, index=False, encoding="utf-8-sig")
+    jumlah = {"total": len(semua), "gagal": int((semua["status"] == "gagal").sum()),
+              "tanpa_konteks": int((semua["status"] == "tanpa_konteks").sum())}
+    laporan = buat_laporan(semua, args, jumlah)
+    REPORT_PATH.write_text(laporan, encoding="utf-8")
+    return laporan
 
 
 # ------------------------------------------------------------------- laporan
@@ -253,7 +283,18 @@ def main() -> int:
     ap.add_argument("--cache", action="store_true", help=f"simpan sampel pipeline ke {CACHE_PATH.name}")
     ap.add_argument("--reuse", action="store_true", help="pakai sampel dari cache (yang belum ada tetap dijalankan)")
     ap.add_argument("--workers", type=int, default=2, help="concurrency RAGAS (default 2)")
+    ap.add_argument("--resume", action="store_true",
+                    help="lanjutkan: pakai sampel cache + skor lama di --out, nilai HANYA metrik yang masih kosong (NaN)")
+    ap.add_argument("--batch", type=int, default=None,
+                    help="maksimal N pertanyaan yang dinilai per run (untuk membagi kuota harian Groq)")
+    ap.add_argument("--judge-max-tokens", type=int, default=4096,
+                    help="batas keluaran juri untuk Faithfulness (default 4096; cegah jawaban juri terpotong)")
+    ap.add_argument("--judge-max-tokens-cp", type=int, default=900,
+                    help="batas keluaran juri untuk Context Precision (default 900; Groq menolak permintaan "
+                         "bila perkiraan keluaran melebihi batas output-per-menit model)")
     args = ap.parse_args()
+    if args.resume:
+        args.reuse = True  # --resume memakai sampel pipeline dari cache
 
     if args.judge_model == config.GROQ_MODEL:
         print(f"PERINGATAN: judge sama dengan model sistem ({config.GROQ_MODEL}); sistem menilai jawabannya sendiri.")
@@ -273,28 +314,41 @@ def main() -> int:
     print(f"{len(items)} pertanyaan, judge: {args.judge_model}\n")
 
     sampel = kumpulkan_sampel(items, pakai_cache=args.reuse, simpan=args.cache or args.reuse)
-    jumlah = {"total": len(sampel), "gagal": sum(s["status"] == "gagal" for s in sampel),
-              "tanpa_konteks": sum(s["status"] == "tanpa_konteks" for s in sampel)}
-
     df = pd.DataFrame(sampel)
     for k in KOLOM_METRIK.values():
         df[k] = float("nan")
-    ok = [s for s in sampel if s["status"] == "ok"]
-    if ok:
-        print(f"\nMenilai {len(ok)} sampel dengan RAGAS...")
-        skor = nilai_ragas(ok, args.judge_model, args.workers)
-        idx = df.index[df["status"] == "ok"]
-        for kol_ragas, kol in KOLOM_METRIK.items():
-            if kol_ragas in skor.columns:
-                df.loc[idx, kol] = pd.to_numeric(skor[kol_ragas], errors="coerce").values
-    else:
-        print("\nTidak ada sampel yang bisa dinilai RAGAS.")
+    lama = muat_hasil_lama(args.out) if args.resume else pd.DataFrame()
+    if not lama.empty:  # pakai skor lama yang sudah berhasil
+        skor_lama = lama.drop_duplicates("id").set_index("id")
+        for k in KOLOM_METRIK.values():
+            df[k] = df["id"].map(skor_lama[k])
 
-    kolom = ["id", "type", "question", "faithfulness", "context_precision", "latency_s", "response", "reference", "status"]
-    df[kolom].to_csv(args.out, index=False, encoding="utf-8-sig")
-    laporan = buat_laporan(df, args, jumlah)
-    REPORT_PATH.write_text(laporan, encoding="utf-8")
+    # Pertanyaan yang masih punya metrik kosong (dan bisa dinilai), dibatasi --batch.
+    butuh = [i for i in df.index[df["status"] == "ok"] if df.loc[i, list(KOLOM_METRIK.values())].isna().any()]
+    if args.batch:
+        butuh = butuh[:args.batch]
+    if not butuh:
+        print("\nTidak ada pertanyaan yang perlu dinilai (semua metrik sudah terisi, atau tidak ada sampel ok).")
+    else:
+        from ragas.metrics import Faithfulness, LLMContextPrecisionWithReference
+        judges = {"faithfulness": buat_judge(args.judge_model, args.judge_max_tokens),
+                  "context_precision": buat_judge(args.judge_model, args.judge_max_tokens_cp)}
+        print(f"\nMenilai {len(butuh)} pertanyaan dengan RAGAS (hanya metrik yang kosong)...")
+        for kol_ragas, kol, metrik in (("faithfulness", "faithfulness", Faithfulness()),
+                                       ("llm_context_precision_with_reference", "context_precision", LLMContextPrecisionWithReference())):
+            idx = [i for i in butuh if pd.isna(df.loc[i, kol])]
+            if not idx:
+                print(f"\n[{kol}] semua sudah terisi, dilewati.")
+                continue
+            print(f"\n[{kol}] menilai {len(idx)} pertanyaan...")
+            df.loc[idx, kol] = nilai_metrik([sampel[i] for i in idx], metrik, kol_ragas, judges[kol], args.workers)
+            tulis_hasil(df, lama, args)  # simpan bertahap: skor yang sudah berhasil tidak hilang bila proses terhenti
+
+    laporan = tulis_hasil(df, lama, args)
     print("\n" + laporan)
+    sisa = int(df.loc[df["status"] == "ok", list(KOLOM_METRIK.values())].isna().sum().sum())
+    if sisa:
+        print(f"Masih ada {sisa} skor kosong (NaN). Lanjutkan nanti dengan: python eval/eval_ragas.py --resume (tambahkan opsi yang sama).")
     print(f"CSV: {args.out}\nLaporan: {REPORT_PATH}")
     return 0
 

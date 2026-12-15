@@ -1,7 +1,7 @@
 import re
+from functools import lru_cache
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-import re
 
 HEADING = re.compile(
     r"^[ \t]*(BAB\s*[IVX1]+\b.*|Pasal\s+\d+\b.*"
@@ -58,16 +58,19 @@ def strip_dot_leaders(text: str) -> str:
     """Replaces long runs of dots (leader lines / blank form fields) with a space."""
     return _DOT_LEADER.sub(" ", text)
 
-def chunk_text(text: str, chunk_size: int, overlap: int):
-    """
-    Splits a long text into smaller overlapping pieces using RecursiveCharacterTextSplitter.
-    This respects paragraph and sentence boundaries better than simple splitting.
-    """
-    splitter = RecursiveCharacterTextSplitter(
+@lru_cache(maxsize=None)
+def _splitter(chunk_size: int, overlap: int) -> RecursiveCharacterTextSplitter:
+    """One splitter per (size, overlap): chunk_sections calls chunk_text once per section."""
+    return RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=overlap,
         separators=["\n\n", "\n", ".", " ", ""],
         length_function=len,
     )
 
-    return splitter.split_text(text)
+def chunk_text(text: str, chunk_size: int, overlap: int):
+    """
+    Splits a long text into smaller overlapping pieces using RecursiveCharacterTextSplitter.
+    This respects paragraph and sentence boundaries better than simple splitting.
+    """
+    return _splitter(chunk_size, overlap).split_text(text)

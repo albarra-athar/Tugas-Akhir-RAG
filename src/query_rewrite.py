@@ -27,32 +27,49 @@ sidang terbuka = Sidang Doktor; DO/dikeluarkan = penghentian studi; meninggal/wa
 registrasi = pendaftaran ulang / perencanaan studi; dosen wali = Wali Akademik; riset = Tahap II Penelitian; paper = makalah/publikasi jurnal internasional;
 lama kuliah/paling lama = batas waktu studi / masa studi maksimum; cuti = cuti akademik."""
 
+# Tambahan prompt bila ada riwayat percakapan: pertanyaan lanjutan dijadikan mandiri.
+HISTORY_NOTE = """
+
+Ada RIWAYAT PERCAKAPAN sebelum pertanyaan terbaru. Jika pertanyaan terbaru bergantung pada riwayat (mis. "kalau untuk S2?", "syaratnya apa saja?"), tambahkan field "mandiri": pertanyaan terbaru yang ditulis ulang agar utuh dan bisa dipahami tanpa riwayat. Jika sudah mandiri, isi "mandiri" dengan pertanyaan aslinya. Buat "queries" dari pertanyaan mandiri."""
+
 _cache: dict[str, dict] = {}
-_DEFAULT = {"intent": "regulasi", "queries": [], "jawaban": ""}
+_DEFAULT = {"intent": "regulasi", "queries": [], "jawaban": "", "mandiri": ""}
 
 
-def analyze_question(client, model: str, question: str) -> dict:
+def _riwayat_teks(history) -> str:
+    return "\n".join(f"{'Pengguna' if h['role'] == 'user' else 'Asisten'}: {h['content'][:400]}" for h in history)
+
+
+def analyze_question(client, model: str, question: str, history=None) -> dict:
     """Klasifikasi intent + tulis-ulang/pecah pertanyaan. Gagal (termasuk kena batas
     Groq atau JSON rusak) -> fallback ke 'regulasi' tanpa tulis-ulang, jadi tidak
     pernah menolak pertanyaan sah karena error."""
-    if question in _cache:
-        return _cache[question]
+    history = history or []
+    kunci = question + "||" + _riwayat_teks(history) if history else question
+    if kunci in _cache:
+        return _cache[kunci]
     try:
+        if history:
+            sistem = ANALYZE_PROMPT + HISTORY_NOTE
+            isi = f"RIWAYAT PERCAKAPAN:\n{_riwayat_teks(history)}\n\nPERTANYAAN TERBARU: {question}"
+        else:
+            sistem, isi = ANALYZE_PROMPT, question
         r = client.chat.completions.create(
             model=model, temperature=0,
-            messages=[{"role": "system", "content": ANALYZE_PROMPT}, {"role": "user", "content": question}])
+            messages=[{"role": "system", "content": sistem}, {"role": "user", "content": isi}])
         raw = r.choices[0].message.content or ""
         data = json.loads(re.search(r"\{.*\}", raw, re.DOTALL).group(0))
         intent = data.get("intent") if data.get("intent") in ("regulasi", "sapaan", "di_luar_topik") else "regulasi"
         queries = [re.sub(r"^[\-\*\d\.\)\s]+", "", str(q)).strip() for q in data.get("queries", [])]
         out = {"intent": intent, "queries": [q for q in queries if q][:4],
-               "jawaban": str(data.get("jawaban") or "").strip()}
+               "jawaban": str(data.get("jawaban") or "").strip(),
+               "mandiri": str(data.get("mandiri") or "").strip() if history else ""}
         # Sapaan/di luar topik tanpa jawaban siap pakai -> biarkan RAG biasa yang menangani.
         if out["intent"] != "regulasi" and not out["jawaban"]:
             out = dict(_DEFAULT)
     except Exception:  # noqa: BLE001 - analisis hanya pelengkap, jangan sampai mematikan jawaban
         return dict(_DEFAULT)
-    _cache[question] = out
+    _cache[kunci] = out
     return out
 
 

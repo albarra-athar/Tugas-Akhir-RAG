@@ -1,0 +1,3 @@
+﻿metrik,jumlah_pertanyaan,berhasil_dinilai,nan_gagal_dinilai,persen_berhasil,rata_rata,median,min,max
+faithfulness,26,10,16,38.5,0.879,0.916,0.6,1.0
+context_precision,26,8,18,30.8,0.917,1.0,0.5,1.0

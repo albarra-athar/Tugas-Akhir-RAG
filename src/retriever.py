@@ -82,44 +82,29 @@ def retrieve_top_k(query: str, embedder, index, chunks, top_k: int, bm25=None, r
     tokenized_query = tokenize(query)
     bm25_results = [c for c in bm25.get_top_n(tokenized_query, chunks, n=fetch_n) if _is_allowed(c, role, allowed_nims)]
 
-    # Map each chunk id to its BM25 rank (bm25.get_top_n returns the chunk dicts themselves).
-    chunk_id_to_rank = {chunk["id"]: i for i, chunk in enumerate(bm25_results)}
-
-    # 3. Reciprocal Rank Fusion
-    # Score = 1 / (k + rank)
+    # 3. Reciprocal Rank Fusion: score = 1 / (k + rank), summed over both rankings.
     k = 60
-    scores = {}
-
-    # Score FAISS results
+    scores, by_id = {}, {}
     for chunk, rank in faiss_results:
-        chunk_id = chunk["id"]
-        if chunk_id not in scores: scores[chunk_id] = 0
-        scores[chunk_id] += 1 / (k + rank)
-
-    # Score BM25 results
+        scores[chunk["id"]] = scores.get(chunk["id"], 0) + 1 / (k + rank)
+        by_id[chunk["id"]] = chunk
     for rank, chunk in enumerate(bm25_results):
-        chunk_id = chunk["id"]
-        if chunk_id not in scores: scores[chunk_id] = 0
-        scores[chunk_id] += 1 / (k + rank)
-
-    # Retrieve final top_k chunks
-    # Create a lookup for all chunks by ID to fetching
-    all_chunks_map = {c["id"]: c for c in chunks}
+        scores[chunk["id"]] = scores.get(chunk["id"], 0) + 1 / (k + rank)
+        by_id[chunk["id"]] = chunk
 
     # Boost personal chunks the asker may see (their own transcript, or their
     # advisees') so they aren't drowned out by the much larger pool of general
     # documents, once they've already made it into the candidate pool above.
     for chunk_id in scores:
-        if all_chunks_map[chunk_id].get("owner_nim") in allowed_nims:
+        if by_id[chunk_id].get("owner_nim") in allowed_nims:
             scores[chunk_id] += 0.05
 
-    # Sort by combined score
-    sorted_chunk_ids = sorted(scores.keys(), key=lambda x: scores[x], reverse=True)
+    sorted_chunk_ids = sorted(scores, key=scores.get, reverse=True)
 
     # Chunks for an explicitly named article go first; the fused ranking fills the rest.
     final_results = []
     seen = set()
-    for chunk in _pasal_chunks(query, chunks, role, allowed_nims) + [all_chunks_map[c] for c in sorted_chunk_ids]:
+    for chunk in _pasal_chunks(query, chunks, role, allowed_nims) + [by_id[c] for c in sorted_chunk_ids]:
         if chunk["id"] not in seen:
             seen.add(chunk["id"])
             final_results.append(chunk)

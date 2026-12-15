@@ -48,7 +48,7 @@ def grade(item: dict, answer: str) -> tuple[str, str]:
 
 
 def ask(item, comps):
-    for attempt in range(3):
+    for _ in range(3):
         try:
             return rag_query(question=item["q"], embedder=comps["embedder"], index=comps["index"],
                              chunks=comps["chunks"], top_k=config.TOP_K, groq_client=comps["client"],

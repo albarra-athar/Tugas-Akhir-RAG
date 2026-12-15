@@ -1,5 +1,5 @@
 ﻿id,type,question,faithfulness,context_precision,latency_s,response,reference,status
-B01,numeric,"Berapa beban belajar minimal untuk program sarjana, magister, dan doktor di ITB?",1.0,0.9999999999,12.96,"**Beban belajar minimal (SKS) untuk masing‑masing program di ITB**
+B01,numeric,"Berapa beban belajar minimal untuk program sarjana, magister, dan doktor di ITB?",1.0,0.9999999999,11.82,"**Beban belajar minimal (SKS) untuk masing‑masing program di ITB**
 
 | Program | Beban belajar minimal |
 |---------|----------------------|
@@ -7,17 +7,602 @@ B01,numeric,"Berapa beban belajar minimal untuk program sarjana, magister, dan d
 | Magister | **54 SKS** |
 | Doktor | **68 SKS** |
 
-**Dasar:** BAB II | Pasal 3 ayat (2) Peraturan Akademik ITB 2024 menyebutkan bahwa kurikulum Program Sarjana memerlukan beban belajar sekurang‑kurangnya **144 SKS**, Program Magister sekurang‑kurangnya **54 SKS**, dan Program Doktor sekurang‑kurangnya **68 SKS**.",Sarjana 8 semester dengan beban minimal 144 SKS; Magister 4 semester minimal 54 SKS; Doktor 6 semester minimal 68 SKS.,ok
-B02,numeric,1 SKS itu setara berapa jam aktivitas mahasiswa?,0.6666666666666666,0.9999999999,10.13,"**Jawaban:**  
+**Dasar:** BAB II | Pasal 3 ayat (2) Peraturan Akademik ITB 2024 menyebutkan bahwa kurikulum Program Sarjana memerlukan beban belajar sekurang‑kurangnya **144 SKS**, Program Magister sekurang‑kurangnya **54 SKS**, dan Program Doktor sekurang‑kurangnya **68 SKS**.",Sarjana 8 semester dengan beban minimal 144 SKS; Magister 4 semester minimal 54 SKS; Doktor 6 semester minimal 68 SKS.,ok
+B02,numeric,1 SKS itu setara berapa jam aktivitas mahasiswa?,1.0,0.9999999999,9.49,"**Jawaban:**  
 1 SKS setara dengan **45 (empat puluh lima) jam aktivitas mahasiswa per semester**.
 
 **Dasar regulasi:**  
-- **BAB III | Pasal 12 ayat (3)** menyatakan: “Beban belajar 1 (satu) SKS setara dengan 45 (empat puluh lima) jam aktivitas mahasiswa per semester.”  
+- **BAB III | Pasal 12 ayat (3)**, Buku Peraturan Akademik ITB 2024 menyatakan: “Beban belajar 1 (satu) SKS setara dengan 45 (empat puluh lima) jam aktivitas mahasiswa per semester.”",1 SKS setara dengan 45 jam aktivitas mahasiswa per semester.,ok
+B03,numeric,Berapa SKS normal per semester reguler dan berapa batas maksimum yang boleh diambil?,1.0,0.99999999995,10.89,"**SKS normal per semester reguler**  
+- 20 SKS.  (BAB IV | Pasal 17 ayat (1); juga berlaku untuk Program Profesi pada BAB XI | Pasal 61 ayat (3))
 
-Jadi, setiap kredit semester (SKS) yang diambil mahasiswa mengacu pada 45 jam kegiatan belajar‑mengajar yang diakui secara akademik.",1 SKS setara dengan 45 jam aktivitas mahasiswa per semester.,ok
-B03,numeric,Berapa SKS normal per semester reguler dan berapa batas maksimum yang boleh diambil?,1.0,0.9999999999666667,10.09,"**SKS normal per semester reguler**  
-- 20 SKS  → BAB IV | Pasal 17 ayat (1) serta BAB XI | Pasal 61 ayat (3) menyatakan bahwa beban SKS normal setiap semester reguler adalah 20 SKS.
+**Batas maksimum SKS yang dapat diambil per semester reguler**  
+- 24 SKS.  (BAB IV | Pasal 17 ayat (6); untuk Program Profesi pada BAB XI | Pasal 61 ayat (5))
 
-**Batas maksimum SKS yang dapat diambil per semester**  
-- 24 SKS  → BAB IV | Pasal 17 ayat (6) menetapkan bahwa beban SKS maksimum yang diizinkan bagi mahasiswa pada semester reguler adalah sebanyak‑banyaknya 24 SKS.  
-- Untuk Program Profesi, batas maksimum yang sama tercantum pada BAB XI | Pasal 61 ayat (5): 24 SKS per semester reguler.",Beban SKS normal per semester reguler adalah 20 SKS; maksimum yang dapat diambil 24 SKS (dengan persetujuan Wali Akademik).,ok
+Jadi, secara umum mahasiswa memiliki beban SKS normal 20 SKS per semester reguler, dan dapat mengambil hingga maksimum 24 SKS per semester reguler (dengan persetujuan yang diperlukan).",Beban SKS normal per semester reguler adalah 20 SKS; maksimum yang dapat diambil 24 SKS (dengan persetujuan Wali Akademik).,ok
+B04,numeric,Semester antara maksimal berapa SKS dan berapa minggu lamanya?,1.0,0.0,33.15,"**Maksimum SKS pada Semester Antara**  
+- **9 SKS** – dibatasi sebanyak‑banyaknya 9 SKS per semester antara.  
+  *Sumber: BAB IV, Pasal 17 ayat (2) “Beban perkuliahan setiap Semester Antara dibatasi sebanyak‑banyaknya 9 (sembilan) SKS.”*
+
+**Durasi Semester Antara**  
+- **Maksimal 8 minggu** – kegiatan perkuliahan semester antara dilaksanakan sebanyak‑banyaknya selama 8 minggu.  
+  *Sumber: BAB III, Pasal 11 ayat (2) “Kegiatan perkuliahan untuk 1 (satu) semester antara … dilaksanakan sebanyak‑banyaknya selama 8 (delapan) minggu.”*",Beban perkuliahan semester antara maksimal 9 SKS dan dilaksanakan paling lama 8 minggu.,ok
+B05,numeric,Satu semester reguler berlangsung berapa minggu?,,0.9999999999,24.68,"Satu semester reguler memiliki lama **16 (enam belas) minggu**.
+
+**Dasar:** BAB III | Pasal 10 ayat (2) menyebutkan bahwa masing‑masing semester reguler “dengan kegiatan akademik sebanyak‑banyaknya selama **16 (enam belas) minggu**.”",Setiap semester reguler terdiri atas kegiatan akademik sebanyak-banyaknya 16 minggu.,ok
+B06,colloquial,"Kalau saya lupa isi FRS sampai batas waktu habis, status saya jadi apa?",0.8571428571428571,0.24285714284499998,32.18,"**Jawaban**
+
+Berdasarkan **BAB IV | Pasal 14 ayat (11)** dalam Peraturan Akademik ITB 2024:
+
+> “Dalam hal mahasiswa belum melaksanakan perencanaan studi hingga akhir periode sesuai Kalender Pendidikan ITB, maka yang bersangkutan **dinyatakan berstatus mahasiswa tidak aktif**, kecuali Ketua Program Studi memberikan persetujuan bagi mahasiswa bersangkutan.”
+
+**Status Anda** bila tidak mengisi Formulir Rencana Studi (FRS) sampai batas waktu adalah **MAHASISWA TIDAK AKTIF**.  
+
+*Catatan:* Jika Ketua Program Studi memberikan persetujuan khusus, status tidak aktif dapat dikecualikan. Namun tanpa persetujuan tersebut, status otomatis menjadi tidak aktif.","Mahasiswa dinyatakan berstatus tidak aktif pada semester itu (kecuali Ketua Program Studi menyetujui), tidak dapat mengikuti pembelajaran dan layanan akademik, dan semester tersebut tetap dihitung dalam masa studi.",ok
+B07,factual,Apa akibatnya jika mahasiswa tidak aktif selama dua semester berturut-turut?,,0.8095238094968253,30.15,"**Akibat mahasiswa tidak aktif selama dua semester berturut‑turut**  
+
+| Aspek | Ketentuan regulasi | Akibat / status |
+|-------|-------------------|-----------------|
+| **Tidak dapat mengikuti pembelajaran, tidak mendapatkan layanan akademik, dan tidak dapat menggunakan fasilitas kampus** | **BAB V | Pasal 19 ayat (2)** | **TERPENUHI** – Mahasiswa yang berstatus tidak aktif tidak boleh mengikuti kegiatan perkuliahan, tidak memperoleh layanan akademik, dan tidak dapat memakai fasilitas kampus. |
+| **Status tidak aktif dihitung dalam masa studi** | **BAB V | Pasal 19 ayat (3)** | **TERPENUHI** – Semester‑semester di mana mahasiswa tidak aktif tetap masuk dalam perhitungan total masa studi. |
+| **Pengunduran diri (drop‑out) setelah dua semester tidak aktif berturut‑turut** | **BAB V | Pasal 19 ayat (4)** | **TERPENUHI** – Mahasiswa yang tidak aktif selama dua semester berturut‑turut dapat dinyatakan mengundurkan diri sebagai mahasiswa ITB (artinya penghentian studi). |
+| **Kewajiban administrasi bila akan kembali aktif** | **BAB V | Pasal 19 ayat (5)** serta **BAB V | Pasal 19 (tambahan) ayat (… )** | **TIDAK ADA DATA** untuk kasus spesifik, namun regulasi menyebutkan bahwa bila mahasiswa ingin kembali aktif, ia harus menempuh administrasi untuk memperoleh Kartu Studi Mahasiswa (KSM) 0 SKS dan membayar biaya pendidikan. |
+
+**Ringkasan:**  
+Jika seorang mahasiswa tidak melakukan perencanaan studi sehingga berstatus tidak aktif selama dua semester berturut‑turut, ia tidak dapat mengikuti perkuliahan, tidak memperoleh layanan akademik, tidak dapat menggunakan fasilitas kampus, dan semester‑semester tersebut tetap dihitung dalam masa studinya. Selain itu, ia dapat dinyatakan mengundurkan diri (drop‑out) dari ITB. Jika kemudian ingin kembali aktif, ia harus mengurus administrasi KSM sesuai regulasi.",Mahasiswa dapat dinyatakan mengundurkan diri sebagai mahasiswa ITB.,ok
+B08,factual,Apakah semester cuti dihitung dalam masa studi?,1.0,0.9999999999,30.17,"**Jawaban:**  
+Semester cuti **tidak** dihitung dalam masa studi mahasiswa.
+
+**Dasar regulasi:**  
+- **BAB V | Pasal 21 ayat (6)** menyatakan: “Cuti tidak diperhitungkan dalam masa studi mahasiswa di ITB.”  
+
+Dengan demikian, semester yang diambil sebagai cuti akademik tidak masuk dalam perhitungan batas waktu studi.",Tidak. Cuti tidak diperhitungkan dalam masa studi mahasiswa di ITB.,ok
+B09,procedural,Bagaimana prosedur mengajukan cuti?,1.0,,18.51,"**Prosedur mengajukan cuti (cuti akademik)**  
+
+Berpedoman pada **BAB X | Pasal 58** dan **BAB V | Pasal 21** Peraturan Akademik ITB 2024, prosedur lengkapnya adalah sebagai berikut:
+
+1. **Ajukan permohonan kepada dosen wali dan ketua program studi**  
+   - Mahasiswa mengajukan permohonan persetujuan cuti kepada dosen wali **dan** ketua program studi.  
+   - *Sumber*: BAB X | Pasal 58 ayat (1) huruf **a**.
+
+2. **Buat permohonan tertulis yang telah disetujui**  
+   - Setelah mendapat persetujuan dari dosen wali dan ketua program studi, mahasiswa menyiapkan permohonan tertulis.  
+   - Permohonan tersebut diajukan kepada **Wakil Rektor ITB yang menangani urusan akademik**.  
+   - *Sumber*: BAB X | Pasal 58 ayat (1) huruf **b**.
+
+3. **Sertakan pengantar dari Dekan Fakultas/Sekolah**  
+   - Permohonan tertulis harus disertai pengantar dari Dekan Fakultas atau Sekolah.  
+   - *Sumber*: BAB X | Pasal 58 ayat (1) huruf **c**.
+
+4. **Ajukan dalam jangka waktu yang ditentukan**  
+   - Pengajuan cuti hanya dapat dilakukan pada periode yang telah ditetapkan dalam **Kalender Pendidikan ITB**.  
+   - *Sumber*: BAB X | Pasal 58 ayat (2) dan BAB V | Pasal 21 ayat (2)‑(3).
+
+5. **Persetujuan akhir**  
+   - Jika permohonan disetujui oleh Wakil Rektor, status cuti ditetapkan dalam **Keputusan Rektor**.  
+   - *Sumber*: BAB X | Pasal 58 ayat (3) serta BAB V | Pasal 21 ayat (1).
+
+6. **Keterangan status cuti**  
+   - Mahasiswa yang statusnya “cuti” tidak dapat mengikuti pembelajaran, memperoleh layanan akademik, atau menggunakan fasilitas kampus, dan cuti **tidak diperhitungkan dalam masa studi**.  
+   - *Sumber*: BAB V | Pasal 21 ayat (5)‑(6).
+
+**Ringkasan langkah-langkah:**  
+1. Minta persetujuan dosen wali & ketua program studi →  
+2. Buat permohonan tertulis yang sudah disetujui →  
+3. Serahkan ke Wakil Rektor dengan pengantar Dekan →  
+4. Lakukan semua ini dalam periode yang ditentukan Kalender Pendidikan →  
+5. Tunggu keputusan Wakil Rektor (Keputusan Rektor).  
+
+Itulah prosedur resmi pengajuan cuti akademik di ITB.","Mahasiswa meminta persetujuan dosen wali dan ketua program studi, lalu mengajukan permohonan tertulis kepada Wakil Rektor bidang akademik dengan pengantar Dekan Fakultas/Sekolah, dalam jadwal Kalender Pendidikan. Cuti yang disetujui ditetapkan dengan Keputusan Rektor.",ok
+B10,list,Apa saja syarat kelulusan program sarjana?,0.9230769230769231,,25.37,"**Syarat kelulusan Program Sarjana (S1) di ITB**  
+*Berdasarkan **BAB VIII | Pasal 42** Peraturan Akademik ITB 2024:*
+
+1. **Mata kuliah semester pertama**  
+   - Telah mengambil semua mata kuliah yang disyaratkan pada semester pertama dan **tidak memiliki nilai E, T, atau F**.  
+
+2. **Mata kuliah semester selain pertama**  
+   - Telah mengambil semua mata kuliah yang disyaratkan oleh kurikulum (selain semester pertama) dan **dinilai lulus tanpa nilai D, E, T, atau F**.  
+
+3. **Indeks Prestasi Kumulatif (IPK)**  
+   - Memiliki IPK **sekitar minimal 2,00**.  
+
+4. **Persyaratan lain yang ditetapkan ITB**  
+   - Telah memenuhi **seluruh persyaratan tambahan** yang ditetapkan oleh ITB (misalnya persyaratan administratif, kegiatan kemahasiswaan, dll., sesuai kebijakan yang berlaku).  
+
+5. **Keputusan Yudisium**  
+   - Kelulusan **ditetapkan melalui Rapat Yudisium ITB**.  
+
+> *Catatan:* Jika mahasiswa ingin menunda kelulusan, harus mengajukan izin kepada Wakil Rektor yang menangani urusan akademik (Pasal 42 ayat 2).  
+
+Semua poin di atas merupakan **syarat kelulusan program sarjana** yang harus dipenuhi agar mahasiswa dapat dinyatakan lulus secara resmi.","Mengambil semua mata kuliah semester pertama tanpa nilai E, T, atau F; lulus mata kuliah lain tanpa nilai D, E, T, dan/atau F; IPK minimal 2,00; memenuhi persyaratan ITB; dan ditetapkan lulus dalam Rapat Yudisium ITB.",ok
+B11,numeric,Berapa IPK minimum dan nilai minimum mata kuliah untuk lulus program magister?,0.75,,28.65,"**Ketentuan kelulusan Program Magister** (Bukti: **BAB VIII | Pasal 43**)
+
+| Persyaratan | Nilai yang harus dipenuhi | Status |
+|-------------|---------------------------|--------|
+| **IPK minimum** | ≥ 3,00 (tiga koma nol nol) | **TIDAK ADA DATA** (tidak ada data IPK mahasiswa dalam konteks) |
+| **Nilai minimum mata kuliah** | Nilai **P** (Pass) atau sekurang‑kurangnya **C** untuk setiap mata kuliah yang diwajibkan | **TIDAK ADA DATA** (tidak ada data nilai mata kuliah mahasiswa dalam konteks) |
+
+Jadi, untuk dapat dinyatakan lulus Program Magister, mahasiswa harus memiliki **IPK minimal 3,00** dan **setiap mata kuliah yang diambil harus lulus dengan nilai P atau minimal C**.","IPK minimal 3,00 dan setiap mata kuliah lulus dengan nilai P atau sekurang-kurangnya C.",ok
+B12,list,Syarat lulus program doktor apa saja menurut buku peraturan akademik?,1.0,,29.96,"Berikut adalah **syarat/kriteria kelulusan Program Doktor ITB** yang tercantum dalam **Buku Peraturan Akademik ITB** beserta rujukan pasal‑pasalnya:
+
+| No. | Syarat kelulusan | Rujukan regulasi |
+|-----|------------------|------------------|
+| 1 | **Mengambil semua mata kuliah yang disyaratkan dan lulus dengan nilai minimal B** (atau nilai P pada Pasal 44 ayat a). | BAB VIII | Pasal 44 ayat a; BAB I | I.3 ayat a |
+| 2 | **IPK minimal 3,00**. | BAB VIII | Pasal 44 ayat b |
+| 3 | **Menyerahkan disertasi doktor yang telah disetujui pembimbing** (dan pada BAB I | I.3 ayat b juga harus disetujui oleh Komisi F/S). | BAB VIII | Pasal 44 ayat c; BAB I | I.3 ayat b |
+| 4 | **Lulus Sidang Doktor** yang diatur oleh F/S. | BAB I | I.3 ayat c |
+| 5 | **Masa studi tidak melebihi 2 (dua) kali masa tempuh kurikulum yang berlaku**. | BAB VIII | Pasal 44 ayat d |
+| 6 | **Memenuhi persyaratan karya ilmiah**, yaitu salah satu dari: <br>  a. Publikasi di jurnal internasional bereputasi sebagai penulis pertama berafiliasi ITB dengan status minimal *accepted*.<br>  b. Karya berafiliasi ITB yang dipresentasikan atau dipamerkan dalam forum internasional. | BAB VIII | Pasal 44 ayat e |
+| 7 | **Menghasilkan karya ilmiah (publikasi, karya seni, atau karya perancangan)** sebagai salah satu syarat kelulusan. | BAB VI | Pasal 14 ayat (1) |
+| 8 | **Penulisan afiliasi, keterlibatan tim pembimbing, dan ucapan terima kasih pada karya ilmiah** diatur sesuai prosedur P3D. | BAB VI | Pasal 14 ayat (4) |
+| 9 | **Kelulusan ditetapkan setelah memenuhi seluruh persyaratan** sebagaimana diatur dalam Ketentuan Akademik; predikat kelulusan (yudisium) diusulkan oleh Komisi F/S, direkomendasikan oleh Komisi ITB, dan ditetapkan dalam Keputusan Rektor. | BAB VI | Pasal 15 ayat (1‑2) |
+
+**Ringkasan:** Mahasiswa Program Doktor harus menyelesaikan seluruh mata kuliah dengan nilai B atau lebih, memperoleh IPK ≥ 3,00, menyerahkan dan memperoleh persetujuan disertasi, lulus sidang doktor, tidak melampaui batas waktu studi (≤ 2× masa kurikulum), serta memenuhi persyaratan karya ilmiah (publikasi jurnal internasional atau presentasi karya di forum internasional). Semua persyaratan tersebut harus dipenuhi sebelum yudisium dan penetapan predikat kelulusan oleh pihak berwenang.","Lulus semua mata kuliah dengan nilai P atau minimal B, IPK minimal 3,00, menyerahkan disertasi yang disetujui pembimbing, masa studi tidak melebihi 2 kali masa tempuh kurikulum, memenuhi syarat karya ilmiah (publikasi jurnal internasional bereputasi sebagai penulis pertama berstatus minimal accepted, atau karya yang dipresentasikan/dipamerkan di forum internasional), lulus sidang doktor, dan ditetapkan dalam Rapat Yudisium.",ok
+B13,numeric,Syarat IPK dan lama studi untuk predikat Summa Cum Laude program sarjana?,1.0,,42.45,"**Syarat untuk memperoleh predikat *Summa Cum Laude* pada Program Sarjana**  
+
+| Syarat | Nilai yang harus dipenuhi | Status data mahasiswa |
+|--------|---------------------------|-----------------------|
+| **IPK minimum** | ≥ 3,85 (dan tidak pernah mengulang mata kuliah) | **TIDAK ADA DATA** (tidak ada data akademik mahasiswa dalam konteks) |
+| **Batas lama studi** | Menyelesaikan pendidikan tidak lebih dari **9 (sembilan) semester** sejak dinyatakan mahasiswa aktif ITB | **TIDAK ADA DATA** |
+
+**Dasar regulasi**  
+- **BAB VIII | Pasal 46** ayat (1) huruf b, poin 1 & 2 (kualitatif‑kuantitatif) menyebutkan bahwa untuk predikat *Summa Cum Laude* pada Program Sarjana harus:  
+  1. Menyelesaikan pendidikan tidak lebih dari 9 semester;  
+  2. Memiliki IPK sekurang‑kurangnya 3,85 dan tidak pernah mengulang mata kuliah.  
+
+Jadi, untuk predikat *Summa Cum Laude* di jenjang Sarjana, mahasiswa harus **memiliki IPK minimal 3,85** serta **menyelesaikan studi dalam maksimal 9 semester**. Tidak ada data mahasiswa yang tersedia untuk menilai apakah syarat‑syarat tersebut telah terpenuhi.","IPK minimal 3,85 dan tidak pernah mengulang mata kuliah, menyelesaikan studi tidak lebih dari 9 semester, tidak pernah mendapat sanksi tertulis, serta memiliki rekam jejak kemahasiswaan yang baik dan/atau rekomendasi Fakultas/Sekolah.",ok
+B14,numeric,Berapa IPK minimal untuk predikat Sangat Memuaskan di program sarjana?,,,23.85,"IPK minimal untuk memperoleh **Predikat Sangat Memuaskan** pada Program Sarjana adalah **2,75 (dua koma tujuh lima)**.
+
+**Dasar:** BAB VIII | Pasal 46 ayat (2) menyebutkan bahwa salah satu persyaratan untuk predikat tersebut adalah “Mencapai IPK sekurang‑kurangnya 2,75”.
+
+Status persyaratan IPK tersebut secara regulasi: **TERPENUHI** (karena nilai minimal yang ditetapkan adalah 2,75).  
+
+*Catatan:* Tidak ada data akademik mahasiswa dalam konteks yang tersedia, sehingga tidak dapat dinilai apakah mahasiswa bersangkutan telah memenuhi atau belum memenuhi nilai IPK tersebut.","IPK minimal 2,75 dengan masa studi tidak lebih dari 11 semester dan rekam jejak kemahasiswaan yang baik atau rekomendasi Fakultas/Sekolah.",ok
+B15,numeric,IPK minimal berapa untuk predikat Cum Laude program magister?,,,33.77,"**IPK minimal untuk predikat Cum Laude pada Program Magister**  
+
+- **≥ 3,75** (tiga koma tujuh lima)  
+
+**Dasar:** BAB VIII | Pasal 47, ayat 3, huruf iii menyebutkan bahwa untuk memperoleh predikat Cum Laude pada Program Magister, mahasiswa harus mempunyai IPK sekurang‑kurangnya **3,75**.  
+
+**Status syarat:** TERPENUHI (sesuai ketentuan regulasi).","IPK minimal 3,75 (Summa Cum Laude 3,90 dan Magna Cum Laude 3,85), dengan masa studi tidak melebihi 4 semester dan memenuhi persyaratan karya ilmiah.",ok
+B16,list,Apa syarat predikat Summa Cum Laude untuk lulusan doktor?,0.7647058823529411,,28.9,"**Syarat predikat *Summa Cum Laude* bagi lulusan Program Doktor**  
+
+| No | Syarat (kualitatif / kuantitatif) | Dasar Regulasi |
+|----|-----------------------------------|----------------|
+| 1 | **Kualitatif**<br>a. Menunjukkan **kualifikasi akademik yang tinggi** sebagaimana dimaksud pada ayat (1) huruf **b** Pasal 48.<br>b. Menunjukkan **penghayatan yang baik** tentang hakikat dan norma‑norma masyarakat akademik serta **tidak pernah mendapat sanksi tertulis** (baik akademik maupun non‑akademik) dari ITB. | BAB VIII | Pasal 48 ayat (1) huruf a |
+| 2 | **Kuantitatif** – **Masa studi** tidak melebihi **4 (empat) tahun atau 8 (delapan) semester**. | BAB VIII | Pasal 48 ayat (1) huruf b 1 |
+| 3 | **Kuantitatif** – Memiliki **minimal 2 (dua) publikasi ilmiah** sebagai **penulis pertama**, berafiliasi Institut Teknologi Bandung, dengan status **diterima (accepted)** dalam jurnal **internasional bereputasi** yang berada **minimal pada kuartil 1 (Q1) atau kuartil 2 (Q2)** menurut SCIMAGO atau Web of Science, serta **berkaitan dengan materi disertasi** (penilaian oleh tim pakar ITB). | BAB VIII | Pasal 48 ayat (1) huruf b 2 |
+| 4 | **Kuantitatif** – Memiliki **minimal 1 (satu) karya seni atau perancangan desain** berafiliasi ITB yang **dipamerkan pada forum atau dipublikasikan pada media bertaraf nasional** (atau internasional dengan kualitas setara publikasi jurnal internasional). | BAB VIII | Pasal 48 ayat (1) huruf b 3 |
+| 5 | **IPK minimum** sebesar **3,90**. | BAB VIII | Pasal 47 ayat 3 i |
+
+**Ringkasan:**  
+Untuk memperoleh predikat *Summa Cum Laude* pada Program Doktor, mahasiswa harus memenuhi semua poin di atas: tidak ada sanksi tertulis, masa studi ≤ 4 tahun, memiliki setidaknya dua publikasi pertama‑author di jurnal Q1/Q2 yang relevan, memiliki satu karya seni/desain yang dipublikasikan secara nasional/internasional, dan IPK ≥ 3,90. Predikat ini kemudian ditetapkan oleh Rektor atas usulan Fakultas/Sekolah Pascasarjana (Pasal 45).","Masa studi tidak lebih dari 4 tahun (8 semester), memiliki sekurangnya 2 publikasi sebagai penulis pertama berafiliasi ITB di jurnal internasional bereputasi Q1/Q2 berstatus minimal accepted (atau 2 karya seni/desain internasional yang setara), berkaitan dengan disertasi, serta tidak pernah mendapat sanksi tertulis.",ok
+B17,numeric,"Berapa lama waktu studi normal dan batas waktu studi untuk sarjana, magister, dan doktor?",,,32.85,"**1. Program Sarjana**  
+- **Lama kuliah normal (waktu studi normal)**: 4 tahun atau 8 semester.  
+  - *Sumber*: **BAB IX | Pasal 54 ayat 3**.  
+- **Batas waktu studi** (maksimum 2 × waktu studi normal): 8 tahun atau 16 semester.  
+  - *Sumber*: **BAB IX | Pasal 54 ayat 2** (menyatakan batas waktu studi adalah sebanyak‑banyaknya 2 kali waktu studi normal).
+
+**2. Program Magister (setelah Sarjana)**  
+- **Lama kuliah normal (waktu studi normal)**: 2 tahun atau 4 semester.  
+  - *Sumber*: **BAB IX | Pasal 54 ayat 4**.  
+- **Batas waktu studi**: 4 tahun atau 8 semester (2 × 2 tahun).  
+  - *Sumber*: **BAB IX | Pasal 54 ayat 2**.
+
+**3. Program Doktor (setelah Magister)**  
+- **Lama kuliah normal (waktu studi normal)**: 3 tahun atau 6 semester.  
+  - *Sumber*: **BAB IX | Pasal 54 ayat 5**.  
+- **Batas waktu studi**: 6 tahun atau 12 semester (2 × 3 tahun).  
+  - *Sumber*: **BAB IX | Pasal 54 ayat 2**.
+
+---
+
+**Ringkasan istilah baku (sesuai peraturan)**  
+
+| Program | Lama kuliah normal (waktu studi normal) | Batas waktu studi |
+|---------|------------------------------------------|-------------------|
+| Sarjana | 4 tahun / 8 semester | 8 tahun / 16 semester |
+| Magister | 2 tahun / 4 semester | 4 tahun / 8 semester |
+| Doktor | 3 tahun / 6 semester | 6 tahun / 12 semester |
+
+Semua informasi di atas diambil langsung dari regulasi yang tersedia; tidak ada data tambahan yang diperlukan.","Normal: sarjana 4 tahun (8 semester), magister 2 tahun (4 semester), doktor 3 tahun (6 semester). Batas waktu studi sebanyak-banyaknya 2 kali waktu studi normal.",ok
+B18,numeric,Kapan perpanjangan waktu studi bisa diberikan untuk program doktor?,0.9444444444444444,,25.83,"**Kapan perpanjangan waktu studi dapat diberikan untuk Program Doktor**
+
+| Ketentuan | Penjelasan | Sumber |
+|----------|------------|--------|
+| **Alasan sah** | Mahasiswa harus mengajukan perpanjangan dengan alasan yang dapat diterima (misalnya kendala kesehatan, penelitian, dsb.). | BAB IX | Pasal 55 ayat (1) |
+| **Batas waktu maksimum** | Perpanjangan dapat diberikan **hanya** bila mahasiswa belum menyelesaikan Program Doktor dalam **10 (sepuluh) semester atau 5 (lima) tahun**. | BAB IX | Pasal 55 ayat (6) |
+| **Tahap studi** | Mahasiswa harus sudah berada pada **Tahap III (Penelitian)**. | BAB IX | Pasal 55 ayat (6) |
+| **Prosedur permohonan** | • Mahasiswa mengajukan permohonan secara tertulis kepada Wakil Rektor yang menangani urusan akademik.<br>• Pengusulan persetujuan dilakukan oleh Unit Kerja ITB yang menangani urusan pendidikan, Fakultas/Sekolah, dan/atau Sekolah Pascasarjana. | BAB IX | Pasal 55 ayat (2)‑(3) |
+| **Batas peringatan** | Sebelum perpanjangan, ITB dapat mengirimkan surat peringatan paling lambat **1 (satu) tahun** sebelum masa perpanjangan yang dimaksud. | BAB IX | Pasal 57 ayat (2) |
+
+**Ringkasan**  
+Perpanjangan waktu studi Program Doktor dapat diberikan apabila:
+
+1. Mahasiswa belum menyelesaikan program dalam 10 semester/5 tahun **dan** sudah berada di Tahap III (Penelitian).  
+2. Alasan perpanjangan dianggap sah.  
+3. Mahasiswa mengajukan permohonan tertulis ke Wakil Rektor, kemudian diproses oleh unit terkait.  
+
+Jika semua syarat di atas terpenuhi, perpanjangan dapat disetujui. Jika ada salah satu syarat yang belum terpenuhi, perpanjangan tidak dapat diberikan.",Bagi mahasiswa yang belum menyelesaikan program doktor dalam 10 semester (5 tahun) dan sudah berada di Tahap III (Penelitian). Permohonan tertulis ke Wakil Rektor bidang akademik.,ok
+B19,list,Apa syarat mahasiswa sarjana boleh pindah program studi?,,,10.02,"**Syarat pindah program studi bagi Mahasiswa Program Sarjana**  
+*(mengacu pada **BAB X | Pasal 60** ayat (3) huruf a)*  
+
+| No | Syarat | Status |
+|----|--------|--------|
+| 1 | Telah lulus seluruh mata kuliah hingga semester ke‑empat sesuai dengan kurikulum pada program studi yang sedang ditempuh. | TIDAK ADA DATA |
+| 2 | Memiliki IPK tidak kurang dari **3,50** selama empat semester berturut‑turut sesuai dengan kurikulum di program studi yang sedang ditempuh. | TIDAK ADA DATA |
+
+**Prosedur pindah program studi di ITB**  
+*(mengacu pada **BAB X | Pasal 60** “Prosedur Pindah Program Studi” serta **BAB I | I.3 Ketentuan Umum**)*  
+
+1. **Surat permohonan** diajukan oleh mahasiswa kepada **Wakil Rektor ITB yang menangani urusan akademik**.  
+2. Surat harus **menyertakan alasan** pindah dan **laporan kemajuan akademik** selama menempuh program studi yang sedang ditempuh.  
+3. **Persetujuan** diperlukan dari:  
+   - **Dekan** dan **Ketua Program Studi** yang **dituju** serta yang **sedang ditempuh**.  
+   - Untuk mahasiswa doktor, persetujuan **KPPs** dan tim pembimbing juga wajib (tidak relevan bagi sarjana).  
+4. Pindah program studi **tidak diizinkan** setelah mahasiswa berada pada **Tahap II (Tahap Penelitian)** bagi program doktor; untuk sarjana tidak ada batas tahapan khusus, namun **prinsip umum** (Ayat 1) menyatakan bahwa **mahasiswa yang telah terdaftar pada satu program studi tidak dapat pindah**, kecuali:  
+   - Mahasiswa dapat **membuktikan alasan sah** bahwa program studi yang sedang ditempuh tidak sesuai, dengan mempertimbangkan **prestasi akademik** (Ayat 2).  
+
+**Ringkasan**  
+- Mahasiswa sarjana yang ingin pindah harus **memenuhi dua syarat akademik** (lulus sampai semester 4 dan IPK ≥ 3,50 selama empat semester).  
+- Selain itu, mahasiswa harus **mengajukan surat permohonan** lengkap dengan alasan dan laporan, serta memperoleh **persetujuan Dekan dan Ketua Program Studi** (baik yang lama maupun yang baru).  
+- Karena tidak ada data akademik mahasiswa dalam konteks yang diberikan, status pemenuhan syarat **tidak dapat ditentukan** (TIDAK ADA DATA).","Telah lulus seluruh mata kuliah hingga semester keempat sesuai kurikulum dan memiliki IPK tidak kurang dari 3,50 selama empat semester berturut-turut, dengan alasan yang sah serta persetujuan Dekan dan Ketua Program Studi asal dan tujuan. Pindah prodi tidak mengubah batas waktu studi.",ok
+B20,factual,Sampai kapan mahasiswa doktor boleh mengajukan pindah program studi?,,,10.48,"**Batas waktu pengajuan pindah program studi bagi mahasiswa Program Doktor**
+
+| Regulasi | Isi ketentuan | Penafsiran (kesimpulan) |
+|----------|---------------|------------------------|
+| **BAB X – Pasal 60, ayat (c)** | “Mahasiswa Program Doktor dapat mengajukan permohonan pindah program studi **selambat‑lambatnya sebelum selesai Tahap II (Penyusunan Proposal)** …” | Pengajuan masih diperbolehkan sampai akhir Tahap II. |
+| **BAB I – I.3 (Ketentuan Umum)** | “Pindah program studi dapat dilakukan **jika mahasiswa masih berada dalam Tahap Persiapan Penelitian (Konfirmasi)**. Mahasiswa Program Doktor yang berminat pindah program studi dapat mengajukan permohonan **selambat‑lamatnya sebelum selesai Tahap I (Persiapan Penelitian)**. Pindah program studi **tidak diizinkan setelah mahasiswa berada pada Tahap II (Tahap Penelitian)**.” | Pengajuan **tidak boleh** melewati akhir Tahap I; setelah memasuki Tahap II tidak lagi diperbolehkan. |
+
+### Kesimpulan
+Berdasarkan regulasi yang paling spesifik untuk Program Doktor (**BAB I – I.3**), **mahasiswa doktor hanya dapat mengajukan pindah program studi paling lambat sebelum menyelesaikan Tahap I (Persiapan Penelitian)**. Setelah memasuki Tahap II (Penyusunan Proposal/Penelitian), permohonan tidak lagi diizinkan.
+
+> **Jadi, batas waktu pengajuan pindah program studi bagi mahasiswa doktor adalah **sebelum selesai Tahap I (Persiapan Penelitian)**.**  
+
+*(Jika mengacu pada BAB X – Pasal 60, batas waktu yang disebutkan adalah sebelum selesai Tahap II, namun ketentuan di BAB I – I.3 memberikan batas yang lebih ketat dan berlaku khusus untuk Program Doktor.)*","Menurut Buku Peraturan Akademik 2024: selambat-lambatnya sebelum selesai Tahap II (Penyusunan Proposal). Catatan: P3D 2026 membatasi lebih ketat, yaitu hanya sebelum Tahap I selesai.",ok
+B21,numeric,Mahasiswa magister dihentikan studinya kalau IPK tahun pertama berapa?,1.0,,14.33,"**Batas IPK tahun pertama untuk penghentian studi Mahasiswa Program Magister**
+
+- **IPK < 1,50** (kurang dari satu koma lima nol) pada tahun pertama masa studi dapat menjadi alasan penghentian studi.
+
+**Dasar regulasi**  
+- **BAB VIII | Pasal 52 ayat (3) huruf a** menyebutkan: “Mahasiswa yang pada tahun pertama masa studinya mempunyai IPK < 1,50 …” termasuk dalam kriteria penghentian studi bagi Program Magister.","Jika IPK pada tahun pertama kurang dari 1,50, atau tidak dapat menyelesaikan studi pada batas waktu studi.",ok
+B22,factual,Kapan mahasiswa doktor kena penghentian studi terkait Tahap Penelitian?,1.0,,19.14,"**Kapan mahasiswa Program Doktor dapat dikenakan penghentian studi pada Tahap Penelitian (Tahap III)?**
+
+| Ketentuan (dari regulasi) | Penjelasan | Status untuk pertanyaan ini |
+|---|---|---|
+| **BAB VIII – Pasal 52 ayat (4) a** | Mahasiswa yang **belum memasuki Tahap III (Tahap Penelitian)** pada **akhir semester ke‑10 (atau tahun kelima)** dapat dikenakan penghentian studi. | **TERPENUHI** bila mahasiswa belum masuk Tahap III sampai batas waktu tersebut. |
+| **BAB VIII – Pasal 52 ayat (4) b** | Mahasiswa yang **tidak dapat menyelesaikan studinya pada batas waktu studi** yang ditetapkan dalam peraturan (yaitu 10 semester / 5 tahun) dapat dikenakan penghentian studi. | **TERPENUHI** bila mahasiswa tidak dapat menyelesaikan studi dalam batas waktu tersebut. |
+| **BAB II – II.1** (untuk Tahap I) | Jika mahasiswa belum lulus Tahap I sampai akhir Semester II, dapat diberhentikan (Drop‑Out). | **TIDAK BERKAITAN** dengan Tahap Penelitian, sehingga tidak dipakai untuk menjawab pertanyaan ini. |
+
+**Kesimpulan**  
+Mahasiswa doktor akan dikenakan penghentian studi pada Tahap Penelitian apabila:
+
+1. **Belum memasuki Tahap III (Penelitian) pada akhir semester ke‑10 / tahun kelima** (BAB VIII Pasal 52 (4) a).  
+2. **Tidak dapat menyelesaikan seluruh program doktor dalam batas waktu 10 semester / 5 tahun** (BAB VIII Pasal 52 (4) b).
+
+Jika salah satu atau kedua kondisi di atas terpenuhi, maka penghentian studi dapat diberlakukan.  
+
+*Tidak ada data mahasiswa spesifik dalam konteks yang diberikan, sehingga tidak dapat dinilai apakah seorang mahasiswa tertentu telah memenuhi atau belum memenuhi kriteria tersebut.*","Jika belum memasuki Tahap III (Tahap Penelitian) di akhir semester ke-10 (tahun kelima), atau tidak menyelesaikan studi pada batas waktu studi.",ok
+B23,factual,Apa arti nilai T dan apa yang terjadi kalau tidak diganti sampai batas waktunya?,0.9333333333333333,,27.55,"**Arti nilai “T”**  
+- **BAB VII | Pasal 39 ayat (2)** menyatakan bahwa nilai **T** berarti *belum lengkap* (nilai belum dapat ditentukan karena belum ada kelengkapan penilaian).  
+  - **Status:** **TERPENUHI** – definisi nilai T ada dalam regulasi.
+
+**Konsekuensi bila nilai T tidak diganti sampai batas waktunya**  
+- **BAB VII | Pasal 39 ayat (4)**: Jika penggantian nilai T tidak dilakukan sampai batas akhir yang ditentukan, nilai T akan **diubah secara otomatis menjadi nilai E atau F**, yang merupakan nilai akhir mata kuliah bagi mahasiswa bersangkutan.  
+- **BAB VII | Pasal 39 ayat (5)** menambahkan bahwa bila perubahan nilai tersebut **bukan disebabkan karena kesalahan mahasiswa**, nilai dapat diubah melalui mekanisme khusus sesuai ketentuan.  
+- **BAB VII | Pasal 39 ayat (6)** menyatakan bahwa mahasiswa yang belum lulus mata kuliah setelah melewati batas waktu yang tercantum dalam Kalender Pendidikan ITB **wajib mengambil kembali mata kuliah tersebut pada periode berikutnya** sesuai ketentuan kurikulum program studi.  
+
+  - **Status:** **TERPENUHI** – konsekuensi otomatis (E/F) dan kewajiban mengulang mata kuliah tercantum dalam regulasi.  
+
+**Ringkasan**  
+- Nilai **T** = nilai *belum lengkap*.  
+- Jika tidak diganti sebelum batas akhir, nilai T otomatis berubah menjadi **E atau F** (nilai gagal) dan mahasiswa harus **mengulang mata kuliah** pada periode berikutnya.  
+
+Semua penjelasan di atas diambil langsung dari **BAB VII | Pasal 39** ayat (2), (4), (5), dan (6) dalam Peraturan Akademik ITB 2024.","Nilai T berarti belum lengkap. Jika dosen tidak menggantinya sampai batas akhir, ITB mengubahnya otomatis menjadi nilai E atau F.",ok
+B24,list,Bagaimana skala nilai huruf dan bobot angkanya?,,,29.9,"**Skala nilai huruf dan bobot angka yang diatur dalam Peraturan Akademik ITB (Program Doktor)**  
+
+| Nilai huruf | Nilai angka (bobot) | Status |
+|-------------|----------------------|--------|
+| A           | 4,0  | **TERPENUHI** |
+| AB          | 3,5  | **TERPENUHI** |
+| B           | 3,0  | **TERPENUHI** |
+| C, D, E, …  | –   | **TIDAK ADA DATA** |
+
+**Dasar:** BAB VII | Pasal 38 ayat (4) menyebutkan konversi nilai huruf ke nilai angka sebagai berikut:  
+- “A (nilai 4,0) berarti sangat baik”  
+- “AB (nilai 3,5) berarti nilai antara baik dengan sangat baik”  
+- “B (nilai 3,0) berarti baik”
+
+Tidak ada ketentuan lain mengenai nilai huruf C, D, E, atau nilai angka lainnya dalam regulasi yang tersedia, sehingga untuk nilai‑nilai tersebut statusnya **TIDAK ADA DATA**.","A=4,0; AB=3,5; B=3,0; BC=2,5; C=2,0; D=1,0; E=0,0. Selain itu dapat berupa Lulus (P) atau Tidak Lulus (F).",ok
+B25,factual,"Kalau saya mengulang mata kuliah, nilai mana yang dipakai untuk IPK?",1.0,,31.77,"**Jawaban**
+
+Menurut **BAB VII | Pasal 40** Peraturan Akademik ITB 2024, nilai yang dipakai untuk menghitung IPK bagi mata kuliah yang diulang adalah **nilai terakhir (nilai pada pengambilan paling akhir)**.  
+
+- Pada ayat yang menjelaskan perhitungan IPK disebutkan bahwa “*… nilai angka mata kuliah dengan penilaian sebagaimana pada Pasal 38 ayat (4) **dari pengambilan terakhir** (untuk mata kuliah yang mengulang)…*”.  
+- Selanjutnya, dalam penjelasan lanjutan Pasal 40 tertulis: “*jika ada mata kuliah yang diulang, nilai yang diperhitungkan adalah **nilai terakhir**, tanpa memperhitungkan nilai mata kuliah tersebut pada pengambilan sebelumnya*”.  
+
+**Kesimpulan**: Untuk perhitungan IPK, yang digunakan adalah nilai pada pengambilan paling baru (nilai terakhir) dari mata kuliah yang diulang.  
+
+*(Istilah baku dalam peraturan: “nilai terakhir” untuk mata kuliah yang diulang.)*","Nilai yang diperhitungkan adalah nilai terakhir (pengambilan terakhir), tanpa memperhitungkan nilai pengambilan sebelumnya.",ok
+B26,procedural,"Ijazah saya hilang, bagaimana cara mendapatkan surat keterangan pengganti?",,,26.8,"**Cara memperoleh Surat Keterangan Pengganti Ijazah (untuk ijazah yang hilang)**  
+
+**Dasar regulasi**  
+- **BAB VI | Pasal 32** (Surat Keterangan Pengganti Ijazah)
+
+**Prosedur (sesuai ayat 3 huruf a)**  
+
+1. **Permohonan tertulis**  
+   - Pemohon mengajukan surat permohonan kepada **Rektor** dengan tembusan kepada **Dekan Fakultas/Sekolah** yang bersangkutan.  
+
+2. **Lampiran yang wajib**  
+   - **Fotokopi surat keterangan kehilangan ijazah** yang dikeluarkan oleh **Kepolisian**.  
+
+3. **Penetapan persetujuan**  
+   - Jika permohonan beserta lampirannya disetujui, **ITB menerbitkan Surat Keterangan Pengganti Ijazah** (ayat b).  
+
+**Ringkasan langkah yang harus Anda lakukan**  
+
+| Langkah | Keterangan | Status data Anda |
+|---------|------------|------------------|
+| Buat surat permohonan tertulis kepada Rektor (dengan tembusan ke Dekan) | – | TIDAK ADA DATA (belum dibuat) |
+| Sertakan fotokopi surat keterangan kehilangan dari kepolisian | – | TIDAK ADA DATA (belum dilampirkan) |
+| Ajukan permohonan ke unit administrasi yang menangani urusan pendidikan ITB | – | TIDAK ADA DATA (belum diajukan) |
+| Tunggu keputusan; bila disetujui, ITB akan menerbitkan Surat Keterangan Pengganti Ijazah | – | TIDAK ADA DATA (belum ada keputusan) |
+
+**Catatan**  
+- ITB **tidak dapat** menerbitkan ijazah baru atau lebih dari satu ijazah untuk lulusan yang sama (ayat 1).  
+- Surat Keterangan Pengganti Ijazah hanya dapat diterbitkan bila **permohonan disetujui** (ayat b).  
+
+Jadi, untuk mendapatkan surat pengganti, Anda perlu menyiapkan surat permohonan tertulis beserta fotokopi surat keterangan kehilangan dari kepolisian, kemudian mengirimkannya kepada Rektor (dengan tembusan ke Dekan). Setelah itu, ITB akan memproses dan, bila disetujui, menerbitkan Surat Keterangan Pengganti Ijazah.","Ajukan permohonan tertulis kepada Rektor dengan tembusan Dekan Fakultas/Sekolah, melampirkan fotokopi surat keterangan kehilangan dari kepolisian. Jika disetujui, ITB menerbitkan Surat Keterangan Pengganti Ijazah.",ok
+B27,numeric,"Kalau terlambat registrasi tapi disetujui Kaprodi, berapa SKS maksimal yang boleh diambil?",,,23.57,"**Jawaban**
+
+Berdasarkan **BAB IV | Pasal 14 ayat (12)** dalam Peraturan Akademik ITB 2024, apabila mahasiswa **mendapat persetujuan dari Ketua Program Studi (Kaprodi)** – yang dalam konteks ini berarti pendaftaran ulang (registrasi) yang dilakukan **terlambat** namun telah disetujui – maka **beban SKS yang dapat diambil tidak boleh melebihi 12 SKS**.
+
+> *“(12) Dalam hal mahasiswa mendapat persetujuan dari Ketua Program Studi sebagaimana dimaksud pada ayat (11), mahasiswa berhak atas beban SKS setinggi‑tingginya 12 (dua belas) SKS.”*  
+> — **BAB IV | Pasal 14**, regulasi di atas.
+
+**Catatan tambahan**  
+- Untuk pengambilan beban SKS di luar kondisi khusus tersebut (misalnya dengan persetujuan Wali Akademik), regulasi lain (BAB IV | Pasal 17 ayat (6)) memperbolehkan hingga **24 SKS**.  
+- Namun, karena pertanyaan spesifik menyebutkan **persetujuan Kaprodi** untuk **registrasi terlambat**, batas yang berlaku adalah **12 SKS**.",Setinggi-tingginya 12 SKS.,ok
+B28,list,Apa syarat mengikuti Skema Penyatuan Program Sarjana-Magister (PPSM)?,0.9375,,19.57,"**Syarat mengikuti Skema Penyatuan Program Sarjana‑Magister (PPSM)**  
+
+Berlandaskan **BAB II | Pasal 8** Peraturan Akademik ITB 2024, mahasiswa yang ingin mengikuti PPSM harus memenuhi semua ketentuan berikut:
+
+1. **Prestasi akademik baik** dan **pendaftaran** dilakukan **pada akhir semester 5 atau semester 6** program Sarjana.  
+   *Sumber: BAB II | Pasal 8 ayat (2).*
+
+2. **Kewajiban akademik selama mengikuti PPSM**, meliputi:  
+   a. **Mengambil mata kuliah Program Magister** sekurang‑kurangnya **15 SKS**.  
+   b. **Mengerjakan penelitian atau tugas akhir yang terintegrasi** untuk menyelesaikan sekaligus Program Sarjana dan Magister.  
+   *Sumber: BAB II | Pasal 8 ayat (3) huruf a‑b.*
+
+> **Ringkasan** – Mahasiswa harus memiliki prestasi akademik yang baik, mendaftar pada akhir semester 5/6, mengambil minimal 15 SKS mata kuliah Magister, dan menyelesaikan penelitian/tugas akhir terintegrasi.  
+
+Tidak ada data mahasiswa dalam konteks yang diberikan, sehingga tidak dapat dinilai apakah syarat‑syarat tersebut sudah terpenuhi atau belum. Jika Anda ingin memeriksa kelayakan pribadi, silakan sampaikan data akademik (IPK, SKS, dll.) untuk penilaian lebih lanjut.","Berprestasi akademik baik, mendaftar di akhir semester 5 atau 6, mengambil mata kuliah magister minimal 15 SKS, dan mengerjakan penelitian/tugas akhir terintegrasi untuk sarjana dan magister.",ok
+B29,numeric,Evaluasi kelayakan melanjutkan ke doktor pada skema PMDSU memakai IPK berapa?,0.7692307692307693,,21.83,"**Batas IPK untuk kelayakan melanjutkan ke Program Doktor pada skema PMDSU**
+
+- **Regulasi yang relevan**:  
+  *Buku Peraturan Akademik ITB 2024, BAB II | Pasal 8, ayat d* menyatakan bahwa **“Evaluasi kelayakan mengikuti Program Doktor … berdasarkan pada ketentuan IP rata‑rata Program Magister > 3,50 (tiga koma lima nol) dan rekomendasi dari Ketua Tim Pembimbing.”**  
+
+- **Interpretasi**:  
+  Untuk mahasiswa yang berada dalam skema **PMDSU (Program Magister‑Doktor untuk Sarjana Unggul)**, kelayakan melanjutkan ke jenjang Doktor dievaluasi pada akhir Semester 2 Magister dengan **syarat IPK rata‑rata Program Magister harus lebih besar dari 3,50** (bukan ≥ 3,50, melainkan > 3,50).  
+
+- **Status terhadap mahasiswa yang bersangkutan**:  
+  Karena tidak ada data akademik mahasiswa dalam konteks yang diberikan, **status IPK tidak dapat dipastikan**.  
+
+  **Status:** **TIDAK ADA DATA**  
+
+---
+
+**Ringkasan**  
+- **Batas minimum IPK**: **IPK > 3,50** (IP rata‑rata Program Magister).  
+- **Sumber**: BAB II | Pasal 8, ayat d, Peraturan Akademik ITB 2024.  
+- **Kondisi mahasiswa**: Tidak ada data IPK, sehingga tidak dapat dinyatakan terpenuhi atau belum terpenuhi.","IP rata-rata Program Magister lebih dari 3,50 dan rekomendasi Ketua Tim Pembimbing, dievaluasi di akhir semester 2 magister.",ok
+B30,factual,Bahasa apa yang dipakai sebagai bahasa pengantar kuliah di ITB?,,,30.97,"**Jawaban**
+
+Bahasa pengantar kuliah di ITB adalah **Bahasa Indonesia** sebagai bahasa pengantar formal. Menurut **BAB III | Pasal 9** regulasi, penggunaan Bahasa Inggris sebagai bahasa pengantar hanya diperbolehkan pada:
+
+1. Pembelajaran bagi **Kelas Internasional**, dan  
+2. Kelas yang **menghadirkan mahasiswa asing**.  
+
+Jadi, secara umum semua program kuliah di ITB menggunakan Bahasa Indonesia, kecuali pada kelas internasional atau kelas dengan mahasiswa asing yang dapat menggunakan Bahasa Inggris.",Bahasa Indonesia sebagai bahasa pengantar formal; Bahasa Inggris dapat dipakai untuk Kelas Internasional dan kelas dengan mahasiswa asing.,ok
+B31,numeric,Berapa kali minimal perwalian akademik harus dilakukan dalam satu semester?,1.0,,25.12,"**Jawaban**
+
+Minimal perwalian akademik yang harus dilakukan dalam satu semester adalah **1 (satu) kali**.
+
+**Dasar regulasi**  
+- **BAB VI | Pasal 30 ayat (2)** menyatakan: “Perwalian Akademik sebagaimana dimaksud pada ayat (1) wajib dilakukan sekurang‑kurangnya 1 (satu) kali untuk setiap semester.”  
+
+Dengan demikian, ketentuan baku menegaskan bahwa mahasiswa wajib melakukan perwalian akademik setidaknya satu kali setiap semester.",Sekurang-kurangnya 1 kali setiap semester.,ok
+B32,numeric,Berapa beban studi dan masa studi normal program profesi?,,,17.01,"**Beban studi program profesi**  
+- Sekurang‑kurangnya **36 SKS** secara keseluruhan.  (BAB XI | Pasal 61 ayat 1)
+
+**Masa studi normal program profesi**  
+- **2 semester** (setara dengan 1 tahun).  (BAB XI | Pasal 61 ayat 1)","Beban studi minimal 36 SKS dengan masa studi normal 2 semester (1 tahun); lulus butuh IPK minimal 3,00 tanpa nilai D, E, F, atau T.",ok
+B33,numeric,Mahasiswa transfer di tahun pertama maksimal ambil berapa SKS per semester?,1.0,,15.51,"**Jawaban**
+
+Mahasiswa transfer pada tahun pertama dapat mengambil beban mata kuliah **maksimum 18 SKS per semester**.
+
+**Dasar regulasi**  
+- **BAB V | Pasal 22 ayat (3)** menyatakan: “Jumlah SKS yang dapat diambil oleh mahasiswa transfer pada semester reguler tahun pertama di ITB sebanyak‑banyaknya adalah 18 (delapan belas) SKS untuk tiap semester.”  
+
+Meskipun beban SKS normal untuk mahasiswa reguler adalah 20 SKS (BAB IV | Pasal 17 ayat (1)), ketentuan khusus untuk mahasiswa transfer tahun pertama yang berlaku adalah batas maksimum 18 SKS per semester.",Sebanyak-banyaknya 18 SKS untuk tiap semester reguler tahun pertama.,ok
+B34,factual,Apa syarat karya ilmiah khusus untuk lulusan Magister Berbasis Riset (MBR)?,0.75,,23.14,"**Syarat karya ilmiah khusus untuk lulusan Magister Berbasis Riset (MBR)**  
+
+| No. | Ketentuan (dari regulasi) | BAB – Pasal | Status |
+|-----|---------------------------|-------------|--------|
+| 1 | **Publikasi pada jurnal internasional bereputasi dengan status sekurang‑kurangnya *accepted* (diterima untuk diterbitkan).** | BAB VIII | Pasal 43 ayat e | TIDAK ADA DATA (tidak ada data mahasiswa) |
+| 2 | **Penulis pertama harus berafiliasi dengan Institut Teknologi Bandung.** | BAB VIII | Pasal 47 ayat (2) huruf b (kualitatif) | TIDAK ADA DATA |
+| 3 | **Jurnal yang dipublikasikan harus terindeks atau diakui oleh lembaga perankingan jurnal internasional (mis. SCIMAGO).** | BAB VIII | Pasal 47 ayat (2) huruf b (kualitatif) | TIDAK ADA DATA |
+| 4 | **Karya ilmiah harus memenuhi persyaratan kuantitatif yang tercantum dalam Pasal 47 ayat b 1 (b) (mis. publikasi pada jurnal internasional bereputasi).** | BAB VIII | Pasal 47 ayat b 1 (b) | TIDAK ADA DATA |
+
+**Penjelasan singkat**  
+- Pada **Pasal 43 ayat e** disebutkan secara eksplisit bahwa mahasiswa MBR harus memenuhi persyaratan karya ilmiah berupa publikasi di jurnal internasional bereputasi dengan status minimal *accepted*.  
+- Pada **Pasal 47** (baik ayat (2) maupun ayat b 1 (b)) dijelaskan bahwa untuk memperoleh predikat kelulusan (Summa/ Magna/ Cum Laude) dan untuk memenuhi persyaratan kuantitatif, lulusan MBR harus memiliki publikasi sebagai penulis pertama, berafiliasi ITB, dan jurnal tersebut harus diakui oleh lembaga perankingan seperti SCIMAGO.  
+
+Karena tidak ada data akademik mahasiswa yang diberikan, status pemenuhan syarat di atas tidak dapat dinilai (ditandai **TIDAK ADA DATA**). Jika Anda memiliki data transkrip atau bukti publikasi, dapat dibandingkan dengan ketentuan di atas untuk menentukan apakah syarat telah **TERPENUHI** atau **BELUM TERPENUHI**.",Publikasi pada jurnal internasional bereputasi dengan status sekurang-kurangnya diterima (accepted).,ok
+B35,numeric,"Di akhir tahun pertama sarjana, berapa SKS lulus yang membuat mahasiswa masuk evaluasi/peringatan?",,,25.34,"**Kriteria SKS lulus pada akhir tahun pertama (Program Sarjana) yang menimbulkan evaluasi/peringatan**
+
+- **Regulasi yang relevan**: **BAB VII | Pasal 37 ayat (9) poin i**  
+  “Pada akhir Tahun Pertama atau akhir Semester Kedua, mahasiswa memiliki SKS lulus **kurang dari 24**;”
+
+**Interpretasi**  
+- Jika pada akhir tahun pertama (atau akhir semester kedua) total SKS yang telah lulus **kurang dari 24 SKS**, mahasiswa masuk dalam kategori yang akan dipantau dan dievaluasi secara akademik.  
+- Evaluasi ini dapat berlanjut menjadi peringatan akademik bila kondisi tersebut tidak diperbaiki, sesuai dengan mekanisme peringatan yang diatur pada **BAB IX | Pasal 57** (meskipun pasal tersebut lebih menekankan pada nilai mata kuliah, evaluasi SKS yang rendah tetap menjadi faktor pemicu).
+
+**Status terhadap mahasiswa (data tidak tersedia)**  
+- Karena tidak ada data SKS lulus mahasiswa dalam konteks yang diberikan, statusnya **TIDAK ADA DATA**.
+
+**Ringkasan**  
+- **Batas minimal SKS lulus untuk menghindari evaluasi/peringatan pada akhir tahun pertama Sarjana:** **< 24 SKS** (kurang dari 24 SKS).",Mahasiswa yang SKS lulusnya kurang dari 24 pada akhir tahun pertama (semester kedua) menjadi objek pemantauan dan evaluasi.,ok
+B36,multi_hop,Bandingkan IPK minimal kelulusan sarjana dengan magister.,,,24.66,"**Perbandingan IPK minimal kelulusan**
+
+| Program | Ketentuan IPK minimal (menurut peraturan) | Referensi peraturan |
+|---------|--------------------------------------------|----------------------|
+| **Sarjana** | Sekurang‑kurangnya **2,00** | BAB VIII | Pasal 42 ayat c |
+| **Magister** | Sekurang‑kurangnya **3,00** | BAB VIII | Pasal 43 ayat b |
+
+**Kesimpulan**  
+IPK minimal yang harus dicapai untuk dapat dinyatakan lulus pada program **Sarjana** adalah **2,00**, sedangkan pada program **Magister** diperlukan **3,00**. Jadi, persyaratan IPK untuk kelulusan Magister lebih tinggi 1,00 poin dibandingkan dengan Sarjana.","Sarjana: IPK minimal 2,00. Magister: IPK minimal 3,00.",ok
+B37,article_lookup,Apa isi Pasal 9?,0.875,,11.99,"**Pasal 9 – Buku Peraturan Akademik ITB 2024**
+
+1. **BAB III | Pasal 9 – Bahasa Pengantar**  
+   (1) ITB menyelenggarakan Program Pendidikan dengan menggunakan Bahasa Indonesia sebagai bahasa pengantar formal.  
+   (2) Bahasa Inggris sebagai bahasa pengantar dapat digunakan pada pembelajaran bagi Kelas Internasional dan kelas dengan mahasiswa asing.  
+
+2. **BAB IV | Pasal 9 – Penyelenggaraan Program Doktor**  
+   (1) Penyelenggaraan Program Doktor didukung oleh Komisi ITB dan Komisi F/S.  
+   (2) Susunan keanggotaan Komisi ITB ditetapkan oleh Rektor.  
+   (3) Susunan keanggotaan Komisi F/S ditetapkan oleh Dekan.  
+
+---
+
+**Pasal 9 – Peraturan Rektor No. 43/2026 (PER 43/2026)**  
+
+Tidak terdapat teks Pasal 9 dalam dokumen PER 43/2026 pada konteks yang disediakan.  
+
+---  
+
+*Ringkasan:*  
+- **Buku Peraturan Akademik 2024** memiliki dua Pasal 9 (BAB III tentang bahasa pengantar, dan BAB IV tentang penyelenggaraan Program Doktor).  
+- **PER 43/2026** tidak memuat Pasal 9 dalam data yang diberikan. Jika diperlukan, silakan merujuk pada dokumen lengkap PER 43/2026 untuk memastikan keberadaan Pasal 9.",Pasal 9 tentang Bahasa Pengantar: ITB menggunakan Bahasa Indonesia sebagai bahasa pengantar formal; Bahasa Inggris dapat digunakan untuk Kelas Internasional dan kelas dengan mahasiswa asing.,ok
+B38,article_lookup,pasal 21 itu tentang apa?,1.0,,19.61,"**Pasal 21** yang terdapat dalam **BAB V** mengatur **Mahasiswa Cuti**.  
+
+Berisi ketentuan mengenai:
+1. Definisi mahasiswa dengan status cuti (pengajuan yang telah disetujui Wakil Rektor dan ditetapkan dalam Keputusan Rektor).  
+2. Hak mahasiswa untuk mengajukan cuti satu semester dalam Kalender Pendidikan ITB.  
+3. Waktu pengajuan cuti yang harus dilakukan pada periode tertentu yang ditetapkan dalam Kalender Pendidikan ITB.  
+4. Prosedur pengajuan cuti yang ditujukan kepada Wakil Rektor yang menangani urusan akademik.  
+5. Pembatasan bagi mahasiswa cuti (tidak dapat mengikuti pembelajaran, tidak mendapatkan layanan akademik, dan tidak dapat menggunakan fasilitas kampus).  
+6. Cuti **tidak** dihitung dalam masa studi mahasiswa di ITB.  
+7. Ketentuan biaya penyelenggaraan pendidikan bagi mahasiswa cuti.  
+
+*Referensi: BAB V | Pasal 21 – Mahasiswa Cuti.*","Pasal 21 tentang Mahasiswa Cuti: cuti disetujui Wakil Rektor bidang akademik dan ditetapkan dalam Keputusan Rektor, selama cuti mahasiswa tidak dapat mengikuti pembelajaran, dan cuti tidak diperhitungkan dalam masa studi.",ok
+B39,article_lookup,Jelaskan Pasal 17,,,16.89,"**Pasal 17 BAB IV – Pengambilan Beban SKS per Semester**  
+*(Padanan istilah baku: Pasal 17 PER 43/2026)*  
+
+| Ayat | Isi Pasal (kata‑kata persis) | Penjelasan Ringkas |
+|------|------------------------------|--------------------|
+| (1) | “Beban SKS normal setiap semester reguler untuk mahasiswa adalah 20 (dua puluh) SKS.” | Setiap mahasiswa pada semester reguler wajib mengambil **maksimum 20 SKS** bila tidak ada persetujuan khusus. |
+| (2) | “Beban perkuliahan setiap Semester Antara dibatasi sebanyak‑banyaknya 9 (sembilan) SKS.” | Pada **semester antara** (mis‑semester, semester pendek, atau semester khusus) mahasiswa hanya dapat mengambil **maksimum 9 SKS**. |
+| (3) | “Mahasiswa berhak mengambil beban SKS hingga batas maksimum yang ditentukan, setelah mendapat persetujuan dari Wali Akademik.” | Jika mahasiswa ingin **melebihi batas normal**, ia dapat mengajukan permohonan kepada **Wali Akademik**. Persetujuan ini memungkinkan beban SKS lebih tinggi. |
+| (4) | “Persetujuan Wali Akademik pada ayat (3) mempertimbangkan capaian Indeks Prestasi Semester (IPS) mahasiswa.” | Wali Akademik **menilai kelayakan** permohonan berdasarkan **IPS** mahasiswa; IPS yang baik meningkatkan peluang persetujuan. |
+| (5) | “Pengambilan beban SKS Tahun Pertama (Semester 1 dan Semester 2) Program Sarjana dibatasi sebanyak‑banyaknya 20 (dua puluh) SKS.” | Pada **tahun pertama program sarjana**, baik semester 1 maupun semester 2 tetap **dibatasi 20 SKS** (tidak boleh lebih, meskipun ada persetujuan). |
+| (6) | “Beban SKS yang dapat diambil oleh mahasiswa selain kondisi sebagaimana dimaksud pada ayat (4) untuk semester reguler sebanyak‑banyaknya adalah 24 (dua puluh empat) SKS.” | Jika **kondisi pada ayat 4 terpenuhi** (yaitu ada persetujuan Wali Akademik), mahasiswa dapat mengambil **hingga 24 SKS** pada semester reguler. <br>Catatan: ayat (6) juga tercantum kembali dalam salinan terpisah pada halaman 29, sehingga isinya sama. |
+
+### Ringkasan Praktis
+1. **Beban standar**: 20 SKS per semester reguler.  
+2. **Semester antara**: maksimal 9 SKS.  
+3. **Peningkatan beban** (hingga 24 SKS) **hanya** bila:  
+   - Mahasiswa mengajukan permohonan,  
+   - Wali Akademik menyetujui setelah menilai **IPS**.  
+4. **Tahun pertama program sarjana** tetap **tertutup pada 20 SKS** meskipun ada persetujuan.  
+
+Dengan demikian, Pasal 17 mengatur batas maksimum beban SKS per semester serta prosedur dan kriteria (persetujuan Wali Akademik & IPS) untuk mengambil beban yang lebih tinggi.","Pasal 17 tentang Pengambilan Beban SKS per Semester: beban normal 20 SKS per semester reguler, semester antara maksimal 9 SKS, maksimum 24 SKS dengan persetujuan Wali Akademik.",ok
+B40,article_lookup,Apa bunyi Pasal 42?,0.2,,23.46,"**BAB VIII | Pasal 42 (Pasal 42 PER 43/2026)**  
+
+**Kelulusan Program Sarjana**  
+
+1. **Untuk menyelesaikan pendidikan Program Sarjana, mahasiswa dinyatakan lulus jika:**  
+   a. Telah mengambil semua mata kuliah semester pertama yang disyaratkan dan tidak memiliki nilai E, T, atau F;  
+   b. Telah mengambil semua mata kuliah selain semester pertama yang disyaratkan oleh kurikulum Program Sarjana dan dinyatakan lulus tanpa nilai D, E, T dan/atau F;  
+   c. Memiliki IPK sekurang‑kurangnya 2,00 (dua koma nol nol);  
+   d. Telah memenuhi semua persyaratan yang ditetapkan ITB;  
+   e. Telah ditetapkan kelulusannya melalui Rapat Yudisium ITB.  
+
+2. Mahasiswa yang ingin mengajukan penundaan kelulusan wajib mengajukan izin kepada Wakil Rektor ITB yang menangani urusan akademik.  
+
+3. Jika tidak mendapatkan izin penundaan kelulusan sebagaimana dimaksud pada ayat (2), maka mahasiswa akan dipertimbangkan untuk ditetapkan dalam Rapat Yudisium ITB terdekat.","Pasal 42 tentang Kelulusan Program Sarjana: lulus semua mata kuliah semester pertama tanpa nilai E, T, F, mata kuliah lain tanpa D, E, T, F, IPK minimal 2,00, memenuhi persyaratan ITB, dan ditetapkan di Rapat Yudisium.",ok
+P01,numeric,Berapa beban SKS program doktor ITB dan berapa lama normal studinya?,1.0,,24.29,"**Beban SKS Program Doktor ITB**  
+- **68 – 74 SKS** untuk seluruh kurikulum (BAB I | I.3 Ketentuan Umum).  
+- **Minimal 68 SKS** sebagaimana disebutkan dalam kurikulum Program Doktor (BAB II | Pasal 3).
+
+**Batas Waktu (lama) studi Program Doktor ITB**  
+- **3 tahun** atau **6 semester** (BAB I | I.3 Ketentuan Umum; juga tercantum pada Tabel Pelaksanaan Kurikulum di BAB I | I.3).  
+
+Jadi, program doktor di ITB memerlukan beban belajar antara 68‑74 SKS dan dirancang untuk diselesaikan dalam waktu normal 3 tahun (6 semester).","Beban 68-74 SKS untuk diselesaikan dalam 3 tahun (6 semester), terdiri dari MKWI, MKWP, MKOP, dan MKPB.",ok
+P02,list,Mata kuliah apa saja di kurikulum program doktor dan berapa SKS-nya?,,,21.75,"**Kurikulum Program Doktor ITB – Mata Kuliah dan Beban SKS (berdasarkan regulasi yang tersedia)**  
+
+| Jenis Mata Kuliah | Nama Mata Kuliah (contoh) | Beban SKS | Status data |
+|-------------------|---------------------------|-----------|-------------|
+| **Mata Kuliah Wajib ITB (MKWI)** | Ujian Doktor | 9 SKS | **TERPENUHI** (BAB I | I.3) |
+| **Mata Kuliah Wajib Program Studi (MKWP)** | Konfinnasi | 10 SKS | **TERPENUHI** (BAB I | I.3) |
+|  | Penelitian I | 10 SKS | **TERPENUHI** (BAB I | I.3) |
+|  | Penelitian II | 10 SKS | **TERPENUHI** (BAB I | I.3) |
+|  | Penelitian III | 10 SKS | **TERPENUHI** (BAB I | I.3) |
+|  | Penelitian IV | 10 SKS | **TERPENUHI** (BAB I | I.3) |
+| **Mata Kuliah Opsi Program Studi (MKOP)** | – (opsional, tergantung prodi) | – | **TIDAK ADA DATA** (BAB I | I.3) |
+| **Mata Kuliah Pilihan Bebas (MKPB)** | – (bebas, tergantung minat) | – | **TIDAK ADA DATA** (BAB I | I.3) |
+
+### Total Beban SKS
+- **Beban belajar minimal:** 68 SKS  
+- **Beban belajar maksimal:** 74 SKS  
+
+(ditetapkan dalam **BAB I | I.3 – Ketentuan Umum**)
+
+### Ringkasan
+- SKS yang secara eksplisit disebutkan dalam regulasi meliputi MKWI (9 SKS) dan MKWP (10 SKS untuk Konfinnasi serta masing‑masing 10 SKS untuk Penelitian I–IV).  
+- Untuk MKOP dan MKPB, regulasi yang ada tidak mencantumkan jumlah SKS masing‑masing, sehingga statusnya **TIDAK ADA DATA**.  
+- Seluruh kurikulum harus memenuhi total beban belajar **68–74 SKS** sebagaimana tercantum pada BAB I | I.3.",MKWI: Ujian Doktor 9 SKS. MKWP: Konfirmasi 10 SKS dan Penelitian I-IV masing-masing 10 SKS. MKOP (mata kuliah opsi prodi) 6-9 SKS. MKPB (pilihan bebas) 3-6 SKS.,ok
+P03,list,Program doktor ITB terdiri dari tahap apa saja?,0.9444444444444444,,22.0,"Berikut adalah tahapan Program Doktor ITB sebagaimana diatur dalam regulasi:
+
+| Tahap | Nama baku (peraturan) | Penjelasan singkat |
+|-------|-----------------------|--------------------|
+| **Tahap I** | **Tahap Persiapan Penelitian** (dikenal juga sebagai *Ujian Konfirmasi*) | Mahasiswa melakukan persiapan penelitian; tahapan ini diakhiri dengan Ujian Konfirmasi. Lulus Tahap I menjadikan mahasiswa berstatus **Kandidat Doktor**. <br>**Sumber:** BAB III | Pasal 6 (1‑2) |
+| **Tahap II** | **Tahap Penelitian** | Pelaksanaan penelitian disertasi yang dipantau secara berkala oleh Tim Pembimbing dan Program Studi. <br>**Sumber:** BAB III | Pasal 6 (3) serta BAB III | III.2 (pelaksanaan Tahap II) |
+| **Tahap III** | **Tahap Ujian Doktor** (terdiri atas *Penelaahan Disertasi* dan *Sidang Doktor*) | Mahasiswa wajib mengambil Mata Kuliah Wajib ITB (MKWI) “Ujian Doktor” (9 SKS) yang dibagi menjadi dua bagian: Penelaahan Disertasi (ujian tertulis) dan Sidang Doktor. <br>**Sumber:** BAB IV | IV.1 serta BAB III | Pasal 6 (4‑5) |
+
+Jadi, Program Doktor ITB terdiri dari **tiga tahapan utama**:  
+1. **Tahap Persiapan Penelitian (Ujian Konfirmasi)**  
+2. **Tahap Penelitian**  
+3. **Tahap Ujian Doktor (Penelaahan Disertasi + Sidang Doktor)**.","Tiga tahap: Tahap I Persiapan Penelitian, Tahap II Penelitian, dan Tahap III Ujian Doktor.",ok
+P04,list,Apa syarat kelulusan program doktor menurut panduan P3D?,,,,,"Lulus semua mata kuliah dengan nilai minimal B, menyerahkan buku disertasi yang disetujui pembimbing dan Komisi F/S, lulus Sidang Doktor, memenuhi syarat publikasi sesuai SN DIKTI dan SK Rektor, dan kelulusan dilaporkan resmi oleh F/S kepada Wakil Rektor bidang akademik.",gagal
+P05,factual,Sampai kapan mahasiswa doktor boleh pindah program studi?,,,,,Selambat-lambatnya sebelum selesai Tahap I (Persiapan Penelitian/Konfirmasi). Tidak diizinkan setelah mahasiswa berada pada Tahap II (Penelitian). Pindah prodi tidak mengubah batas waktu studi.,gagal
+P06,factual,"Kalau saya mahasiswa doktor pindahan dari universitas lain, apa yang masih wajib saya tempuh?",,,,,"SKS dari universitas asal dapat diakui sebagian atau seluruhnya atas pertimbangan Komisi F/S, tetapi mahasiswa tetap harus mengikuti Tahap Persiapan Penelitian (Konfirmasi).",gagal
+P07,numeric,Berapa batas waktu maksimal menyelesaikan program doktor?,,,,,"6 tahun atau setara 12 semester sejak terdaftar di semester pertama, termasuk mempertahankan disertasi (Sidang Doktor).",gagal
+P08,factual,"Disertasi ditulis dalam bahasa apa, dan kapan boleh bahasa Inggris?",,,,,"Bahasa Indonesia. Boleh bahasa Inggris jika mahasiswa berkewarganegaraan asing, peserta program internasional, atau melibatkan pembimbing/penelaah/penguji warga negara asing.",gagal
+P09,numeric,Berapa batas maksimal kata dalam disertasi?,,,,,"Maksimum 90.000 kata (halaman muka, abstrak, pengesahan, kata pengantar, daftar isi, dan isi). Daftar pustaka dan lampiran tidak dihitung.",gagal
+P10,factual,"Disertasi boleh berformat apa saja? Kalau kumpulan makalah, berapa makalahnya?",,,,,"Monograf atau kumpulan makalah. Kumpulan makalah terdiri atas bab pendahuluan, 3 sampai 6 makalah yang layak terbit di jurnal internasional dengan minimal 1 makalah berstatus accepted, dan bab kesimpulan.",gagal
+P11,numeric,Berapa jumlah minimal dan maksimal tim pembimbing doktor?,,,,,Sekurang-kurangnya 2 orang dari ITB (ketua dan anggota) dan paling banyak 3 orang. Jika ada kerja sama dengan institusi lain (misalnya double degree) maksimum 4 orang dengan sekurangnya 2 dari ITB.,gagal
+P12,factual,Siapa yang boleh menjadi ketua tim pembimbing doktor?,,,,,"Dosen ITB berjabatan Guru Besar atau Lektor Kepala, bergelar doktor, tidak memasuki usia pensiun dalam 2 tahun sejak mulai membimbing, dan menunjukkan keahlian tertulis dalam 5 tahun terakhir. Lektor Kepala punya syarat tambahan.",gagal
+P13,factual,Apa syarat menjadi anggota pembimbing doktor?,,,,,"Dosen ITB bergelar doktor dengan jabatan minimal Lektor yang kepakarannya sesuai topik, diusulkan Ketua Pembimbing dan direkomendasikan Komisi F/S. Dosen bergelar doktor tanpa jabatan akademik dapat diajukan lewat F/S dan dievaluasi Komisi ITB.",gagal
+P14,numeric,Berapa lama waktu Tahap I Persiapan Penelitian?,,,,,1 semester dan paling lama 2 semester; dilaksanakan di Semester I tahun pertama dan paling lama sampai akhir Semester II.,gagal
+P15,factual,Apa yang terjadi kalau sampai akhir Semester II saya belum lulus Tahap I?,,,,,Mahasiswa dapat diberhentikan oleh ITB (Drop Out). Lulus Tahap I berarti lulus mata kuliah MKWP Konfirmasi.,gagal
+P16,factual,Kapan mahasiswa doktor disebut Kandidat Doktor?,,,,,Setelah dinyatakan lulus Tahap Persiapan Penelitian (Tahap I).,gagal
+P17,factual,Ujian Konfirmasi dilaksanakan dengan pola apa saja?,,,,,Pola-1: penilaian melalui seminar atau wawancara yang dikelola prodi. Pola-2: penilaian melalui penelaahan tertulis oleh Tim Penelaah. Keduanya setelah proposal/rancangan/makalah penelitian disetujui Tim Pembimbing.,gagal
+P18,numeric,Berapa jumlah tim penguji/penelaah Ujian Konfirmasi dan berapa bobot penilaiannya?,,,,,"2 orang, paling banyak 1 orang dari luar ITB; proporsi maksimal 40% dalam penilaian kelulusan Ujian Konfirmasi.",gagal
+P19,numeric,Siapa dan berapa orang tim penelaah disertasi?,,,,,"3 orang bergelar doktor di bidang sejenis, 1 orang dari luar ITB, minimal salah satu bergelar profesor, bukan kolaborator penelitian mahasiswa. Proporsi maksimal 50% dalam penilaian Penelaahan Disertasi.",gagal
+P20,numeric,Berapa jumlah tim penguji Sidang Doktor?,,,,,3 orang penguji dengan 1 orang dari luar ITB dan minimal salah satu bergelar profesor. Tim Penilai terdiri dari tim pembimbing dan tim penguji (maksimal 8 orang bila ada kerja sama). Penguji memiliki proporsi maksimal 50% dalam penilaian kelulusan Sidang Doktor.,gagal
+P21,numeric,Berapa lama penelaah draft disertasi diberi waktu bekerja?,,,,,Paling lama 3 minggu.,gagal
+P22,list,Apa syarat mengajukan draft disertasi ke penelaahan?,,,,,"Lulus semua mata kuliah wajib dengan IP minimal 3,00; draf utuh disetujui seluruh Tim Pembimbing; draf diserahkan ke Tim Penelaah paling lambat 3 bulan sebelum batas akhir masa studi; dan memiliki minimal satu artikel jurnal internasional bereputasi berstatus minimal under review (atau ekuivalensi luaran non-publikasi).",gagal
+P23,factual,Syarat publikasi apa yang harus dipenuhi sebelum Sidang Doktor?,,,,,"Publikasi pada jurnal internasional bereputasi sekurang-kurangnya berstatus diterima (accepted), atau telah menyajikan karya seni dalam pameran/perancangan desain bertaraf nasional.",gagal
+P24,numeric,Berapa nilai rata-rata minimal agar lulus penelaahan disertasi?,,,,,"Nilai rata-rata minimal untuk syarat lulus adalah 3,00 (skala maksimum 4).",gagal
+P25,factual,Apa prasyarat yang boleh diminta prodi untuk lulus Penelitian III?,,,,,"Laporan Penelitian III, serta makalah yang sudah under review atau accepted di jurnal internasional bereputasi sebagai penulis pertama berafiliasi ITB, atau undangan menyajikan karya seni/perancangan desain bertaraf nasional.",gagal
+P26,numeric,"Pada tahap penelitian, maksimal berapa SKS yang boleh diambil dalam satu semester?",,,,,Paling banyak 20 SKS per semester.,gagal
+P27,numeric,Seminar atau pemantauan kemajuan penelitian minimal dilakukan berapa kali?,,,,,"Pemantauan kemajuan penelitian dilakukan di prodi minimal satu kali setiap semester; bila dua mata kuliah Penelitian diambil di semester yang sama, jaraknya disarankan minimal 1 bulan.",gagal
+P28,factual,Apakah mahasiswa yang sudah masuk Tahap Penelitian bisa di-DO?,,,,,"Tidak digugurkan (drop out), kecuali sampai batas akhir masa studi enam tahun, tidak daftar ulang 2 semester berturut-turut, atau melakukan pelanggaran akademik yang sanksinya drop out.",gagal
+P29,factual,Dalam kondisi apa pembimbing doktor dapat diganti?,,,,,"Jika pembimbing memasuki usia pensiun, atau tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan dan disetujui Komisi F/S. Penggantian dibahas di Komisi F/S lalu Komisi ITB.",gagal
+P30,list,Siapa saja anggota Komisi Fakultas/Sekolah?,,,,,"Dekan F/S (ex-officio), Wakil Dekan bidang akademik (ex-officio), Ketua Program Studi Magister dan Doktor (ex-officio), dan Guru Besar yang mewakili prodi atau kelompok keahlian. Ketuanya Guru Besar non ex-officio.",gagal
+P31,list,Siapa saja anggota Komisi ITB?,,,60.92,"Maaf, saya tidak dapat membantu mengenai hal tersebut. Saya dapat membantu menjawab pertanyaan tentang peraturan akademik Program Doktor ITB atau data akademik mahasiswa.","Wakil Rektor bidang akademik (ex-officio), Direktur bidang pendidikan (ex-officio), Wakil Dekan bidang akademik, dan wakil F/S berjabatan Guru Besar. Ketuanya Guru Besar yang bukan ex-officio.",tanpa_konteks
+P32,factual,Kapan Peraturan Rektor tentang Panduan Program Doktor ini mulai berlaku?,,,,,Mulai berlaku pada Semester II Tahun Akademik 2026/2027 (ditetapkan di Bandung pada 21 September 2026).,gagal
+P33,article_lookup,Apa isi Pasal 6 dalam peraturan rektor tentang panduan program doktor?,,,,,"Pasal 6: kurikulum Program Doktor dilaksanakan dalam 3 tahap (Persiapan Penelitian, Penelitian, Ujian Doktor). Tahap I diakhiri Ujian Konfirmasi dan yang lulus disebut Kandidat Doktor; Tahap II adalah pelaksanaan penelitian disertasi; Tahap III terdiri atas Penelaahan Disertasi dan Sidang Doktor.",gagal

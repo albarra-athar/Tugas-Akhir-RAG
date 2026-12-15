@@ -1,0 +1,381 @@
+﻿id,type,question,faithfulness,context_precision,latency_s,response,reference,status
+Q01,parafrase,Apa yang terjadi jika pembimbing/promotor saya meninggal dunia?,0.5769230769230769,0.9999999999,12.48,"**Jawaban**
+
+Menurut **BAB III | III.2 Pelaksanaan Tahap II** regulasi, penggantian Ketua Tim Pembimbing dapat dilakukan bila Ketua Tim Pembimbing **tidak dapat melanjutkan bimbingan**.  
+
+Berikut ketentuan yang relevan:
+
+| No | Ketentuan (dari regulasi) | Penjelasan terkait kematian pembimbing |
+|----|---------------------------|----------------------------------------|
+| a | “Ketua Tim Pembimbing dan/atau Anggota Tim Pembimbing memasuki usia pensiun” | Tidak berlaku untuk kematian. |
+| b | “Ketua Tim dan/atau Anggota Tim Pembimbing tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan, dan disetujui oleh Komisi F/S” | Kematian merupakan alasan yang **tidak dapat dipertanggungjawabkan** (tidak ada pilihan, sehingga otomatis tidak bersedia melanjutkan). |
+| c | “Apabila Ketua Tim Pembimbing/Anggota Tim Pembimbing karena sesuatu hal tidak mau melanjutkan proses bimbingan dan/atau tidak bersedia menandatangani Draft Disertasi, maka Komisi F/S melakukan konfirmasi/klasifikasi kepada mahasiswa yang bersangkutan dan Tim Pembimbing secara terpisah. Penggantian Ketua Tim Pembimbing dan Anggota Tim Pembimbing dibahas dalam Rapat Komisi F/S dan selanjutnya diusulkan ke Komisi ITB untuk dibahas lebih lanjut dan ditetapkan dalam rapat Komisi ITB.” | **Kematian** termasuk dalam “sesuatu hal” yang membuat pembimbing tidak dapat melanjutkan bimbingan atau menandatangani Draft Disertasi. |
+
+### Prosedur yang harus diikuti bila pembimbing (Ketua Tim Pembimbing) meninggal dunia
+
+1. **Komisi F/S melakukan konfirmasi/klasifikasi**  
+   - Komisi F/S menghubungi mahasiswa dan tim pembimbing (yang kini hanya tersisa anggota) untuk mengonfirmasi bahwa Ketua Tim Pembimbing tidak dapat melanjutkan karena meninggal dunia.  
+
+2. **Pembahasan penggantian dalam Rapat Komisi F/S**  
+   - Pada rapat tersebut, usulan penggantian Ketua Tim Pembimbing dibahas.  
+
+3. **Usulan ke Komisi ITB**  
+   - Hasil rapat Komisi F/S **diusulkan ke Komisi ITB** untuk pertimbangan lebih lanjut.  
+
+4. **Penetapan melalui SK**  
+   - Setelah disetujui oleh Komisi ITB, **Wakil Rektor** menerbitkan **Surat Keputusan (SK)** yang menetapkan Ketua Tim Pembimbing yang baru.  
+
+5. **Pelaksanaan selanjutnya**  
+   - Tim Pembimbing yang baru melanjutkan bimbingan, termasuk menandatangani Draft Disertasi dan melaksanakan tugas‑tugas lain yang sebelumnya menjadi tanggung jawab Ketua Tim Pembimbing yang meninggal.
+
+### Ringkasan
+
+- Kematian pembimbing masuk dalam kategori **“tidak dapat melanjutkan bimbingan”** sebagaimana diatur pada **BAB III | III.2 (c)**.  
+- Proses penggantiannya melibatkan **Konfirmasi oleh Komisi F/S**, **pembahasan dalam rapat Komisi F/S**, **usulan ke Komisi ITB**, dan **penetapan melalui SK Wakil Rektor**.  
+
+Dengan mengikuti langkah‑langkah di atas, mahasiswa dapat memperoleh Ketua Tim Pembimbing yang baru dan melanjutkan studinya tanpa hambatan administratif.","Jika pembimbing memasuki usia pensiun, atau tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan dan disetujui Komisi F/S. Penggantian dibahas di Komisi F/S lalu Komisi ITB.",ok
+Q02,parafrase,"Dosen pembimbing saya wafat, siapa yang menggantikan?",0.6428571428571429,0.7499999999625,10.37,"**Jawaban**
+
+Berdasarkan **BAB III | III.2 Pelaksanaan Tahap II** regulasi program Doktor ITB, penggantian anggota Tim Pembimbing (Ketua atau Anggota) dapat dilakukan bila:
+
+- **a.** Ketua/Anggota Tim Pembimbing memasuki usia pensiun;  
+- **b.** Ketua/Anggota Tim Pembimbing **tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan** dan disetujui oleh Komisi Fakultas/Sekolah (Komisi F/S);  
+- **c.** (lanjutan yang terpotong) …  
+
+Kematian dosen pembimbing termasuk dalam kategori **“tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan.”** Oleh karena itu, prosedur penggantian yang harus diikuti adalah:
+
+1. **Konfirmasi dan klarifikasi** oleh **Komisi F/S** kepada mahasiswa dan Tim Pembimbing yang bersangkutan (BAB III c).  
+2. **Pembahasan** penggantian Ketua/Anggota Tim Pembimbing dalam **Rapat Komisi F/S**.  
+3. **Usulan** hasil pembahasan diajukan ke **Komisi ITB** untuk dibahas lebih lanjut.  
+4. **Penetapan** pengganti melalui **SK yang diterbitkan oleh Wakil Rektor** (BAB III 1 d).  
+
+Pengganti yang akan ditunjuk harus memenuhi persyaratan sebagai **Anggota Pembimbing** (BAB I I.6.2) atau **Ketua Tim Pembimbing** (BAB I I.6.1), antara lain:
+- Dosen ITB dengan gelar doktor yang diakui,
+- Memiliki jabatan akademik minimal Lektor (untuk anggota) atau Guru Besar/Lektor Kepala (untuk ketua),
+- Tidak memasuki usia pensiun dalam 2 tahun ke depan, serta
+- Memiliki keahlian yang relevan dengan topik penelitian mahasiswa.
+
+**Status kondisi:**  
+- **Penggantian karena dosen pembimbing wafat** → **TERPENUHI** (sudah memenuhi syarat untuk penggantian menurut poin b pada BAB III 2).
+
+Jadi, pengganti Anda akan ditetapkan melalui proses di atas, dengan keputusan akhir berupa SK dari Wakil Rektor setelah usulan dari Komisi F/S dan Komisi ITB disetujui.","Jika pembimbing memasuki usia pensiun, atau tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan dan disetujui Komisi F/S. Penggantian dibahas di Komisi F/S lalu Komisi ITB.",ok
+Q03,parafrase,Kalau dosbing sudah pensiun gimana nasib studi saya?,0.4705882352941176,0.49999999995,23.48,"**Jawaban**
+
+Menurut regulasi Program Doktor ITB, bila dosen pembimbing (ketua atau anggota Tim Pembimbing) memasuki usia pensiun, maka **Tim Pembimbing dapat diganti**.  
+
+Berikut ketentuan yang relevan:
+
+- **BAB III | III.2 Penggantian Tim Pembimbing Tahap II**  
+  - *Ayat 2*: “Ketua Tim Pembimbing dan/atau Anggota Tim Pembimbing dapat diganti, jika:  
+    a. Ketua Tim Pembimbing dan/atau Anggota Tim Pembimbing memasuki usia pensiun; …”  
+
+- **Prosedur penggantian** (dari ayat 1‑d pada BAB III | III.2):  
+  1. **Usulan** penggantian diajukan oleh Program Studi setelah mahasiswa lulus Tahap I (Konfirmasi).  
+  2. Usulan **dibahas dalam Rapat Komisi F/S** dan selanjutnya diajukan ke **Komisi ITB**.  
+  3. Setelah **disetujui dalam rapat Komisi ITB**, penggantian **ditetapkan melalui SK** yang diterbitkan oleh **Wakil Rektor**.  
+
+**Implikasi bagi studi Anda**
+
+- Karena dosen pembimbing Anda pensiun, **syarat penggantian Tim Pembimbing terpenuhi** (status: **TERPENUHI**).  
+- Proses penggantian mengikuti langkah‑langkah di atas; setelah dosen baru ditetapkan, **studi Anda dapat terus berlanjut** tanpa harus menghentikan atau menunda program.  
+- Tidak ada ketentuan dalam regulasi yang menyatakan bahwa pensiun dosbing otomatis menyebabkan penghentian studi. Penghentian studi diatur terpisah (mis. BAB VIII Pasal 52, BAB VII Pasal 37) dan tidak terkait dengan pensiun dosbing.
+
+**Catatan tambahan**
+
+- Karena tidak ada data akademik atau status spesifik Anda dalam konteks yang diberikan, tidak dapat dipastikan apakah Anda berada pada Tahap II atau Tahap III. Namun, prosedur penggantian Tim Pembimbing berlaku untuk **semua tahapan** selama ada usulan dan persetujuan sebagaimana dijelaskan di atas.  
+
+**Ringkasan status**  
+- **Penggantian Tim Pembimbing karena pensiun dosbing**: **TERPENUHI** (berdasarkan BAB III | III.2).  
+- **Pengaruh terhadap kelanjutan studi**: Studi dapat tetap berlanjut setelah penggantian dosen pembimbing selesai; tidak ada ketentuan penghentian studi yang berlaku dalam kasus ini.","Jika pembimbing memasuki usia pensiun, atau tidak bersedia melanjutkan bimbingan dengan alasan yang dapat dipertanggungjawabkan dan disetujui Komisi F/S. Penggantian dibahas di Komisi F/S lalu Komisi ITB.",ok
+Q04,parafrase,Satu SKS itu sebenarnya berapa jam sih belajarnya?,1.0,,31.08,Satu SKS setara dengan **45 jam aktivitas mahasiswa per semester**【BAB III | Pasal 12 ay. (3)】.,1 SKS setara dengan 45 jam aktivitas mahasiswa per semester.,ok
+Q05,parafrase,Satu semester kuliah itu lamanya berapa pekan?,0.7142857142857143,0.49999999995,23.78,"Menurut Peraturan Akademik ITB:
+
+- **Semester Reguler** – BAB III Pasal 10 ayat (2) menyebutkan bahwa setiap semester reguler terdiri atas kegiatan akademik “sebanyak‑banyaknya selama **16 (enam belas) minggu**”.
+- **Semester Antara** – BAB III Pasal 11 ayat (2) menyatakan bahwa kegiatan perkuliahan untuk 1 (satu) semester antara dilaksanakan “sebanyak‑banyaknya selama **8 (delapan) minggu**”.
+
+Jadi, lama satu semester kuliah adalah **16 minggu** untuk semester reguler, dan **8 minggu** untuk semester antara. (Istilah baku dalam peraturan: “semester reguler” dan “semester antara”).",Setiap semester reguler terdiri atas kegiatan akademik sebanyak-banyaknya 16 minggu.,ok
+Q06,parafrase,"Kalau saya ambil cuti, semester itu ikut kehitung lama kuliah nggak?",1.0,0.9999999999,26.91,"**Jawaban**
+
+Menurut peraturan akademik ITB, semester yang diambil dengan status **cuti** **tidak** dihitung dalam masa studi mahasiswa.
+
+- **Sumber:** *Buku Peraturan Akademik ITB 2024*, **BAB V | Pasal 21 ayat (6)** – “Cuti tidak diperhitungkan dalam masa studi mahasiswa di ITB.”
+
+**Status:** **TERPENUHI** (ketentuan bahwa cuti tidak masuk dalam perhitungan lama studi terpenuhi bila Anda mengajukan cuti).
+
+Jadi, bila Anda mengambil cuti untuk satu semester, semester tersebut **tidak** menambah lama masa studi Anda. Jika ada pertanyaan lanjutan mengenai batas maksimum masa studi secara keseluruhan, informasi tersebut tidak terdapat dalam dokumen yang tersedia.",Tidak. Cuti tidak diperhitungkan dalam masa studi mahasiswa di ITB.,ok
+Q07,parafrase,"Kalau dua semester berturut-turut saya nggak registrasi, bisa dikeluarkan?",,0.8333333333055556,20.02,"**Jawaban**
+
+Ya, Anda dapat dikeluarkan (penghentian studi) bila tidak melakukan registrasi selama dua semester berturut‑turut.
+
+**Dasar regulasi**
+
+1. **BAB V – Pasal 19 ayat (4)**  
+   > “Mahasiswa yang berstatus tidak aktif selama 2 (dua) semester berturut‑turut dapat dinyatakan mengundurkan diri sebagai mahasiswa ITB.”  
+
+   *Status tidak aktif* ditetapkan bila mahasiswa tidak melakukan perencanaan studi (registrasi) pada jadwal yang ditentukan. Karena tidak registrasi dua semester berturut‑turut, Anda masuk dalam kategori ini → **TERPENUHI**.
+
+2. **BAB III – III.2 c** (Tahap‑II Penelitian)  
+   > “Mahasiswa yang telah memasuki Tahap‑II (Penelitian) tidak akan digugurkan (drop out), kecuali sampai dengan batas akhir masa studi enam tahun atau **tidak melakukan daftar ulang 2 (dua) semester berturut‑turut** …”  
+
+   Ketentuan ini menegaskan bahwa tidak melakukan daftar ulang (registrasi) dua semester berturut‑turut merupakan alasan untuk **drop out** → **TERPENUHI**.
+
+**Kesimpulan**
+
+- Karena tidak melakukan registrasi dua semester berturut‑turut, Anda memenuhi syarat penghentian studi (baik disebut *mengundurkan diri* maupun *drop out*) sebagaimana diatur pada **BAB V Pasal 19 ayat (4)** dan **BAB III III.2 c**.  
+- Maka status Anda dapat berubah menjadi **tidak aktif** dan selanjutnya **dinyatakan mengundurkan diri / drop out**.  
+
+Jika Anda ingin menghindari hal ini, sebaiknya melakukan registrasi kembali atau mengajukan permohonan perpanjangan waktu studi (BAB IX Pasal 55) sebelum batas dua semester tidak aktif terpenuhi.",Mahasiswa dapat dinyatakan mengundurkan diri sebagai mahasiswa ITB.,ok
+Q08,parafrase,"Mata kuliah yang saya ulang, nilai yang lama atau yang baru yang dipakai buat IPK?",0.75,0.9999999999666668,27.73,"**Jawaban**
+
+Nilai yang dipakai untuk menghitung IPK pada mata kuliah yang diulang adalah **nilai terakhir (nilai pada pengambilan yang paling baru)**, bukan nilai yang lama.
+
+**Dasar regulasi**
+
+- **BAB VII | Pasal 40** ayat (3) menyatakan bahwa untuk mata kuliah yang diulang, “nilai yang diperhitungkan adalah nilai terakhir, tanpa memperhitungkan nilai mata kuliah tersebut pada pengambilan sebelumnya.”
+- Pada ayat (6) yang sama juga disebutkan bahwa perhitungan “menggunakan … nilai angka mata kuliah dengan penilaian sebagaimana pada Pasal 38 ayat (4) **dari pengambilan terakhir** untuk mata kuliah yang mengulang.”
+
+Dengan demikian, ketika Anda mengulang suatu mata kuliah, hanya nilai pada pengambilan yang paling baru yang dimasukkan ke dalam perhitungan IPK. Nilai pada pengambilan sebelumnya tidak dihitung lagi.","Nilai yang diperhitungkan adalah nilai terakhir (pengambilan terakhir), tanpa memperhitungkan nilai pengambilan sebelumnya.",ok
+Q09,parafrase,"Ijazah saya kececer, ngurus penggantinya gimana?",,0.99999999995,33.29,"**Prosedur penggantian Ijazah yang hilang / rusak (Penggantian Ijazah)**  
+
+| Tahap | Persyaratan | Status (berdasarkan data yang ada) |
+|-------|--------------|------------------------------------|
+| 1. Menyiapkan surat permohonan tertulis | Surat permohonan ditujukan kepada **Rektor** dengan tembusan kepada **Dekan Fakultas/Sekolah** yang bersangkutan. | **BELUM TERPENUHI** – belum ada bukti surat permohonan. |
+| 2. Melampirkan dokumen pendukung | • **Jika ijazah hilang**: fotokopi **Surat Keterangan Kehilangan Ijazah** dari Kepolisian. <br>• **Jika ijazah rusak**: bukti dokumen ijazah asli yang rusak. | **BELUM TERPENUHI** – belum ada lampiran dokumen kehilangan/kerusakan. |
+| 3. Pengajuan ke Rektor | Mengirimkan surat permohonan beserta lampiran ke Rektor (dengan tembusan ke Dekan). | **BELUM TERPENUHI** – belum ada bukti pengajuan. |
+| 4. Persetujuan permohonan | Jika permohonan **disetujui**, ITB menerbitkan **Surat Keterangan Pengganti Ijazah** sesuai ketentuan yang berlaku. | **TIDAK ADA DATA** – belum diketahui apakah sudah disetujui. |
+| 5. Penerimaan Surat Keterangan Pengganti Ijazah | Mahasiswa menerima dokumen pengganti yang sah. | **TIDAK ADA DATA** – belum ada informasi penerimaan. |
+
+### Rujukan regulasi
+- **BAB VI | Pasal 32 ayat (1)‑(3)** menjelaskan bahwa ITB tidak dapat menerbitkan ijazah baru, melainkan **Surat Keterangan Pengganti Ijazah** bila ijazah hilang atau rusak, serta menguraikan prosedur permohonan (surat tertulis, tembusan ke Dekan, dan lampiran dokumen kehilangan/kerusakan).  
+- **BAB VI | Pasal 32 (lanjutan)** menegaskan bahwa setelah permohonan disetujui, ITB menerbitkan Surat Keterangan Pengganti Ijazah sesuai ketentuan yang berlaku.
+
+### Langkah selanjutnya yang perlu Anda lakukan
+1. **Buat surat permohonan** kepada Rektor, sertakan tembusan ke Dekan Fakultas/Sekolah Anda.  
+2. **Lampirkan**:
+   - Jika ijazah **hilang**: fotokopi **Surat Keterangan Kehilangan** dari Kepolisian.  
+   - Jika ijazah **rusak**: foto atau scan **ijazah asli yang rusak** sebagai bukti.  
+3. **Kirimkan** surat dan lampiran ke kantor Rektor (atau unit administrasi yang ditunjuk).  
+4. Tunggu **keputusan persetujuan**. Jika disetujui, Anda akan menerima **Surat Keterangan Pengganti Ijazah**.  
+
+Setelah menerima surat tersebut, Anda dapat menggunakannya sebagai bukti kelulusan dalam keperluan administratif (misalnya melamar pekerjaan atau melanjutkan studi).  
+
+> **Catatan:** ITB tidak dapat menerbitkan ijazah baru atau lebih dari satu ijazah untuk lulusan yang sama (Pasal 32 ayat (1)). Jadi, Surat Keterangan Pengganti Ijazah adalah dokumen resmi yang menggantikan ijazah yang hilang/rusak.","Ajukan permohonan tertulis kepada Rektor dengan tembusan Dekan Fakultas/Sekolah, melampirkan fotokopi surat keterangan kehilangan dari kepolisian. Jika disetujui, ITB menerbitkan Surat Keterangan Pengganti Ijazah.",ok
+Q10,parafrase,Wajib ketemu dosen wali berapa kali tiap semester?,0.8888888888888888,0.9999999999,33.04,"**Jawaban**
+
+Frekuensi pertemuan wajib dengan **Dosen Wali (Wali Akademik)** adalah **sekursang‑kurangnya 1 (satu) kali untuk setiap semester**.
+
+**Dasar regulasi**  
+- **BAB VI | Pasal 30 ayat (2)** – “Perwalian Akademik sebagaimana dimaksud pada ayat (1) wajib dilakukan **sekursang‑kurangnya 1 (satu) kali untuk setiap semester**.”  
+- **BAB IV | Pasal 14 ayat (7)** – menegaskan bahwa mahasiswa “wajib melakukan perwalian dengan Dosen Wali dalam proses persetujuan rencana studi,” yang secara implisit mengacu pada pertemuan yang dimaksud pada ayat (2) di atas.
+
+**Status pemenuhan**  
+Karena tidak ada data akademik mahasiswa yang tersedia dalam konteks, status pemenuhan **tidak dapat ditentukan** → **TIDAK ADA DATA**.
+
+Jadi, Anda harus melakukan pertemuan perwalian dengan dosen wali **minimal satu kali setiap semester**. Jika Anda sudah melakukannya, maka syarat tersebut terpenuhi; bila belum, masih perlu dijadwalkan setidaknya satu kali per semester.",Sekurang-kurangnya 1 kali setiap semester.,ok
+Q11,parafrase,Mahasiswa pindahan boleh ambil berapa sks di tahun pertama?,0.9090909090909092,0.9999999999,23.12,"**Batas maksimum SKS mahasiswa pindahan (transfer) pada tahun pertama**
+
+- **Regulasi yang relevan**  
+  - **BAB V | Pasal 22 ayat (3)** – “Jumlah SKS yang dapat diambil oleh mahasiswa transfer pada semester reguler tahun pertama di ITB sebanyak‑banyaknya adalah **18 (delapan belas) SKS untuk tiap semester**.”  
+  - **BAB IV | Pasal 17 ayat (5)** – mengatur batas maksimum SKS tahun pertama untuk **Program Sarjana** (20 SKS). Karena pertanyaan menyangkut **mahasiswa pindahan** (biasanya program doktor atau program lain), ketentuan khusus untuk mahasiswa transfer pada **BAB V Pasal 22** yang lebih spesifik menjadi acuan utama.
+
+**Interpretasi**  
+- Mahasiswa pindahan dapat mengambil **maksimum 18 SKS per semester** pada semester reguler tahun pertama.  
+- Karena tahun pertama terdiri dari dua semester reguler, total SKS yang dapat diambil selama tahun pertama dapat mencapai **36 SKS** (18 SKS × 2 semester), asalkan masing‑masing semester tidak melebihi 18 SKS.
+
+**Status**: TERPENUHI – batas maksimum SKS untuk mahasiswa pindahan pada tahun pertama telah ditetapkan secara eksplisit dalam regulasi di atas.",Sebanyak-banyaknya 18 SKS untuk tiap semester reguler tahun pertama.,ok
+Q12,parafrase,"Nilai T itu artinya apa, dan kalau dosen lupa mengisi bagaimana?",0.9230769230769232,0.99999999995,31.02,"**Arti nilai “T”**  
+- Menurut **BAB VII | Pasal 39 ayat (2)**, nilai **T** berarti *belum lengkap*; yaitu nilai akhir keberhasilan mahasiswa dalam suatu mata kuliah belum dapat ditentukan.  
+
+**Prosedur bila dosen lupa mengisi / tidak mengganti nilai T**  
+1. **Kewajiban dosen** – Dosen harus mengubah nilai T menjadi nilai akhir (sesuai **Pasal 38 ayat (4) atau ayat (5)**) setelah kelengkapan penilaian terpenuhi.  
+2. **Batas waktu** – Jika penggantian nilai T tidak dilakukan sampai batas akhir yang ditetapkan dalam Kalender Pendidikan ITB, maka **BAB VII | Pasal 39 ayat (4)** menyatakan bahwa nilai T secara otomatis akan diubah oleh ITB menjadi nilai **E atau F** (nilai akhir mata kuliah).  
+3. **Jika perubahan bukan karena kesalahan mahasiswa** – **Ayat (5)** menambahkan bahwa nilai mahasiswa dapat diubah melalui mekanisme khusus sesuai ketentuan yang berlaku.  
+
+**Kesimpulan**  
+- Nilai T = belum lengkap (belum ada nilai akhir).  
+- Dosen wajib mengganti nilai T sebelum batas akhir; bila tidak, nilai T otomatis berubah menjadi E/F oleh ITB.  
+
+Status: **TERPENUHI** untuk definisi nilai T (dijelaskan dalam regulasi). Untuk prosedur penggantian nilai bila dosen lupa, regulasi memberikan mekanisme otomatis (E/F) dan kemungkinan mekanisme khusus, sehingga persyaratan prosedural sudah tercantum.","Nilai T berarti belum lengkap. Jika dosen tidak menggantinya sampai batas akhir, ITB mengubahnya otomatis menjadi nilai E atau F.",ok
+Q13,parafrase,IPK tahun pertama berapa yang bikin mahasiswa S2 bisa diberhentikan?,0.6,,31.43,"**Batas IPK tahun pertama yang dapat menyebabkan **Penghentian Studi** (DO) bagi mahasiswa Program Magister (S2)**  
+
+- **Regulasi:** *BAB VII | Pasal 37 ayat (3) huruf a* menyatakan:  
+  “Mahasiswa yang pada tahun pertama masa studinya mempunyai **IPK < 1,50** (satu koma lima nol); …”  
+
+- **Interpretasi:** Jika pada tahun pertama IPK mahasiswa **kurang dari 1,50**, maka mahasiswa tersebut dapat dikenakan penghentian studi.
+
+- **Status untuk mahasiswa tertentu:**  
+  - Karena tidak ada data akademik mahasiswa dalam konteks yang diberikan, status **IPK** mahasiswa bersangkutan adalah **TIDAK ADA DATA**.  
+
+Jadi, **IPK < 1,50** pada tahun pertama merupakan kriteria yang dapat menyebabkan DO bagi mahasiswa S2.","Jika IPK pada tahun pertama kurang dari 1,50, atau tidak dapat menyelesaikan studi pada batas waktu studi.",ok
+Q14,parafrase,Paling lama boleh kuliah S3 itu berapa tahun?,1.0,,28.83,"**Batas waktu studi maksimum untuk Program Doktor (S3) adalah 6 tahun (atau setara dengan 12 semester).**  
+
+**Dasar regulasi**
+
+1. **BAB IX | Pasal 54 ayat (2)**  
+   > “Batas waktu studi adalah sebanyak‑banyaknya 2 (dua) kali waktu studi normal.”
+
+2. **BAB IX | Pasal 54 ayat (5)**  
+   > “Waktu studi normal untuk pendidikan Program Doktor … adalah 3 (tiga) tahun atau 6 (enam) semester.”
+
+   → 2 × 3 tahun = 6 tahun (12 semester).
+
+3. **BAB I | I.3 (Ketentuan Umum)**  
+   > “Batas waktu maksimal bagi seorang mahasiswa Program Doktor untuk menyelesaikan seluruh tahapan studi dan mempertahankan disertasinya (Sidang Doktor) di ITB adalah 6 (enam) tahun atau setara dengan 12 semester sejak terdaftar di semester pertama.”
+
+**Catatan tambahan**  
+- **Perpanjangan waktu studi** dapat diberikan (Pasal 55) kepada mahasiswa Doktor yang belum selesai dalam **10 semester atau 5 tahun** dan sudah berada di Tahap III (Penelitian). Namun, perpanjangan tersebut tetap berada dalam batas maksimum **6 tahun** yang ditetapkan di atas.
+
+Jadi, secara umum, **maksimum masa studi S3 di ITB adalah 6 tahun (12 semester)**.","6 tahun atau setara 12 semester sejak terdaftar di semester pertama, termasuk mempertahankan disertasi (Sidang Doktor).",ok
+Q15,parafrase,Disertasi maksimal berapa halaman atau kata?,1.0,,30.01,"**Jawaban**
+
+- **Batas maksimum kata disertasi**: 90 .000 kata.  
+  - Sumber: **BAB I | I.4 Bahasa dan format disertasi** – “Disertasi program doktor ITB ditulis … Disertasi disusun dengan batas maksimun 90.000 kata …”.
+
+- **Batas maksimum halaman**: Tidak ada ketentuan mengenai jumlah halaman dalam regulasi yang tersedia. Regulasi hanya menyebutkan batas kata, bukan batas halaman.
+
+**Kesimpulan**  
+- **Kata**: TERPENUHI – batas maksimum yang ditetapkan adalah 90 000 kata.  
+- **Halaman**: TIDAK ADA DATA – regulasi yang diberikan tidak mencantumkan batas jumlah halaman.","Maksimum 90.000 kata (halaman muka, abstrak, pengesahan, kata pengantar, daftar isi, dan isi). Daftar pustaka dan lampiran tidak dihitung.",ok
+Q16,parafrase,Disertasi boleh berupa kumpulan paper? Minimal berapa paper?,,,21.19,"**Jawaban**
+
+Ya, disertasi pada Program Doktor ITB dapat disusun dalam format **kumpulan makalah** (kumpulan paper).
+
+**Minimal jumlah makalah** yang harus dimuat dalam disertasi kumpulan makalah adalah **3 (tiga) makalah**.  
+Ketentuan ini tercantum dalam:
+
+- **BAB I | I.4 Bahasa dan format disertasi** – “Disertasi berfonnat kumpulan makalah terdiri atas bab pendahuluan, **3 (tiga) hingga 6 (enam) makalah** yang layak diterbitkan pada jurnal internasional dengan **minimal 1 (satu) makalah berstatus accepted**, serta bab kesimpulan.”
+
+**Kesimpulan**  
+- Disertasi boleh berupa kumpulan paper.  
+- Minimal harus ada **3 makalah**, dan setidaknya **1 makalah** harus sudah berstatus *accepted* di jurnal internasional.  
+
+*(Tidak ada data mahasiswa yang relevan untuk menilai pemenuhan syarat ini, sehingga status untuk mahasiswa tertentu tidak dapat ditentukan.)*","Monograf atau kumpulan makalah. Kumpulan makalah terdiri atas bab pendahuluan, 3 sampai 6 makalah yang layak terbit di jurnal internasional dengan minimal 1 makalah berstatus accepted, dan bab kesimpulan.",ok
+Q17,parafrase,Syarat dosen supaya bisa jadi promotor utama S3 apa saja?,,,21.8,"**Syarat dosen untuk menjadi Ketua Tim Pembimbing (Promotor utama) Program Doktor (S3) di ITB**  
+
+| No. | Syarat (sesuai regulasi) | Referensi regulasi | Status* |
+|-----|--------------------------|--------------------|---------|
+| 1 | Menduduki jabatan akademik **Guru Besar** atau **Lektor Kepala** di ITB | BAB I | I.6.1 | TIDAK ADA DATA |
+| 2 | Berpendidikan dan memiliki **ijazah doktor** dari perguruan tinggi yang diakui | BAB I | I.6.1 | TIDAK ADA DATA |
+| 3 | **Tidak memasuki usia pensiun** dalam tempo 2 tahun saat mulai proses pembimbingan | BAB I | I.6.1 | TIDAK ADA DATA |
+| 4 | Telah menunjukkan keahlian secara tertulis dalam **5 tahun terakhir**, yaitu salah satu dari: <br>a. Penulis pertama pada makalah dalam jurnal internasional yang bereputasi <br>b. Memiliki karya seni/desain/rancangan yang diakui secara internasional <br>c. Memiliki karya tulis yang tercantum sebagai *book‑chapter* bersifat internasional <br>d. Sebagai *corresponding author* dalam sekurangnya **2 makalah** jurnal internasional yang bereputasi | BAB I | I.6.1 | TIDAK ADA DATA |
+| 5 | **Bagi dosen Lektor Kepala** (sebelum menjadi Ketua Tim Pembimbing pertama kali), keahlian tertulis pada poin 4 harus: <br>a. Penulis pertama dalam sekurangnya **1 makalah** jurnal internasional bereputasi **atau** <br>b. *Corresponding author* dalam sekurangnya **3 makalah** jurnal internasional bereputasi, **dan** <br>c. Telah menjadi **ketua peneliti** dalam setidaknya **1 proyek penelitian** selesai yang memiliki nilai atau dampak strategis skala nasional | BAB I | I.6.1 | TIDAK ADA DATA |
+| 6 | Memiliki **pemahaman, pelaksanaan, dan pengamalan** kaidah‑kaidah tingkah laku individual yang sesuai dengan etika akademik, profesional, dan keskolaran | BAB I | I.6 (Pasal 3) | TIDAK ADA DATA |
+| 7 | Telah menunjukkan **komitmen kerja yang berintegritas** dan dapat diandalkan | BAB I | I.6 (Pasal 3) | TIDAK ADA DATA |
+| 8 | **Mampu menyediakan waktu** secara aktif untuk melakukan pembimbingan disertasi di bidangnya | BAB I | I.6 (Pasal 3) | TIDAK ADA DATA |
+
+\* **Status** diberikan karena dalam konteks yang tersedia tidak ada data tentang dosen tertentu (misalnya jabatan, publikasi, atau proyek penelitian). Oleh karena itu semua syarat ditandai **TIDAK ADA DATA**.  
+
+Jika Anda ingin mengecek apakah seorang dosen memenuhi salah satu atau semua syarat di atas, silakan sediakan data pribadi dosen (jabatan, ijazah, riwayat publikasi, proyek penelitian, usia pensiun, dll.) sehingga status dapat di‑update menjadi **TERPENUHI** atau **BELUM TERPENUHI**.","Dosen ITB berjabatan Guru Besar atau Lektor Kepala, bergelar doktor, tidak memasuki usia pensiun dalam 2 tahun sejak mulai membimbing, dan menunjukkan keahlian tertulis dalam 5 tahun terakhir. Lektor Kepala punya syarat tambahan.",ok
+Q18,parafrase,Dosen yang belum punya jabatan fungsional boleh ikut membimbing S3?,,,24.77,"**Jawaban**
+
+Ya, dosen yang belum mempunyai jabatan fungsional (jabatan akademik) dapat menjadi **anggota Tim Pembimbing** pada Program Doktor (S3), dengan ketentuan sebagai berikut:
+
+| No. | Ketentuan dalam Regulasi | Persyaratan / Prosedur | Status untuk dosen tanpa jabatan fungsional |
+|-----|--------------------------|------------------------|---------------------------------------------|
+| 1 | **BAB I | I.6.2 Anggota Pembimbing** – poin c | a. Dosen ITB bergelar Doktor.<br>b. Diajukan oleh Ketua Pembimbing dan mendapat rekomendasi dari Komisi Fakultas/Sekolah.<br>c. Diajukan ke Komisi ITB untuk dievaluasi dalam rapat. | **TERPENUHI** bila memenuhi a‑c di atas (tidak ada data spesifik tentang dosen tertentu). |
+| 2 | **BAB I | I.5.1 Komisi ITB** – poin d | Menetapkan dosen yang belum memiliki jabatan akademik untuk mendapatkan lisensi sebagai Anggota Tim Pembimbing Doktor. | **TERPENUHI** (ketentuan regulasi). |
+| 3 | **BAB I | I.5.2 Komisi Fakultas/Sekolah** – poin g | Mengusulkan dosen yang belum memiliki jabatan akademik untuk mendapatkan lisensi sebagai Anggota Tim Pembimbing Doktor. | **TERPENUHI** (ketentuan regulasi). |
+
+**Catatan penting**
+
+- Dosen tanpa jabatan fungsional **tidak dapat menjadi Ketua Tim Pembimbing** karena persyaratan Ketua (BAB I | I.6.1) mensyaratkan jabatan akademik minimal Lektor Kepala atau Guru Besar.  
+- Untuk menjadi **Anggota Tim Pembimbing**, dosen harus memiliki gelar doktor dan melalui proses usulan serta evaluasi sebagaimana dijelaskan di atas.  
+
+**Kesimpulan**  
+Regulasi memperbolehkan dosen yang belum memiliki jabatan fungsional untuk ikut membimbing mahasiswa doktor (sebagai anggota tim pembimbing), asalkan memenuhi persyaratan gelar doktor, usulan resmi, dan evaluasi oleh Komisi ITB. Tidak ada data tambahan tentang dosen tertentu, sehingga statusnya **TIDAK ADA DATA** untuk kasus spesifik, namun secara regulasi ketentuan tersebut **TERPENUHI**.","Dosen ITB bergelar doktor dengan jabatan minimal Lektor yang kepakarannya sesuai topik, diusulkan Ketua Pembimbing dan direkomendasikan Komisi F/S. Dosen bergelar doktor tanpa jabatan akademik dapat diajukan lewat F/S dan dievaluasi Komisi ITB.",ok
+Q19,parafrase,"Kalau setahun belum lulus ujian awal S3, saya bisa di-DO?",,,27.74,"**Jawaban**
+
+Ya, Anda dapat dikenakan **Drop‑Out (DO)** bila dalam satu tahun (yaitu sampai akhir **Semester II**) belum dinyatakan lulus **Tahap I** Persiapan Penelitian, yang mencakup **ujian konfirmasi**.
+
+**Dasar regulasi**
+
+- **BAB II | II.1 Ketentuan Umum**  
+  “Jika sampai akhir Semester II mahasiswa belum dinyatakan lulus Tahap I, maka mahasiswa dapat diberhentikan oleh ITB atau Drop Out (DO).”
+
+**Penjelasan**
+
+- **Tahap I Persiapan Penelitian** terdiri atas:
+  a. Penyusunan proposal/rancangan/makalah penelitian  
+  b. **Pelaksanaan ujian konfirmasi** yang diselenggarakan oleh program studi  
+
+- Karena ujian konfirmasi termasuk dalam Tahap I, kegagalan atau belum lulus ujian tersebut hingga akhir Semester II (sekitar satu tahun akademik) memenuhi syarat yang disebutkan di atas, sehingga pihak ITB berhak men‑DO Anda.
+
+**Status**: **TERPENUHI** (syarat DO terpenuhi bila belum lulus Tahap I sampai akhir Semester II).",Mahasiswa dapat diberhentikan oleh ITB (Drop Out). Lulus Tahap I berarti lulus mata kuliah MKWP Konfirmasi.,ok
+Q20,parafrase,Ujian proposal S3 itu bentuknya seminar atau tertulis?,,,21.8,"**Bentuk Ujian Proposal (Ujian Konfirmasi) pada Tahap I Persiapan Penelitian**
+
+| Ketentuan dalam regulasi | Bentuk ujian |
+|--------------------------|--------------|
+| **BAB II | II.2 – Pola‑1** (penilaian melalui seminar atau wawancara, FORM #301.1) | **Lisan (seminar/wawancara)** |
+| **BAB II | II.2 – Pola‑2** (penilaian melalui penelaahan tertulis, FORM #301.3) | **Tertulis** |
+| **BAB V | Pasal 13 (3)** “Ujian Konfirmasi Doktor dilakukan secara tertulis dan/atau lisan.” | **Bisa berupa tertulis, lisan, atau keduanya** |
+
+**Kesimpulan**  
+Ujian proposal S3 (Ujian Konfirmasi) tidak bersifat tunggal; dapat dilaksanakan **secara lisan (seminar/wawancara)** atau **secara tertulis**, tergantung pada pola penilaian yang dipilih (Pola‑1 atau Pola‑2). Regulasi secara eksplisit menyatakan bahwa ujian dapat berupa **tertulis dan/atau lisan**.",Pola-1: penilaian melalui seminar atau wawancara yang dikelola prodi. Pola-2: penilaian melalui penelaahan tertulis oleh Tim Penelaah. Keduanya setelah proposal/rancangan/makalah penelitian disetujui Tim Pembimbing.,ok
+Q21,parafrase,Yang menilai draft disertasi sebelum sidang itu siapa dan berapa orang?,,,15.57,"**Siapa yang menilai draft disertasi sebelum Sidang Doktor?**  
+Penilaian draft disertasi dilakukan oleh **Tim Penelaah** (juga disebut Tim Penguji). Tim ini bersifat independen dan menilai kelayakan akademik draft sebelum diajukan ke Sidang Doktor.  
+- Regulasi yang menyebutkan hal ini: **BAB V | Pasal 13 ayat 4** (“Penelaahan Disertasi dilaksanakan secara tertulis dan independen sebelum Disertasi diajukan ke Sidang Doktor”).  
+- Selain itu, **BAB I | I.7** menjelaskan bahwa **Tim Penilai** terdiri dari **Tim Pembimbing dan Tim Penguji**, dan bahwa **Tim Penguji sangat disarankan sama dengan Tim Penelaah Draft Disertasi**.
+
+**Berapa orang yang menilai draft disertasi?**  
+Jumlah anggota Tim Penguji (yang sekaligus menjadi Tim Penelaah) diatur sebagai berikut:  
+- **BAB I | I.7** menyatakan bahwa **jumlah Tim Penguji adalah 3 (tiga) orang**, dengan ketentuan minimal **1 orang berasal dari luar ITB** dan **minimal satu anggota bergelar profesor**.  
+- Jika terdapat kerja sama khusus seperti Double Degree atau joint supervision, **jumlah maksimal Tim Penilai dapat menjadi 8 orang** (tetapi ini merupakan pengecualian khusus).
+
+**Ringkasan**  
+- **Penilai draft disertasi:** Tim Penelaah / Tim Penguji (independen).  
+- **Jumlah anggota standar:** **3 orang** (sesuai BAB I | I.7).  
+- **Pengecualian:** hingga **8 orang** bila ada kerja sama Double Degree/joint supervision (BAB I | I.7).","3 orang bergelar doktor di bidang sejenis, 1 orang dari luar ITB, minimal salah satu bergelar profesor, bukan kolaborator penelitian mahasiswa. Proporsi maksimal 50% dalam penilaian Penelaahan Disertasi.",ok
+Q22,parafrase,Reviewer disertasi dikasih waktu berapa lama?,,,26.41,"Reviewer (Tim Penelaah) diberikan **waktu paling lama 3 (tiga) minggu** untuk melakukan proses penelaahan disertasi.
+
+**Sumber:** BAB IV | IV.2.3 Prosedur Penelaahan, ayat yang menyebutkan “Penelaah melakukan proses penelaahan (paling lama 3 minggu).”",Paling lama 3 minggu.,ok
+Q23,parafrase,Paper harus sudah terbit dulu sebelum saya boleh sidang terbuka?,,,22.02,"**Jawaban**
+
+Tidak ada ketentuan dalam regulasi yang menyatakan bahwa makalah atau paper harus sudah **terbit** terlebih dahulu agar Anda dapat melaksanakan **sidang terbuka** (open defense).
+
+**Dasar regulasi**
+
+| No. | Isi regulasi (bab & sub‑bab) | Ringkasan ketentuan yang relevan |
+|-----|------------------------------|-----------------------------------|
+| 1 | **BAB IV | IV.3.2 Tata Kelola dan Mekanisme** | Sidang terbuka dapat dilaksanakan apabila kandidat doktor memenuhi **kriteria yudisium** minimal **Magna Cum Laude**. Dalam kasus khusus (temuan yang berdampak signifikan) dapat diusulkan untuk kandidat dengan minimal potensi yudisium **Cum Laude**. Tidak disebutkan persyaratan publikasi makalah internasional. |
+| 2 | **BAB III | III.1 Ketentuan Umum** | Menyebutkan prasyarat untuk **seminar** atau **mata kuliah Penelitian I/II**, antara lain draft paper atau makalah dalam jurnal nasional/internasional, serta status publikasi (submitted, reviewed, accepted, published) untuk Penelitian II. Namun, ketentuan ini berkaitan dengan **seminar** dan **penilaian mata kuliah**, bukan dengan **sidang doktor** (terbuka atau tertutup). |
+
+**Kesimpulan**
+
+- **Persyaratan publikasi makalah internasional** tidak tercantum sebagai syarat untuk melaksanakan **sidang terbuka**.  
+- Syarat utama yang diatur adalah **kualifikasi yudisium** (Magna Cum Laude, atau Cum Laude dalam kasus khusus).  
+
+**Status**: **TIDAK ADA DATA** mengenai keharusan publikasi paper sebelum sidang terbuka dalam dokumen regulasi yang tersedia. Jika ada kebijakan tambahan di tingkat program atau fakultas, Anda perlu merujuk pada dokumen tersebut yang tidak termasuk dalam konteks yang diberikan.","Publikasi pada jurnal internasional bereputasi sekurang-kurangnya berstatus diterima (accepted), atau telah menyajikan karya seni dalam pameran/perancangan desain bertaraf nasional.",ok
+Q24,parafrase,Per semester maksimal ambil berapa sks pas lagi riset?,,,27.71,"**Ketentuan maksimum SKS per semester selama Tahap II Penelitian (riset)**  
+
+- **BAB III | III.1 Ketentuan Umum** – “Pengambilan matakuliah dalam 1 semester paling banyak adalah **20 SKS**.”  
+
+  → Ini merupakan batas maksimum SKS yang dapat diambil mahasiswa pada setiap semester ketika sedang menjalankan tahapan penelitian (Tahap II Penelitian).  
+
+- Untuk konteks umum, **BAB IV | Pasal 17 ayat (1)** menyebutkan beban SKS normal per semester reguler adalah **20 SKS**, dan **ay. (6)** memperbolehkan hingga **24 SKS** bila mendapat persetujuan wali akademik. Namun pada tahapan penelitian, batas khusus yang tercantum di atas (20 SKS) tetap berlaku, kecuali ada persetujuan khusus yang tidak disebutkan dalam regulasi yang tersedia.  
+
+**Status:** TERPENUHI (batas maksimum yang ditetapkan untuk riset adalah 20 SKS per semester).  
+
+Jika Anda memerlukan persetujuan untuk melebihi 20 SKS, harus mengajukan permohonan kepada wali akademik sesuai dengan **BAB IV | Pasal 17 ayat (3‑4)**. Namun tanpa persetujuan tersebut, maksimum yang dapat diambil selama riset tetap **20 SKS** per semester.",Paling banyak 20 SKS per semester.,ok
+Q25,parafrase,Mahasiswa S3 yang sudah mulai riset masih bisa dikeluarkan nggak?,,,20.06,"**Jawaban**
+
+Penghentian studi (penghentian studi mahasiswa Program Doktor) diatur pada **BAB VIII | Pasal 52 ayat (4)**, yang menyebutkan dua kondisi yang dapat menjadi dasar penghentian:
+
+| No. | Syarat penghentian | Status untuk mahasiswa yang **sudah mulai riset (Tahap II/III Penelitian)** |
+|-----|--------------------|--------------------------------------------------------------|
+| a. | Mahasiswa **belum memasuki Tahap III (Tahap Penelitian)** pada akhir semester ke‑10 (tahun kelima) | **BELUM TERPENUHI** – karena mahasiswa sudah berada di tahap penelitian, ia sudah melewati batas “belum memasuki Tahap III”. |
+| b. | Mahasiswa **tidak dapat menyelesaikan studinya pada batas waktu studi** sebagaimana diatur dalam peraturan | **TIDAK ADA DATA** – regulasi tidak memberikan informasi tentang kemampuan mahasiswa tersebut menyelesaikan studi dalam batas waktu, sehingga tidak dapat dipastikan terpenuhi atau belum terpenuhi. |
+
+**Kesimpulan**
+
+- **Masih memungkinkan** bagi mahasiswa S3 yang sudah memulai riset untuk dikenakan penghentian **jika** ia tidak dapat menyelesaikan studinya dalam batas waktu yang ditetapkan (syarat b).  
+- **Tidak dapat dikenakan** penghentian hanya karena ia berada di tahap penelitian, karena syarat a secara eksplisit berlaku untuk mahasiswa yang **belum** memasuki tahap tersebut.
+
+Jadi, mahasiswa yang sudah berada di Tahap II/III Penelitian **bisa** dikeluarkan **hanya** bila tidak dapat memenuhi batas waktu studi; bila masih dapat menyelesaikannya, penghentian tidak dapat diberlakukan berdasarkan pasal yang ada.","Tidak digugurkan (drop out), kecuali sampai batas akhir masa studi enam tahun, tidak daftar ulang 2 semester berturut-turut, atau melakukan pelanggaran akademik yang sanksinya drop out.",ok
+Q26,parafrase,Peraturan rektor soal S3 ini berlaku mulai kapan?,,,22.74,"**Berdasarkan dokumen yang tersedia:**
+
+- **BAB IX | Pasal 20** menyatakan bahwa *“Peraturan Rektor ini mulai berlaku pada Semester II Tahun Akademik 2026/2027.”*  
+- **BAB XIII | Pasal 69 ayat (2)** menambahkan bahwa *“Peraturan ini berlaku sejak tanggal ditetapkan,”* dengan tanggal penetapan tercantum pada bagian penutup sebagai **01 Agustus 2024**.
+
+**Jadi, secara resmi:**
+- **Tanggal efektif utama** untuk pelaksanaan isi regulasi (misalnya kurikulum, tahapan, dll.) adalah **Semester II Tahun Akademik 2026/2027**.  
+- **Tanggal berlakunya secara administratif** (sejak ditetapkan) adalah **01 Agustus 2024**.",Mulai berlaku pada Semester II Tahun Akademik 2026/2027 (ditetapkan di Bandung pada 21 September 2026).,ok
