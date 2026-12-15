@@ -10,6 +10,7 @@ rank_bm25
 langchain-text-splitters
 streamlit-authenticator
 pandas
+requests
 openpyxl
 tabulate
 # Evaluasi (eval/eval_ragas.py)

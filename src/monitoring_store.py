@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from src import penyimpanan_github
 from src.config import MONITORING_DIR
 
 _LOCK = threading.Lock()
@@ -69,10 +70,14 @@ def _kosong(nim: str) -> dict:
 
 
 def load(nim: str) -> dict:
-    p = _path(nim)
-    if not p.exists():
-        return _kosong(nim)
-    data = json.loads(p.read_text(encoding="utf-8"))
+    data = None
+    if penyimpanan_github.aktif():  # deploy: sumber utama = GitHub (disk cloud sementara)
+        data = penyimpanan_github.ambil(nim)
+    if data is None:
+        p = _path(nim)
+        if not p.exists():
+            return _kosong(nim)
+        data = json.loads(p.read_text(encoding="utf-8"))
     for k, v in _kosong(nim).items():
         data.setdefault(k, v)
     return data
@@ -84,6 +89,8 @@ def _save(data: dict):
     tmp = p.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(tmp, p)  # tulis atomik: file tidak pernah setengah jadi
+    if penyimpanan_github.aktif():  # salin permanen ke GitHub; gagal -> error jelas, bukan hilang diam-diam
+        penyimpanan_github.simpan(data["nim"], data)
 
 
 def _ubah(nim: str, fn):
