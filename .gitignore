@@ -64,3 +64,6 @@ eval/ragas_report.md
 
 # Umpan balik pengguna (feedback UI)
 logs/
+
+# Secrets lokal / salinan untuk Streamlit Cloud
+.streamlit/secrets.toml
