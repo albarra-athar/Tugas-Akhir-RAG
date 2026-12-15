@@ -508,7 +508,7 @@ if user_role is not None:
                 st.session_state.guest_mode = False
                 st.rerun()
         else:
-            authenticator.logout("Keluar", "sidebar", width="stretch")
+            authenticator.logout("Keluar", "sidebar", use_container_width=True)
         st.divider()
         st.caption("Jawaban dibuat AI dari dokumen peraturan akademik. Selalu periksa sumber dan "
                    "konfirmasi hal penting ke pihak program studi.")
